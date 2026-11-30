@@ -9,7 +9,7 @@ export const profile = {
   role: "Full-Stack Developer",
   /** Rotated through under the name on the homepage. */
   roles: ["Full-Stack Developer", "Angular + TypeScript Builder", "AI & Data Science Student", "Always Shipping Something New"],
-  education: "B.Tech Artificial Intelligence and Data Science · LICET · 2022–2026",
+  education: "B.Tech Artificial Intelligence and Data Science · LICET · 2024–2028",
   location: "Chennai, India",
   availability: "Open to internships & research",
   headline: "Full-stack developer and AI & Data Science student. First, solve the problem. Then, write the code.",
@@ -120,7 +120,7 @@ export const experience: Job[] = [
   {
     company: "Loyola-ICAM College of Engineering and Technology (LICET), Chennai",
     role: "B.Tech, Artificial Intelligence and Data Science",
-    period: "2022 – 2026 · 3rd year",
+    period: "2024 – 2028 · 3rd year",
     points: [
       "Coursework in linear algebra, neural networks, statistical modeling, big data systems and algorithm optimization.",
       "Neural Networks and Deep Learning mini project: Voice Cloner, zero-shot voice cloning with Coqui XTTS-v2.",

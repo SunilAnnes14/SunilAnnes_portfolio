@@ -14,7 +14,7 @@ const BOOT_MS = 1150;
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const control =
-  "rounded border border-stone-700 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-stone-300 transition-colors hover:border-amber-300/60 hover:text-amber-100 outline-none focus-visible:ring-2 focus-visible:ring-amber-300/80 disabled:opacity-40";
+  "rounded border border-stone-700 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-stone-300 transition-[color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-amber-300/60 hover:text-amber-100 hover:shadow-[0_6px_16px_rgba(0,0,0,0.45)] active:translate-y-0 active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-amber-300/80 disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none motion-reduce:transform-none";
 
 function DossierScreen({ project, paused, soundOn }: { project: ShellProject; paused: boolean; soundOn: boolean }) {
   // Mounted only after a shell is picked (client only), so reading the media query here can't cause a hydration mismatch.

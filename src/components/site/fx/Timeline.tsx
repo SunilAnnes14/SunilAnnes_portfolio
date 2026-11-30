@@ -32,7 +32,12 @@ export function Timeline({ items }: { items: Job[] }) {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-80px" }}
-            variants={{ hidden: { opacity: 0, x: -16 }, show: { opacity: 1, x: 0, transition: { duration: 0.55, ease: EASE } } }}
+            // Swings open from the rail like a door (rotateY around the left edge).
+            style={{ transformOrigin: "0% 50%" }}
+            variants={{
+              hidden: { opacity: 0, x: -16, rotateY: 38, transformPerspective: 900 },
+              show: { opacity: 1, x: 0, rotateY: 0, transition: { duration: 0.7, ease: EASE } },
+            }}
           >
             <motion.span
               aria-hidden

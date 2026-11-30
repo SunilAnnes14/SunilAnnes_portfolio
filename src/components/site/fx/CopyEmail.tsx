@@ -27,7 +27,7 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
     <button
       type="button"
       onClick={copy}
-      className={`relative inline-flex min-w-[8.5rem] items-center justify-center gap-2 rounded-md border border-stone-600 px-4 py-3 text-sm uppercase tracking-[0.2em] text-stone-300 outline-none transition-colors hover:border-stone-400 hover:text-stone-100 focus-visible:ring-2 focus-visible:ring-amber-300/80 ${className}`}
+      className={`relative inline-flex min-w-[8.5rem] items-center justify-center gap-2 rounded-md border border-stone-600 px-4 py-3 text-sm uppercase tracking-[0.2em] text-stone-300 outline-none transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-stone-400 hover:text-stone-100 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-amber-300/80 motion-reduce:transform-none ${className}`}
       aria-label={copied ? "Email address copied" : `Copy ${email}`}
     >
       <AnimatePresence mode="wait" initial={false}>

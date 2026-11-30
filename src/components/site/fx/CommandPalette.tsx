@@ -168,7 +168,7 @@ export function CommandPalette() {
         onClick={() => setOpen(true)}
         aria-label="Open command terminal (Ctrl+K)"
         aria-haspopup="dialog"
-        className="hidden items-center gap-2 rounded-md border border-stone-700 px-2.5 py-1.5 text-[11px] uppercase tracking-[0.2em] text-stone-400 outline-none transition-colors hover:border-stone-500 hover:text-stone-100 focus-visible:ring-2 focus-visible:ring-amber-300/80 sm:inline-flex"
+        className="hidden items-center gap-2 rounded-md border border-stone-700 px-2.5 py-1.5 text-[11px] uppercase tracking-[0.2em] text-stone-400 outline-none transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-amber-300/50 hover:text-stone-100 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-amber-300/80 motion-reduce:transform-none sm:inline-flex"
       >
         <span className="text-amber-300/90">&gt;_</span>
         <kbd className="rounded border border-stone-700 px-1 py-px font-mono text-[10px] normal-case tracking-normal">Ctrl K</kbd>

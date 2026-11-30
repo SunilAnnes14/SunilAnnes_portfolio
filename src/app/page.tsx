@@ -7,6 +7,8 @@ import { CopyEmail } from "@/components/site/fx/CopyEmail";
 import { FxButton } from "@/components/site/fx/FxButton";
 import { HeroGlow } from "@/components/site/fx/HeroGlow";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/fx/Reveal";
+import { ScrollShells } from "@/components/site/fx/ScrollShells";
+import { ScrollTilt } from "@/components/site/fx/ScrollTilt";
 import { Timeline } from "@/components/site/fx/Timeline";
 import { HeroVisual } from "@/components/site/HeroVisual";
 import { RoleTicker } from "@/components/site/RoleTicker";
@@ -69,8 +71,8 @@ export default function Home() {
               </p>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-stone-300">{profile.headline}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <FxButton href="/interview" variant="danger">
-                  Survive the interview →
+                <FxButton href="/interview" variant="danger" arrow>
+                  Survive the interview
                 </FxButton>
                 <FxButton href="#work" variant="ghost">
                   See my work
@@ -90,7 +92,9 @@ export default function Home() {
                 Tip: press <kbd className="rounded border border-stone-700 px-1 font-mono text-stone-400">Ctrl K</kbd> to open the command terminal.
               </p>
             </div>
-            <HeroVisual />
+            <ScrollTilt>
+              <HeroVisual />
+            </ScrollTilt>
           </div>
         </section>
 
@@ -119,7 +123,7 @@ export default function Home() {
                 ))}
               </RevealGroup>
               <Reveal delay={0.3} className="mt-8">
-                <FxButton href="/interview" variant="amber">
+                <FxButton href="/interview" variant="amber" arrow>
                   Play it now
                 </FxButton>
               </Reveal>
@@ -219,6 +223,7 @@ export default function Home() {
         </span>
       </footer>
 
+      <ScrollShells />
       <BackToTop />
     </div>
   );

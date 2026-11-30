@@ -6,9 +6,10 @@ import { MotionConfig, motion, type Variants } from "motion/react";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEWPORT = { once: true, margin: "-80px" } as const;
 
+/** Rises and tilts up into place in 3D (rotateX with perspective). */
 const rise: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: (delay: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay } }),
+  hidden: { opacity: 0, y: 32, rotateX: 16, transformPerspective: 1000 },
+  show: (delay: number = 0) => ({ opacity: 1, y: 0, rotateX: 0, transition: { duration: 0.7, ease: EASE, delay } }),
 };
 
 type Tag = "div" | "li" | "ul" | "ol" | "p" | "section";
@@ -55,16 +56,17 @@ export function RevealGroup({
   );
 }
 
+/** Flips up from its bottom edge, like a card being stood up on the table. */
 const item: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
+  hidden: { opacity: 0, y: 14, rotateX: 70, transformPerspective: 600 },
+  show: { opacity: 1, y: 0, rotateX: 0, transition: { duration: 0.55, ease: EASE } },
 };
 
 /** One staggered child of a RevealGroup. */
 export function RevealItem({ children, className, as = "div" }: { children: ReactNode; className?: string; as?: Tag }) {
   const M = motion[as];
   return (
-    <M className={className} variants={item}>
+    <M className={className} variants={item} style={{ transformOrigin: "50% 100%" }}>
       {children}
     </M>
   );

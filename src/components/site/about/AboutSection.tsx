@@ -3,7 +3,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { MotionConfig, motion, useMotionValue, useMotionValueEvent, useScroll, type Variants } from "motion/react";
 import { about } from "@/content/about";
+import { profile } from "@/content/portfolio";
 import { FactCard } from "./FactCard";
+import { Portrait } from "./Portrait";
 import { TiltCard } from "../fx/TiltCard";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -75,65 +77,74 @@ export function AboutSection() {
           <h2 className="mt-2 font-display text-3xl text-stone-100 sm:text-4xl">{about.heading}</h2>
         </div>
 
-        <Reveal>
-          <p className="max-w-[60ch] text-xl leading-snug text-stone-100 sm:text-2xl">{about.intro}</p>
-        </Reveal>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+          {/* Photo: above the text on small screens, a sticky column beside it on large ones. */}
+          <Reveal className="mx-auto w-full max-w-[280px] lg:sticky lg:top-24 lg:order-last lg:max-w-none">
+            <Portrait name={profile.name} caption={profile.location} />
+          </Reveal>
 
-        <motion.ul className="mt-8 grid gap-4 md:grid-cols-3" variants={stagger(0.1, 0.1)} initial="hidden" whileInView="show" viewport={VIEWPORT}>
-          {about.facts.map((f) => (
-            <motion.li key={f.label} variants={riseItem}>
-              <TiltCard max={6}>
-                <FactCard fact={f} />
-              </TiltCard>
-            </motion.li>
-          ))}
-        </motion.ul>
+          <div className="min-w-0">
+            <Reveal>
+              <p className="max-w-[60ch] text-xl leading-snug text-stone-100 sm:text-2xl">{about.intro}</p>
+            </Reveal>
 
-        <motion.div
-          className="mt-8 flex flex-wrap items-center gap-2"
-          variants={stagger(0.08, 0.35)}
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-        >
-          <motion.span variants={riseItem} className="mr-1 text-[11px] font-bold uppercase tracking-[0.3em] text-stone-400">
-            Currently learning
-          </motion.span>
-          {about.learning.map((topic) => (
-            <motion.span key={topic} variants={riseItem} className="rounded border border-stone-700 px-2.5 py-1 text-sm text-stone-200">
-              {topic}
-            </motion.span>
-          ))}
-        </motion.div>
+            <motion.ul className="mt-8 grid gap-4 md:grid-cols-3" variants={stagger(0.1, 0.1)} initial="hidden" whileInView="show" viewport={VIEWPORT}>
+              {about.facts.map((f) => (
+                <motion.li key={f.label} variants={riseItem}>
+                  <TiltCard max={6}>
+                    <FactCard fact={f} />
+                  </TiltCard>
+                </motion.li>
+              ))}
+            </motion.ul>
 
-        {/*
-          Hobbies: one quiet line. The "Side quests:" label reuses the site's small amber label style;
-          it fades in first, then each hobby 80ms after the last. Screen readers get one plain sentence.
-        */}
-        <motion.p
-          className="mt-8 max-w-[60ch] text-base leading-relaxed text-stone-400"
-          variants={{
-            hidden: { opacity: 0, y: 28 },
-            show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay: 0.5, staggerChildren: 0.08, delayChildren: 0.65 } },
-          }}
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-        >
-          <motion.span variants={fadeWord} className="text-[11px] font-bold uppercase tracking-[0.3em] text-amber-300/90">
-            {hobbies.lead}
-          </motion.span>{" "}
-          {hobbies.items.map((h, i) => (
-            <motion.span key={h} variants={fadeWord}>
-              {h}
-              {i < n - 2 ? ", " : i === n - 2 ? " and " : "."}
-            </motion.span>
-          ))}
-        </motion.p>
+            <motion.div
+              className="mt-8 flex flex-wrap items-center gap-2"
+              variants={stagger(0.08, 0.35)}
+              initial="hidden"
+              whileInView="show"
+              viewport={VIEWPORT}
+            >
+              <motion.span variants={riseItem} className="mr-1 text-[11px] font-bold uppercase tracking-[0.3em] text-stone-400">
+                Currently learning
+              </motion.span>
+              {about.learning.map((topic) => (
+                <motion.span key={topic} variants={riseItem} className="rounded border border-stone-700 px-2.5 py-1 text-sm text-stone-200">
+                  {topic}
+                </motion.span>
+              ))}
+            </motion.div>
 
-        <Reveal delay={0.65}>
-          <p className="mt-2 max-w-[60ch] text-base italic text-stone-400">{about.closing}</p>
-        </Reveal>
+            {/*
+              Hobbies: one quiet line. The "Side quests:" label reuses the site's small amber label style;
+              it fades in first, then each hobby 80ms after the last. Screen readers get one plain sentence.
+            */}
+            <motion.p
+              className="mt-8 max-w-[60ch] text-base leading-relaxed text-stone-400"
+              variants={{
+                hidden: { opacity: 0, y: 28 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay: 0.5, staggerChildren: 0.08, delayChildren: 0.65 } },
+              }}
+              initial="hidden"
+              whileInView="show"
+              viewport={VIEWPORT}
+            >
+              <motion.span variants={fadeWord} className="text-[11px] font-bold uppercase tracking-[0.3em] text-amber-300/90">
+                {hobbies.lead}
+              </motion.span>{" "}
+              {hobbies.items.map((h, i) => (
+                <motion.span key={h} variants={fadeWord}>
+                  {h}
+                  {i < n - 2 ? ", " : i === n - 2 ? " and " : "."}
+                </motion.span>
+              ))}
+            </motion.p>
+
+            <Reveal delay={0.65}>
+              <p className="mt-2 max-w-[60ch] text-base italic text-stone-400">{about.closing}</p>
+            </Reveal>
+          </div>
+        </div>
       </section>
     </MotionConfig>
   );

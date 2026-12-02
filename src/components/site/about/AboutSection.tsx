@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { MotionConfig, motion, useMotionValue, useMotionValueEvent, useScroll, type Variants } from "motion/react";
 import { about } from "@/content/about";
 import { FactCard } from "./FactCard";
+import { TiltCard } from "../fx/TiltCard";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEWPORT = { once: true, margin: "-80px" } as const;
@@ -81,7 +82,9 @@ export function AboutSection() {
         <motion.ul className="mt-8 grid gap-4 md:grid-cols-3" variants={stagger(0.1, 0.1)} initial="hidden" whileInView="show" viewport={VIEWPORT}>
           {about.facts.map((f) => (
             <motion.li key={f.label} variants={riseItem}>
-              <FactCard fact={f} />
+              <TiltCard max={6}>
+                <FactCard fact={f} />
+              </TiltCard>
             </motion.li>
           ))}
         </motion.ul>

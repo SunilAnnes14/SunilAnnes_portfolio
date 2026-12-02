@@ -25,6 +25,7 @@ export function HeroVisual() {
     <Link
       href="/interview"
       aria-label="Play The Interview"
+      data-cursor-label="Play"
       className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-stone-700/70 bg-[#050607] shadow-[0_30px_80px_rgba(0,0,0,0.6)]"
     >
       {mode === "3d" && <HeroScene3D still={still} />}

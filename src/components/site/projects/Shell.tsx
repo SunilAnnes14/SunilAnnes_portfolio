@@ -90,6 +90,7 @@ export function Shell({ project, index, loaded, pulse, onPick }: ShellProps) {
     <button
       type="button"
       onClick={() => onPick(project.id)}
+      data-cursor-label="Load"
       aria-pressed={loaded}
       aria-label={`${project.title}, ${project.label}, ${status}. ${loaded ? "Loaded; press to unload." : "Press to load."}`}
       className="group flex flex-col items-center gap-2 rounded-lg px-2 py-3 outline-none focus-visible:ring-2 focus-visible:ring-amber-300/80"

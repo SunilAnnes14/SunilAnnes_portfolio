@@ -5,7 +5,11 @@ import { AboutSection } from "@/components/site/about/AboutSection";
 import { BackToTop } from "@/components/site/fx/BackToTop";
 import { CopyEmail } from "@/components/site/fx/CopyEmail";
 import { FxButton } from "@/components/site/fx/FxButton";
-import { HeroGlow } from "@/components/site/fx/HeroGlow";
+import { CursorFollower } from "@/components/site/fx/CursorFollower";
+import { Depth3D } from "@/components/site/fx/Depth3D";
+import { FactFan } from "@/components/site/fx/FactFan";
+import { CursorGlow, HeroGlow } from "@/components/site/fx/HeroGlow";
+import { MouseDepth } from "@/components/site/fx/MouseDepth";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/fx/Reveal";
 import { ScrollShells } from "@/components/site/fx/ScrollShells";
 import { ScrollTilt } from "@/components/site/fx/ScrollTilt";
@@ -54,7 +58,7 @@ export default function Home() {
         <section className="relative overflow-hidden border-b border-stone-800/70">
           <HeroGlow />
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.05fr_1fr] md:py-20">
-            <div>
+            <MouseDepth shift={8}>
               <p className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-stone-400">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
@@ -91,9 +95,11 @@ export default function Home() {
               <p className="mt-5 hidden text-xs text-stone-600 sm:block">
                 Tip: press <kbd className="rounded border border-stone-700 px-1 font-mono text-stone-400">Ctrl K</kbd> to open the command terminal.
               </p>
-            </div>
+            </MouseDepth>
             <ScrollTilt>
-              <HeroVisual />
+              <MouseDepth tilt={6}>
+                <HeroVisual />
+              </MouseDepth>
             </ScrollTilt>
           </div>
         </section>
@@ -103,7 +109,8 @@ export default function Home() {
 
         {/* featured: the interview */}
         <section className="border-y border-stone-800/70 bg-[#0b0c0e]">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2">
+          <Depth3D className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div className="grid gap-10 md:grid-cols-2">
             <div>
               <Reveal>
                 <Eyebrow>Featured project</Eyebrow>
@@ -114,14 +121,7 @@ export default function Home() {
                   items, and outlast it to unlock the dossier.
                 </p>
               </Reveal>
-              <RevealGroup as="div" className="mt-6 grid grid-cols-3 gap-3" stagger={0.1} delay={0.1}>
-                {FEATURE_FACTS.map((f) => (
-                  <RevealItem key={f.k} className="rounded border border-stone-800 bg-black/30 p-3 transition-colors hover:border-amber-300/40">
-                    <p className="font-display text-lg text-amber-200">{f.k}</p>
-                    <p className="mt-1 text-xs leading-snug text-stone-400">{f.v}</p>
-                  </RevealItem>
-                ))}
-              </RevealGroup>
+              <FactFan facts={FEATURE_FACTS} className="mt-6 grid grid-cols-3 gap-3" />
               <Reveal delay={0.3} className="mt-8">
                 <FxButton href="/interview" variant="amber" arrow>
                   Play it now
@@ -142,6 +142,7 @@ export default function Home() {
               </RevealGroup>
             </div>
           </div>
+          </Depth3D>
         </section>
 
         {/* work */}
@@ -151,8 +152,9 @@ export default function Home() {
         </section>
 
         {/* skills */}
-        <section className="border-y border-stone-800/70 bg-[#0b0c0e]">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <section className="relative overflow-hidden border-y border-stone-800/70 bg-[#0b0c0e]">
+          <CursorGlow size={520} start={[0.2, 0.4]} color="252,211,77" strength={0.06} />
+          <Depth3D className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6">
             <SectionHeading id="skills" eyebrow="Skills" title="What I work with" />
             <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {skills.map((g, gi) => (
@@ -174,13 +176,15 @@ export default function Home() {
                 </div>
               ))}
             </div>
-          </div>
+          </Depth3D>
         </section>
 
         {/* experience */}
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <SectionHeading id="experience" eyebrow="Timeline" title="Education & journey" />
-          <Timeline items={experience} />
+          <Depth3D max={4}>
+            <Timeline items={experience} />
+          </Depth3D>
         </section>
 
         {/* contact */}
@@ -190,7 +194,8 @@ export default function Home() {
             className="pointer-events-none absolute inset-x-0 bottom-0 h-64"
             style={{ background: "radial-gradient(ellipse 50% 100% at 50% 100%, rgba(252,211,77,0.07), transparent 70%)" }}
           />
-          <div className="relative mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
+          <CursorGlow size={560} start={[0.5, 0.6]} color="252,211,77" strength={0.07} />
+          <Depth3D className="relative mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
             <Reveal>
               <Eyebrow>Contact</Eyebrow>
               <h2 className="mt-3 font-display text-4xl text-stone-100 sm:text-5xl">Let&apos;s talk.</h2>
@@ -212,7 +217,7 @@ export default function Home() {
                 </a>
               ))}
             </Reveal>
-          </div>
+          </Depth3D>
         </section>
       </main>
 
@@ -225,6 +230,7 @@ export default function Home() {
 
       <ScrollShells />
       <BackToTop />
+      <CursorFollower />
     </div>
   );
 }

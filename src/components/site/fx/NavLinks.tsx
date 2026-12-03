@@ -60,12 +60,12 @@ export function NavLinks({ links }: { links: NavItem[] }) {
               <a
                 href={l.href}
                 aria-current={on ? "true" : undefined}
-                className={`relative block rounded-full px-3.5 py-1.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-amber-200/80 ${
+                className={`relative block rounded-full px-3.5 py-1.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white/70 ${
                   on ? "text-white" : "text-white/55 hover:text-white/90"
                 }`}
               >
                 {l.label}
-                {l.highlight && <span aria-hidden className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_6px_#fcd34d]" />}
+                {l.highlight && <span aria-hidden className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#ff5ec4] shadow-[0_0_6px_#ff5ec4]" />}
               </a>
             </li>
           );

@@ -51,7 +51,7 @@ function FanCard({ fact, slot, fold }: { fact: Fact; slot: number; fold: MotionV
     >
       <TiltCard max={6} className="glass-card rounded-2xl transition-colors hover:border-white/15">
         <div className="p-5">
-          <p className="font-code text-[11px] uppercase tracking-[0.16em] text-amber-200/80">{fact.label}</p>
+          <p className="font-code text-[11px] uppercase tracking-[0.16em] text-white/45">{fact.label}</p>
           <p className="mt-2 text-[15px] leading-relaxed text-white/80">{fact.text}</p>
         </div>
       </TiltCard>

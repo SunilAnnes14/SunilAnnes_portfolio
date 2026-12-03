@@ -7,7 +7,7 @@ import { profile } from "@/content/portfolio";
 import { game } from "@/content/game";
 import { featuredProjects } from "@/content/projectHighlights";
 import { GlassLayer } from "../glass/GlassLayer";
-import { OPEN_PROJECT_EVENT } from "./events";
+import { OPEN_MENU_EVENT, OPEN_PROJECT_EVENT } from "./events";
 
 interface Command {
   id: string;
@@ -146,6 +146,13 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Other parts of the page (the hero keycap) can open the menu too.
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_MENU_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_MENU_EVENT, onOpen);
+  }, []);
+
   useEffect(() => {
     if (!toast) return;
     const t = window.setTimeout(() => setToast(null), 1800);
@@ -186,7 +193,7 @@ export function CommandPalette() {
         onClick={() => setOpen(true)}
         aria-label={`Open command menu (${shortcut})`}
         aria-haspopup="dialog"
-        className="relative isolate hidden h-9 items-center gap-2 rounded-full pl-3 pr-2 text-[13px] text-white/60 outline-none transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-white active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-amber-200/80 motion-reduce:transform-none sm:inline-flex"
+        className="relative isolate hidden h-9 items-center gap-2 rounded-full pl-3 pr-2 text-[13px] text-white/60 outline-none transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-white active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/70 motion-reduce:transform-none sm:inline-flex"
       >
         <GlassLayer radius="pill" bezel={9} refraction={16} />
         <SearchIcon className="h-3.5 w-3.5" />
@@ -229,7 +236,7 @@ export function CommandPalette() {
                   aria-expanded="true"
                   aria-controls="command-results"
                   aria-activedescendant={results[active] ? `cmd-${results[active].id}` : undefined}
-                  className="min-w-0 flex-1 bg-transparent text-[15px] text-white caret-amber-200 outline-none placeholder:text-white/35"
+                  className="min-w-0 flex-1 bg-transparent text-[15px] text-white caret-white outline-none placeholder:text-white/35"
                 />
                 <kbd className="hidden rounded-md bg-white/[0.08] px-1.5 py-0.5 font-code text-[10px] text-white/50 sm:inline">Esc</kbd>
               </div>

@@ -22,10 +22,10 @@ export function SiteNav() {
         <GlassLayer radius="pill" bezel={18} refraction={34} dispersion />
         <Link
           href="/"
-          className="group flex items-center gap-2.5 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-amber-200/80"
+          className="group flex items-center gap-2.5 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/70"
           aria-label={`${profile.name}, home`}
         >
-          <span className="relative isolate grid h-9 w-9 place-items-center rounded-full font-code text-[12px] font-medium text-amber-100 transition-transform duration-300 group-hover:scale-105">
+          <span className="relative isolate grid h-9 w-9 place-items-center rounded-full font-code text-[12px] font-medium text-white transition-transform duration-300 group-hover:scale-105">
             <GlassLayer radius="pill" bezel={8} refraction={14} tone="accent" />
             {profile.initials}
           </span>

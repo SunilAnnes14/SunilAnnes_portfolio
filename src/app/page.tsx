@@ -16,11 +16,12 @@ import { ScrollTilt } from "@/components/site/fx/ScrollTilt";
 import { Timeline } from "@/components/site/fx/Timeline";
 import { GlassLayer } from "@/components/site/glass/GlassLayer";
 import { GameFeature } from "@/components/site/GameFeature";
+import { HeroKeycap } from "@/components/site/HeroKeycap";
 import { RoleTicker } from "@/components/site/RoleTicker";
 import { SiteNav } from "@/components/site/SiteNav";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="font-code text-[11px] uppercase tracking-[0.18em] text-amber-200/80">{children}</p>;
+  return <p className="text-[15px] font-semibold tracking-[-0.01em] text-white/50">{children}</p>;
 }
 
 function SectionHeading({ id, eyebrow, title, intro }: { id: string; eyebrow: string; title: string; intro?: string }) {
@@ -36,7 +37,7 @@ function SectionHeading({ id, eyebrow, title, intro }: { id: string; eyebrow: st
 }
 
 const linkClass =
-  "rounded underline-offset-4 outline-none transition-colors hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-amber-200/80";
+  "rounded underline-offset-4 outline-none transition-colors hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white/70";
 
 /** The project still in progress, shown on the portrait ("Currently building"). */
 const building = projects.find((p) => p.tag?.includes("In progress"))?.title ?? projects[0].title;
@@ -44,10 +45,10 @@ const building = projects.find((p) => p.tag?.includes("In progress"))?.title ?? 
 export default function Home() {
   return (
     <div
-      className="relative isolate min-h-dvh overflow-x-clip font-sans text-white/80 selection:bg-amber-200/30 selection:text-white"
+      className="relative isolate min-h-dvh overflow-x-clip font-sans text-white/80 selection:bg-white/20 selection:text-white"
       style={{
         background:
-          "radial-gradient(900px circle at 78% 4%, rgb(251 191 36 / 0.11), transparent 65%), radial-gradient(800px circle at 8% 46%, rgb(148 163 184 / 0.08), transparent 70%), radial-gradient(700px circle at 92% 82%, rgb(251 191 36 / 0.06), transparent 70%), #0a0a0c",
+          "radial-gradient(900px circle at 78% 6%, rgb(122 107 255 / 0.1), transparent 65%), radial-gradient(800px circle at 6% 46%, rgb(255 94 196 / 0.05), transparent 70%), radial-gradient(700px circle at 94% 82%, rgb(70 180 255 / 0.05), transparent 70%), #000",
       }}
     >
       {/* Faint grid behind everything, so the glass has something to bend. */}
@@ -70,7 +71,7 @@ export default function Home() {
                 {profile.availability}
               </p>
               <h1 className="mt-7 text-5xl font-semibold leading-[1.02] tracking-[-0.045em] text-white sm:text-7xl">{profile.name}</h1>
-              <p className="mt-4 text-lg font-medium tracking-[-0.01em] text-amber-100/90 sm:text-xl">
+              <p className="mt-4 text-lg font-medium tracking-[-0.01em] text-iri sm:text-xl">
                 <RoleTicker roles={profile.roles} />
               </p>
               <p className="mt-2 text-sm text-white/45">
@@ -96,25 +97,25 @@ export default function Home() {
                 </a>
               </div>
             </MouseDepth>
-            <ScrollTilt className="mx-auto w-full max-w-[420px]">
-              <MouseDepth tilt={6}>
-                <Reveal>
-                  <Portrait name={profile.name} location={profile.location} building={building} />
-                </Reveal>
-              </MouseDepth>
+            <ScrollTilt className="mx-auto w-full max-w-[480px]">
+              <Reveal>
+                <HeroKeycap label="sk." />
+              </Reveal>
             </ScrollTilt>
           </div>
         </section>
 
         {/* about */}
-        <AboutSection />
+        <AboutSection
+          portrait={<Portrait name={profile.name} location={profile.location} building={building} />}
+        />
 
         {/* the game: featured right after the introduction, before the project list */}
         <GameFeature />
 
         {/* work */}
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <SectionHeading id="work" eyebrow="Work" title="Selected projects" intro="A few things I've built recently, from full-stack apps to AI experiments." />
+          <SectionHeading id="work" eyebrow="work." title="Selected projects" intro="A few things I've built recently, from full-stack apps to AI experiments." />
           <Depth3D max={4}>
             <ProjectsSection projects={featuredProjects} moreUrl={profile.moreProjectsUrl} />
           </Depth3D>
@@ -122,9 +123,9 @@ export default function Home() {
 
         {/* skills */}
         <section className="relative overflow-hidden">
-          <CursorGlow size={560} start={[0.2, 0.4]} color="253,230,138" strength={0.07} />
+          <CursorGlow size={560} start={[0.2, 0.4]} color="122,107,255" strength={0.09} />
           <Depth3D className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <SectionHeading id="skills" eyebrow="Skills" title="What I work with" />
+            <SectionHeading id="skills" eyebrow="skills." title="What I work with" />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {skills.map((g, gi) => (
                 <div key={g.group} className="glass-card rounded-2xl p-5">
@@ -150,7 +151,7 @@ export default function Home() {
 
         {/* experience */}
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <SectionHeading id="experience" eyebrow="Timeline" title="Education & journey" />
+          <SectionHeading id="experience" eyebrow="timeline." title="Education & journey" />
           <Depth3D max={4}>
             <Timeline items={experience} />
           </Depth3D>
@@ -158,12 +159,12 @@ export default function Home() {
 
         {/* contact */}
         <section id="contact" className="relative scroll-mt-28 overflow-hidden px-4 pb-24 pt-12 sm:px-6">
-          <CursorGlow size={620} start={[0.5, 0.55]} color="253,230,138" strength={0.12} />
+          <CursorGlow size={620} start={[0.5, 0.55]} color="255,94,196" strength={0.1} />
           <Depth3D className="relative mx-auto max-w-4xl">
             <div className="relative isolate overflow-hidden rounded-[36px] px-6 py-14 text-center sm:px-12 sm:py-20">
               <GlassLayer radius={36} bezel={30} refraction={56} dispersion />
               <Reveal>
-                <Eyebrow>Contact</Eyebrow>
+                <Eyebrow>contact.</Eyebrow>
                 <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">Let&apos;s talk.</h2>
                 <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-white/60">
                   Open to internships, research collaborations and interesting problems. The quickest way to reach me is
@@ -191,7 +192,7 @@ export default function Home() {
       <footer className="border-t border-white/[0.06] py-7 text-center text-xs text-white/35">
         © {profile.name} · Built with Next.js ·{" "}
         <span className="hidden sm:inline">
-          press <kbd className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-code text-white/55">Ctrl K</kbd> to search
+          press the key up top, or <kbd className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-code text-white/55">Ctrl K</kbd>, to search
         </span>
       </footer>
 

@@ -42,8 +42,11 @@ function Reveal({ children, delay = 0, className }: { children: ReactNode; delay
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** The homepage About section: short, scannable pieces instead of one long paragraph. */
-export function AboutSection() {
+/**
+ * The homepage About section: short, scannable pieces instead of one long paragraph, with the
+ * portrait beside them (above them on small screens).
+ */
+export function AboutSection({ portrait }: { portrait: ReactNode }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   // Accent line beside the heading draws downward as the section scrolls in (scaleY only).
@@ -67,64 +70,71 @@ export function AboutSection() {
         <div id="about" className="relative mb-8 scroll-mt-28">
           <motion.span
             aria-hidden
-            className="absolute -left-3 bottom-1 top-1 w-px origin-top rounded-full bg-gradient-to-b from-amber-200 to-amber-200/0 sm:-left-4"
+            className="absolute -left-3 bottom-1 top-1 w-px origin-top rounded-full bg-gradient-to-b from-[#ff8ad8] via-[#a99bff] to-[#7cc8ff]/0 sm:-left-4"
             style={{ scaleY: line }}
           />
-          <p className="font-code text-[11px] uppercase tracking-[0.18em] text-amber-200/80">About</p>
+          <p className="text-[15px] font-semibold tracking-[-0.01em] text-white/50">about.</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">{about.heading}</h2>
         </div>
 
-        <Reveal>
-          <p className="max-w-[56ch] text-xl leading-snug tracking-[-0.01em] text-white/85 sm:text-2xl">{about.intro}</p>
-        </Reveal>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
+          <Reveal className="mx-auto w-full max-w-[280px] lg:sticky lg:top-28 lg:order-last lg:max-w-none lg:self-start">
+            {portrait}
+          </Reveal>
+          <div>
+            <Reveal>
+              <p className="max-w-[56ch] text-xl leading-snug tracking-[-0.01em] text-white/85 sm:text-2xl">{about.intro}</p>
+            </Reveal>
 
-        <FactFan facts={about.facts} className="mt-10 grid gap-4 md:grid-cols-3" />
+            <FactFan facts={about.facts} className="mt-10 grid gap-4 md:grid-cols-3" />
 
-        <motion.div
-          className="mt-10 flex flex-wrap items-center gap-2"
-          variants={stagger(0.08, 0.35)}
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-        >
-          <motion.span variants={riseItem} className="mr-1 font-code text-[11px] uppercase tracking-[0.16em] text-white/45">
-            Currently learning
-          </motion.span>
-          {about.learning.map((topic) => (
-            <motion.span key={topic} variants={riseItem} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-white/80">
-              {topic}
-            </motion.span>
-          ))}
-        </motion.div>
+            <motion.div
+              className="mt-10 flex flex-wrap items-center gap-2"
+              variants={stagger(0.08, 0.35)}
+              initial="hidden"
+              whileInView="show"
+              viewport={VIEWPORT}
+            >
+              <motion.span variants={riseItem} className="mr-1 font-code text-[11px] uppercase tracking-[0.16em] text-white/45">
+                Currently learning
+              </motion.span>
+              {about.learning.map((topic) => (
+                <motion.span key={topic} variants={riseItem} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-white/80">
+                  {topic}
+                </motion.span>
+              ))}
+            </motion.div>
 
-        {/*
-          Hobbies: one quiet line. The "Side quests:" label reuses the site's small accent label style;
-          it fades in first, then each hobby 80ms after the last. Screen readers get one plain sentence.
-        */}
-        <motion.p
-          className="mt-8 max-w-[60ch] text-base leading-relaxed text-white/55"
-          variants={{
-            hidden: { opacity: 0, y: 28 },
-            show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay: 0.5, staggerChildren: 0.08, delayChildren: 0.65 } },
-          }}
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-        >
-          <motion.span variants={fadeWord} className="font-code text-[11px] uppercase tracking-[0.16em] text-amber-200/80">
-            {hobbies.lead}
-          </motion.span>{" "}
-          {hobbies.items.map((h, i) => (
-            <motion.span key={h} variants={fadeWord}>
-              {h}
-              {i < n - 2 ? ", " : i === n - 2 ? " and " : "."}
-            </motion.span>
-          ))}
-        </motion.p>
+            {/*
+              Hobbies: one quiet line. The "Side quests:" label reuses the site's small accent label style;
+              it fades in first, then each hobby 80ms after the last. Screen readers get one plain sentence.
+            */}
+            <motion.p
+              className="mt-8 max-w-[60ch] text-base leading-relaxed text-white/55"
+              variants={{
+                hidden: { opacity: 0, y: 28 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay: 0.5, staggerChildren: 0.08, delayChildren: 0.65 } },
+              }}
+              initial="hidden"
+              whileInView="show"
+              viewport={VIEWPORT}
+            >
+              <motion.span variants={fadeWord} className="font-code text-[11px] uppercase tracking-[0.16em] text-iri">
+                {hobbies.lead}
+              </motion.span>{" "}
+              {hobbies.items.map((h, i) => (
+                <motion.span key={h} variants={fadeWord}>
+                  {h}
+                  {i < n - 2 ? ", " : i === n - 2 ? " and " : "."}
+                </motion.span>
+              ))}
+            </motion.p>
 
-        <Reveal delay={0.65}>
-          <p className="mt-2 max-w-[60ch] text-base italic text-white/45">{about.closing}</p>
-        </Reveal>
+            <Reveal delay={0.65}>
+              <p className="mt-2 max-w-[60ch] text-base italic text-white/45">{about.closing}</p>
+            </Reveal>
+          </div>
+        </div>
       </section>
     </MotionConfig>
   );

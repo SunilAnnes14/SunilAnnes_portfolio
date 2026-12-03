@@ -7,11 +7,11 @@ import { GlassLayer } from "../glass/GlassLayer";
 
 /** primary: warm-tinted glass for the main action. glass: clear glass for everything else. */
 const VARIANT = {
-  primary: "text-amber-50 hover:brightness-110",
+  primary: "text-white hover:brightness-110",
   glass: "text-white/90 hover:text-white",
 } as const;
 
-const RIPPLE = { primary: "bg-amber-100/30", glass: "bg-white/25" } as const;
+const RIPPLE = { primary: "bg-white/30", glass: "bg-white/25" } as const;
 
 const SIZE = {
   md: "h-12 px-6 text-sm",
@@ -85,7 +85,7 @@ export function FxButton({
     setRipples((list) => [...list, { id: e.timeStamp, x: e.clientX - r.left, y: e.clientY - r.top, size }]);
   };
 
-  const cls = `group relative isolate inline-flex items-center justify-center overflow-hidden rounded-full font-medium ${uppercase ? "uppercase tracking-[0.14em]" : "tracking-[-0.005em]"} outline-none transition-[color,filter] duration-300 focus-visible:ring-2 focus-visible:ring-amber-200/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c] ${VARIANT[variant]} ${SIZE[size]} ${className}`;
+  const cls = `group relative isolate inline-flex items-center justify-center overflow-hidden rounded-full font-medium ${uppercase ? "uppercase tracking-[0.14em]" : "tracking-[-0.005em]"} outline-none transition-[color,filter] duration-300 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c] ${VARIANT[variant]} ${SIZE[size]} ${className}`;
 
   const inner = (
     <>

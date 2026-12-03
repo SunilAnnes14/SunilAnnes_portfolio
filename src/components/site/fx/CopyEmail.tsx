@@ -28,7 +28,7 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
     <button
       type="button"
       onClick={copy}
-      className={`relative isolate inline-flex h-12 min-w-[8.5rem] items-center justify-center gap-2 rounded-full px-6 text-sm font-medium text-white/85 outline-none transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-white active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-amber-200/80 motion-reduce:transform-none ${className}`}
+      className={`relative isolate inline-flex h-12 min-w-[8.5rem] items-center justify-center gap-2 rounded-full px-6 text-sm font-medium text-white/85 outline-none transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-white active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/70 motion-reduce:transform-none ${className}`}
       aria-label={copied ? "Email address copied" : `Copy ${email}`}
     >
       <GlassLayer radius="pill" bezel={12} refraction={26} />

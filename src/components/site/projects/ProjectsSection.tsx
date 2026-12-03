@@ -20,7 +20,7 @@ function StatusBadge({ status }: { status: FeaturedProject["status"] }) {
 }
 
 const linkBtn =
-  "relative isolate inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium outline-none transition-[transform,color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-amber-200/80 motion-reduce:transform-none";
+  "relative isolate inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium outline-none transition-[transform,color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/70 motion-reduce:transform-none";
 
 function ProjectDetail({ project, paused }: { project: FeaturedProject; paused: boolean }) {
   const live = project.href && !project.href.startsWith("/") ? project.href : null;
@@ -36,7 +36,7 @@ function ProjectDetail({ project, paused }: { project: FeaturedProject; paused: 
 
         <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-3">
           <p className="shrink-0">
-            <span className="block text-3xl font-semibold leading-none tracking-[-0.03em] text-amber-100">{project.stat.value}</span>
+            <span className="block text-3xl font-semibold leading-none tracking-[-0.03em] text-white">{project.stat.value}</span>
             <span className="mt-1 block text-xs text-white/45">{project.stat.label}</span>
           </p>
           <motion.ul
@@ -60,7 +60,7 @@ function ProjectDetail({ project, paused }: { project: FeaturedProject; paused: 
 
         <div className="mt-7 flex flex-wrap gap-2">
           {live && (
-            <a className={`${linkBtn} text-amber-50`} href={live} target="_blank" rel="noreferrer">
+            <a className={`${linkBtn} text-white`} href={live} target="_blank" rel="noreferrer">
               <GlassLayer radius="pill" bezel={10} refraction={18} tone="accent" />
               Visit live site <span aria-hidden>↗</span>
             </a>
@@ -150,7 +150,7 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
                 tabIndex={on ? 0 : -1}
                 data-cursor-label="View"
                 onClick={() => select(p.id)}
-                className={`relative rounded-2xl px-4 py-2.5 text-left text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-amber-200/80 sm:text-center ${
+                className={`relative rounded-2xl px-4 py-2.5 text-left text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white/70 sm:text-center ${
                   on ? "text-white" : "text-white/55 hover:text-white/85"
                 }`}
               >
@@ -218,7 +218,7 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
           href={moreUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-flex items-center gap-1.5 rounded text-sm text-white/55 underline-offset-4 outline-none transition-colors hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-amber-200/80"
+          className="mt-6 inline-flex items-center gap-1.5 rounded text-sm text-white/55 underline-offset-4 outline-none transition-colors hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white/70"
         >
           More projects on GitHub <span aria-hidden>↗</span>
         </a>

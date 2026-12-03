@@ -53,7 +53,6 @@ export function Portrait({ name, location, building }: { name: string; location:
               src={portrait}
               alt={`${name}, smiling, in a black suit and tie`}
               fill
-              priority
               sizes="(min-width: 768px) 420px, 85vw"
               placeholder="blur"
               className="object-cover object-top grayscale"

@@ -2,37 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, type MotionValue } from "motion/react";
+import { KeycapSvg } from "../KeycapSvg";
 
-/** Where each glass capsule sits in the side margins, and how it turns as the page scrolls. */
+/** Where each small glass keycap sits in the side margins, and how it turns as the page scrolls. */
 const PIECES = [
   { side: "left", top: "18%", spin: 1, flip: 1, drift: 260, size: 54 },
   { side: "right", top: "34%", spin: -1, flip: -1, drift: 340, size: 46 },
   { side: "left", top: "62%", spin: -1, flip: 1, drift: 200, size: 40 },
   { side: "right", top: "78%", spin: 1, flip: -1, drift: 300, size: 50 },
 ] as const;
-
-/** A clear glass capsule: faint body, a bright rim, and a highlight streak down one side. */
-function CapsuleSvg({ id }: { id: string }) {
-  return (
-    <svg viewBox="0 0 24 56" className="h-full w-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]" aria-hidden>
-      <defs>
-        <linearGradient id={`gd-body-${id}`} x1="0" x2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.16" />
-          <stop offset="0.5" stopColor="#fff" stopOpacity="0.03" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0.1" />
-        </linearGradient>
-        <linearGradient id={`gd-rim-${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.7" />
-          <stop offset="0.45" stopColor="#fff" stopOpacity="0.08" />
-          <stop offset="1" stopColor="#fde68a" stopOpacity="0.45" />
-        </linearGradient>
-      </defs>
-      <rect x="2" y="1" width="20" height="54" rx="10" fill={`url(#gd-body-${id})`} stroke={`url(#gd-rim-${id})`} strokeWidth="0.9" />
-      <rect x="5.5" y="7" width="2.4" height="26" rx="1.2" fill="#fff" opacity="0.5" />
-      <ellipse cx="15.5" cy="45" rx="3" ry="4.5" fill="#fde68a" opacity="0.12" />
-    </svg>
-  );
-}
 
 function FloatingPiece({ piece, index, progress }: { piece: (typeof PIECES)[number]; index: number; progress: MotionValue<number> }) {
   const rotate = useMotionValue(piece.spin * 18);
@@ -65,21 +43,21 @@ function FloatingPiece({ piece, index, progress }: { piece: (typeof PIECES)[numb
       style={{
         top: piece.top,
         [piece.side]: "2.2%",
-        width: piece.size * 0.43,
-        height: piece.size,
+        width: piece.size,
+        height: piece.size * 0.93,
         rotate,
         rotateY,
         y,
         transformPerspective: 600,
-        opacity: 0.8,
+        opacity: 0.7,
       }}
     >
-      <CapsuleSvg id={String(index)} />
+      <KeycapSvg id={`drift-${index}`} className="h-full w-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.5)]" />
     </motion.div>
   );
 }
 
-/** Glass capsules drifting in the side margins on wide screens, turning in 3D as you scroll. */
+/** Small crystal keycaps drifting in the side margins on wide screens, turning in 3D as you scroll. */
 export function GlassDrift() {
   const { scrollYProgress } = useScroll();
   return (

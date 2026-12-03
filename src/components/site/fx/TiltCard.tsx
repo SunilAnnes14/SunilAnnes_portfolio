@@ -7,7 +7,8 @@ import { prefersReducedMotion } from "./motionPrefs";
 const GLARE = 260; // px
 
 /**
- * Tilts toward the mouse in 3D with a soft glare that follows the pointer.
+ * Tilts toward the mouse in 3D with a soft specular highlight that follows the pointer, like light
+ * moving across glass. Set the corner rounding through `className`.
  * Mouse only; does nothing on touch or for reduced motion.
  */
 export function TiltCard({ children, className = "", max = 9 }: { children: ReactNode; className?: string; max?: number }) {
@@ -40,7 +41,7 @@ export function TiltCard({ children, className = "", max = 9 }: { children: Reac
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{ rotateX, rotateY, transformPerspective: 700 }}
-      className={`relative h-full overflow-hidden rounded-lg ${className}`}
+      className={`relative h-full overflow-hidden ${className}`}
     >
       {children}
       <motion.span
@@ -52,7 +53,7 @@ export function TiltCard({ children, className = "", max = 9 }: { children: Reac
           opacity: glare,
           width: GLARE,
           height: GLARE,
-          background: "radial-gradient(circle, rgba(252,211,77,0.14) 0%, rgba(255,255,255,0.04) 40%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 40%, transparent 70%)",
         }}
       />
     </motion.div>

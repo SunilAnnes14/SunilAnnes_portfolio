@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Special_Elite, VT323 } from "next/font/google";
+import { Geist, Geist_Mono, IBM_Plex_Mono, Special_Elite, VT323 } from "next/font/google";
 import { profile } from "@/content/portfolio";
 import "./globals.css";
 
@@ -13,6 +13,17 @@ const display = Special_Elite({
   variable: "--font-display-face",
   subsets: ["latin"],
   weight: "400",
+});
+
+/** Portfolio typefaces. The game keeps the mono, typewriter and terminal faces above. */
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 const vt = VT323({
@@ -29,7 +40,7 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: `${profile.name} · ${profile.role}`,
-  description: `${profile.headline} Portfolio of ${profile.name}, featuring The Interview: a portfolio you have to survive.`,
+  description: `${profile.headline} Portfolio of ${profile.name}: projects, skills and how to get in touch.`,
   openGraph: { type: "website", siteName: profile.name },
   twitter: { card: "summary_large_image" },
 };
@@ -40,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${mono.variable} ${display.variable} ${vt.variable} h-full antialiased`}>
+    <html lang="en" className={`${mono.variable} ${display.variable} ${vt.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full bg-[#060708] font-mono text-stone-200">{children}</body>
     </html>
   );

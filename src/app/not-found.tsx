@@ -1,27 +1,22 @@
-import Link from "next/link";
+import { FxButton } from "@/components/site/fx/FxButton";
 
 export default function NotFound() {
   return (
-    <main className="grid min-h-dvh place-items-center bg-[#08090a] px-4 text-center text-stone-200">
+    <main
+      className="relative isolate grid min-h-dvh place-items-center px-4 text-center font-sans"
+      style={{ background: "radial-gradient(700px circle at 50% 20%, rgb(251 191 36 / 0.1), transparent 70%), #0a0a0c" }}
+    >
+      <div aria-hidden className="site-grid pointer-events-none absolute inset-0 -z-10" />
       <div>
-        <p className="font-display text-7xl text-amber-200/90">404</p>
-        <h1 className="mt-4 font-display text-3xl text-stone-50">This position has been filled.</h1>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-stone-400">
-          The page you&apos;re looking for doesn&apos;t exist. The Recruiter is still taking interviews, though.
+        <p className="font-code text-[11px] uppercase tracking-[0.18em] text-amber-200/80">Error 404</p>
+        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">Page not found.</h1>
+        <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/55">
+          The page you&apos;re looking for doesn&apos;t exist or has moved.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link
-            href="/"
-            className="rounded-md border border-stone-600 px-5 py-2.5 text-sm uppercase tracking-[0.2em] text-stone-200 transition hover:bg-white/5"
-          >
-            Portfolio
-          </Link>
-          <Link
-            href="/interview"
-            className="rounded-md border border-red-400/40 bg-gradient-to-b from-[#5a1a16] to-[#2a0b09] px-5 py-2.5 text-sm font-bold uppercase tracking-[0.2em] text-red-100 transition hover:brightness-125"
-          >
-            Play the interview
-          </Link>
+        <div className="mt-9 flex justify-center">
+          <FxButton href="/" variant="primary" arrow>
+            Back to the portfolio
+          </FxButton>
         </div>
       </div>
     </main>

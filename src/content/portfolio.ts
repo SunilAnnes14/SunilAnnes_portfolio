@@ -46,8 +46,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // Only the strongest work goes here; The Interview has its own featured section on the homepage,
-  // and everything else is one click away via profile.moreProjectsUrl.
+  // Only the strongest work goes here; everything else is one click away via profile.moreProjectsUrl.
   {
     title: "Chennai Flood Watch",
     tag: "Full-stack",
@@ -86,7 +85,7 @@ export const projects: Project[] = [
 
 /**
  * Not shown on the site yet. To feature one, move it into `projects` above
- * (its shell, description and mini demo are already set up in projectHighlights.ts).
+ * (its description and mini demo are already set up in projectHighlights.ts).
  */
 export const heldBackProjects: Project[] = [
   {

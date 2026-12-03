@@ -3,19 +3,19 @@
 import Link from "next/link";
 import { useState, type PointerEvent, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion, useMotionValue, useSpring } from "motion/react";
+import { GlassLayer } from "../glass/GlassLayer";
 
+/** primary: warm-tinted glass for the main action. glass: clear glass for everything else. */
 const VARIANT = {
-  danger:
-    "border-red-400/40 bg-gradient-to-b from-[#5a1a16] to-[#2a0b09] text-red-100 font-bold shadow-[0_0_30px_rgba(200,40,30,0.3)] hover:shadow-[0_0_40px_rgba(220,50,40,0.45)]",
-  amber: "border-amber-300/50 bg-amber-300/10 text-amber-100 font-bold hover:bg-amber-300/20 hover:shadow-[0_0_30px_rgba(252,211,77,0.2)]",
-  ghost: "border-stone-600 text-stone-200 hover:bg-white/5 hover:border-stone-400",
+  primary: "text-amber-50 hover:brightness-110",
+  glass: "text-white/90 hover:text-white",
 } as const;
 
-const RIPPLE = { danger: "bg-red-200/30", amber: "bg-amber-200/30", ghost: "bg-white/20" } as const;
+const RIPPLE = { primary: "bg-amber-100/30", glass: "bg-white/25" } as const;
 
 const SIZE = {
-  md: "px-5 py-3 text-sm tracking-[0.2em]",
-  sm: "px-3.5 py-2 text-[11px] tracking-[0.2em]",
+  md: "h-12 px-6 text-sm",
+  sm: "h-9 px-4 text-[13px]",
 } as const;
 
 const MAX_PULL = 6; // px the button leans toward the cursor
@@ -31,17 +31,17 @@ interface Ripple {
 }
 
 /**
- * Call-to-action link: tilts in 3D and leans toward the cursor (mouse only), sweeps a light across
- * on hover, sends a ripple out from where it's clicked, and presses down. With `arrow`, a → slides
- * on hover. Red buttons breathe a soft glow. Reduced motion keeps only colour changes and fades.
+ * Liquid-glass call-to-action link: tilts in 3D and leans toward the cursor (mouse only), sweeps a
+ * highlight across the glass on hover, sends a ripple out from where it's clicked, and presses
+ * down. With `arrow`, a → slides on hover. Reduced motion keeps only colour changes and fades.
  */
 export function FxButton({
   href,
   children,
-  variant = "ghost",
+  variant = "glass",
   size = "md",
   external = false,
-  uppercase = true,
+  uppercase = false,
   arrow = false,
   className = "",
 }: {
@@ -50,7 +50,7 @@ export function FxButton({
   variant?: keyof typeof VARIANT;
   size?: keyof typeof SIZE;
   external?: boolean;
-  /** Set false for text that must keep its case, such as an email address. */
+  /** Small-caps style label. Off by default; email addresses must keep their case. */
   uppercase?: boolean;
   /** Adds a trailing arrow that slides on hover. */
   arrow?: boolean;
@@ -85,21 +85,15 @@ export function FxButton({
     setRipples((list) => [...list, { id: e.timeStamp, x: e.clientX - r.left, y: e.clientY - r.top, size }]);
   };
 
-  const cls = `group relative inline-flex items-center justify-center overflow-hidden rounded-md border ${uppercase ? "uppercase" : ""} outline-none transition-[background-color,box-shadow,border-color,filter] duration-300 focus-visible:ring-2 focus-visible:ring-amber-300/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090a] ${VARIANT[variant]} ${SIZE[size]} ${className}`;
+  const cls = `group relative isolate inline-flex items-center justify-center overflow-hidden rounded-full font-medium ${uppercase ? "uppercase tracking-[0.14em]" : "tracking-[-0.005em]"} outline-none transition-[color,filter] duration-300 focus-visible:ring-2 focus-visible:ring-amber-200/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c] ${VARIANT[variant]} ${SIZE[size]} ${className}`;
 
   const inner = (
     <>
-      {/* soft breathing glow on the red buttons */}
-      {variant === "danger" && (
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 animate-[pulse_2.6s_ease-in-out_infinite] bg-[radial-gradient(ellipse_at_center,rgba(248,113,113,0.22),transparent_70%)] motion-reduce:hidden"
-        />
-      )}
-      {/* light sweep */}
+      <GlassLayer radius="pill" bezel={size === "sm" ? 9 : 12} refraction={size === "sm" ? 18 : 26} tone={variant === "primary" ? "accent" : "clear"} />
+      {/* highlight sweeping across the glass */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[400%] motion-reduce:hidden"
+        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[400%] motion-reduce:hidden"
       />
       {/* click ripples */}
       <AnimatePresence>

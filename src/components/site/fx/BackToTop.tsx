@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { GlassLayer } from "../glass/GlassLayer";
 
-/** Small floating button that appears after you scroll down, styled as a shell standing on its brass head. */
+/** Small floating glass button that appears after you scroll down. */
 export function BackToTop() {
   const [show, setShow] = useState(false);
 
@@ -43,19 +44,11 @@ export function BackToTop() {
             exit={{ opacity: 0, y: 16 }}
             whileHover={{ y: -4 }}
             whileTap={{ scale: 0.92 }}
-            className="fixed bottom-5 right-5 z-30 grid h-12 w-12 place-items-center rounded-full border border-stone-700 bg-[#0d0e10]/90 shadow-[0_10px_30px_rgba(0,0,0,0.5)] outline-none backdrop-blur hover:border-amber-300/50 focus-visible:ring-2 focus-visible:ring-amber-300/80"
+            className="fixed bottom-5 right-5 z-30 isolate grid h-12 w-12 place-items-center rounded-full text-white/85 outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-amber-200/80"
           >
-            <svg viewBox="0 0 24 40" className="h-7 w-4" aria-hidden>
-              <rect x="4" y="1" width="16" height="26" rx="3" fill="#b3261e" />
-              <rect x="4" y="1" width="16" height="26" rx="3" fill="url(#btt-sheen)" />
-              <rect x="3" y="25" width="18" height="12" rx="1.5" fill="#d4a845" />
-              <rect x="2" y="35" width="20" height="4" rx="1" fill="#a07a2c" />
-              <defs>
-                <linearGradient id="btt-sheen" x1="0" x2="1">
-                  <stop offset="0" stopColor="#fff" stopOpacity="0.25" />
-                  <stop offset="1" stopColor="#000" stopOpacity="0.3" />
-                </linearGradient>
-              </defs>
+            <GlassLayer radius="pill" bezel={12} refraction={22} dispersion />
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 19V5M6 11l6-6 6 6" />
             </svg>
           </motion.button>
         )}

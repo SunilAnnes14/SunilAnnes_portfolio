@@ -1,13 +1,17 @@
-# The Interview: Sunil Annes S K's portfolio
+# Sunil Annes S K: portfolio
 
-A portfolio you have to survive. You sit across a desk from the Recruiter, a figure in a suit with a CRT monitor for a head. Between you is a shotgun loaded with a known number of live and blank shells in an unknown order. Clear each of the three rounds to unlock more of the dossier: About, Skills, Projects, Timeline and Contact.
+A liquid-glass portfolio: floating glass surfaces that refract the page behind them, with scroll-linked 3D depth and mouse-driven motion. It also hides a game, *The Interview*: a portfolio you have to survive. You sit across a desk from the Recruiter, a figure in a suit with a CRT monitor for a head. Between you is a shotgun loaded with a known number of live and blank shells in an unknown order. Clear each of the three rounds to unlock more of the dossier.
 
 | Route | What it is |
 |---|---|
-| `/` | The portfolio: a hero with a live 3D view of the Recruiter's office, about, the featured game, project highlights, skills, timeline and contact. |
-| `/interview` | The game in real-time 3D (React Three Fiber), with a lightweight 2D view as a toggle and an automatic fallback. A 7-step tutorial opens on the first turn and can be skipped or replayed from "How to play". |
+| `/` | The portfolio: hero with portrait, about, selected projects, skills, timeline and contact. |
+| `/interview` | Hidden page: the game in real-time 3D (React Three Fiber), with a lightweight 2D view as a toggle and an automatic fallback. Not linked from the portfolio and marked `noindex`; open the command menu (Ctrl K / ⌘K) and type "interview". |
 
-`/resume` redirects to `/`. Unknown pages show a themed 404, and the site has a generated share image (`/opengraph-image`) and an SVG icon.
+`/resume` redirects to `/`. Unknown pages show a 404, and the site has a generated share image (`/opengraph-image`) and an SVG icon.
+
+## Liquid glass
+
+Glass surfaces use `<GlassLayer>` ([`src/components/site/glass`](src/components/site/glass)). On desktop Chromium the backdrop is refracted through an SVG displacement filter (`backdrop-filter: url(#…)`), generated per element size from a rounded-rectangle bevel ([`displacementMap.ts`](src/components/site/glass/displacementMap.ts), unit-tested). Safari, Firefox, touch devices and "reduce transparency" get frosted glass instead. Content cards use static `.glass-card` styling so long pages stay smooth.
 
 ## Run it
 

@@ -21,14 +21,14 @@ export function Timeline({ items }: { items: Job[] }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <ol ref={ref} className="relative space-y-8 pl-6">
+      <ol ref={ref} className="relative space-y-5 pl-8">
         {/* faint track + the drawn rail */}
-        <span aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-stone-800" />
-        <motion.span aria-hidden className="absolute bottom-0 left-0 top-0 w-px origin-top bg-amber-300/70" style={{ scaleY: rail }} />
+        <span aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-white/[0.08]" />
+        <motion.span aria-hidden className="absolute bottom-0 left-0 top-0 w-px origin-top bg-gradient-to-b from-amber-200 via-amber-200/60 to-amber-200/10" style={{ scaleY: rail }} />
         {items.map((j) => (
           <motion.li
             key={j.company + j.period}
-            className="relative"
+            className="glass-card relative rounded-2xl p-5 sm:p-6"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-80px" }}
@@ -41,14 +41,13 @@ export function Timeline({ items }: { items: Job[] }) {
           >
             <motion.span
               aria-hidden
-              className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-amber-300 bg-[#08090a]"
+              className="absolute -left-[37px] top-7 h-3 w-3 rounded-full border border-white/40 bg-[radial-gradient(circle_at_35%_30%,#fff,#fde68a_45%,#a16207)] shadow-[0_0_10px_rgba(253,230,138,0.45)]"
               variants={{ hidden: { scale: 0 }, show: { scale: 1, transition: { type: "spring", stiffness: 500, damping: 18, delay: 0.15 } } }}
             />
-            <p className="text-xs uppercase tracking-widest text-stone-500">{j.period}</p>
-            <p className="mt-1 text-lg text-stone-100">
-              {j.role} <span className="text-stone-400">· {j.company}</span>
-            </p>
-            <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-stone-400">
+            <p className="font-code text-[11px] uppercase tracking-[0.14em] text-white/45">{j.period}</p>
+            <p className="mt-2 text-lg font-medium tracking-[-0.01em] text-white">{j.role}</p>
+            <p className="text-sm text-white/55">{j.company}</p>
+            <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-white/60 marker:text-white/25">
               {j.points.map((pt) => (
                 <li key={pt}>{pt}</li>
               ))}

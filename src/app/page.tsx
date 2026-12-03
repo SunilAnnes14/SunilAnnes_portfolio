@@ -1,88 +1,90 @@
-import { experience, profile, skills } from "@/content/portfolio";
-import { shellProjects } from "@/content/projectHighlights";
+import { experience, profile, projects, skills } from "@/content/portfolio";
+import { featuredProjects } from "@/content/projectHighlights";
 import { ProjectsSection } from "@/components/site/projects/ProjectsSection";
 import { AboutSection } from "@/components/site/about/AboutSection";
+import { Portrait } from "@/components/site/about/Portrait";
 import { BackToTop } from "@/components/site/fx/BackToTop";
 import { CopyEmail } from "@/components/site/fx/CopyEmail";
-import { FxButton } from "@/components/site/fx/FxButton";
 import { CursorFollower } from "@/components/site/fx/CursorFollower";
 import { Depth3D } from "@/components/site/fx/Depth3D";
-import { FactFan } from "@/components/site/fx/FactFan";
+import { FxButton } from "@/components/site/fx/FxButton";
+import { GlassDrift } from "@/components/site/fx/GlassDrift";
 import { CursorGlow, HeroGlow } from "@/components/site/fx/HeroGlow";
 import { MouseDepth } from "@/components/site/fx/MouseDepth";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/fx/Reveal";
-import { ScrollShells } from "@/components/site/fx/ScrollShells";
 import { ScrollTilt } from "@/components/site/fx/ScrollTilt";
 import { Timeline } from "@/components/site/fx/Timeline";
-import { HeroVisual } from "@/components/site/HeroVisual";
+import { GlassLayer } from "@/components/site/glass/GlassLayer";
 import { RoleTicker } from "@/components/site/RoleTicker";
 import { SiteNav } from "@/components/site/SiteNav";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-[11px] font-bold uppercase tracking-[0.35em] text-amber-300/90">{children}</p>;
+  return <p className="font-code text-[11px] uppercase tracking-[0.18em] text-amber-200/80">{children}</p>;
 }
 
-function SectionHeading({ id, eyebrow, title }: { id: string; eyebrow: string; title: string }) {
+function SectionHeading({ id, eyebrow, title, intro }: { id: string; eyebrow: string; title: string; intro?: string }) {
   return (
-    <div id={id} className="mb-8 scroll-mt-24">
+    <div id={id} className="mb-10 scroll-mt-28">
       <Reveal>
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="mt-2 font-display text-3xl text-stone-100 sm:text-4xl">{title}</h2>
+        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">{title}</h2>
+        {intro && <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-white/55">{intro}</p>}
       </Reveal>
     </div>
   );
 }
 
-const FEATURE_FACTS = [
-  { k: "1 or 3 rounds", v: "Quick unlocks everything in one win; Full goes round by round" },
-  { k: "7 items", v: "Debugger, Hotfix, Friday Deploy and friends" },
-  { k: "~2 min", v: "a full run, with a 30-second tutorial" },
-];
+const linkClass =
+  "rounded underline-offset-4 outline-none transition-colors hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-amber-200/80";
 
-const ENGINEERING = [
-  "Pure TypeScript rules engine: a deterministic reducer with a seeded RNG, no React inside.",
-  "Recruiter AI reasons from public shell counts plus what it privately knows, and gets sharper each round.",
-  "2,000-game balance simulation in the test suite keeps the odds fair.",
-  "Real-time 3D with React Three Fiber, procedural models, and a lightweight 2D mode for slower devices.",
-];
-
-const linkClass = "rounded underline-offset-4 outline-none transition-colors hover:text-stone-100 hover:underline focus-visible:ring-2 focus-visible:ring-amber-300/80";
+/** The project still in progress, shown on the portrait ("Currently building"). */
+const building = projects.find((p) => p.tag?.includes("In progress"))?.title ?? projects[0].title;
 
 export default function Home() {
   return (
-    <div className="min-h-dvh bg-[#08090a] text-stone-200">
+    <div
+      className="relative isolate min-h-dvh overflow-x-clip font-sans text-white/80 selection:bg-amber-200/30 selection:text-white"
+      style={{
+        background:
+          "radial-gradient(900px circle at 78% 4%, rgb(251 191 36 / 0.11), transparent 65%), radial-gradient(800px circle at 8% 46%, rgb(148 163 184 / 0.08), transparent 70%), radial-gradient(700px circle at 92% 82%, rgb(251 191 36 / 0.06), transparent 70%), #0a0a0c",
+      }}
+    >
+      {/* Faint grid behind everything, so the glass has something to bend. */}
+      <div aria-hidden className="site-grid pointer-events-none absolute inset-0 -z-10" />
+
       <SiteNav />
 
       <main>
         {/* hero */}
-        <section className="relative overflow-hidden border-b border-stone-800/70">
+        <section className="relative overflow-hidden">
           <HeroGlow />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.05fr_1fr] md:py-20">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-32 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:pb-28 md:pt-40">
             <MouseDepth shift={8}>
-              <p className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-stone-400">
+              <p className="relative isolate inline-flex items-center gap-2 rounded-full py-1.5 pl-3 pr-3.5 text-[13px] text-white/80">
+                <GlassLayer radius="pill" bezel={10} refraction={18} />
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
                 </span>
                 {profile.availability}
               </p>
-              <h1 className="mt-5 font-display text-5xl leading-[1.05] text-stone-50 sm:text-6xl">{profile.name}</h1>
-              <p className="mt-2 text-lg text-amber-200/90">
+              <h1 className="mt-7 text-5xl font-semibold leading-[1.02] tracking-[-0.045em] text-white sm:text-7xl">{profile.name}</h1>
+              <p className="mt-4 text-lg font-medium tracking-[-0.01em] text-amber-100/90 sm:text-xl">
                 <RoleTicker roles={profile.roles} />
               </p>
-              <p className="mt-1 text-sm text-stone-400">
+              <p className="mt-2 text-sm text-white/45">
                 {profile.education} · {profile.location}
               </p>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-stone-300">{profile.headline}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <FxButton href="/interview" variant="danger" arrow>
-                  Survive the interview
+              <p className="mt-7 max-w-xl text-base leading-relaxed text-white/65 sm:text-[17px]">{profile.headline}</p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <FxButton href="#work" variant="primary" arrow>
+                  View my work
                 </FxButton>
-                <FxButton href="#work" variant="ghost">
-                  See my work
+                <FxButton href="#contact" variant="glass">
+                  Get in touch
                 </FxButton>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-stone-400">
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/50">
                 {profile.links.map((l) => (
                   <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={linkClass}>
                     {l.label}
@@ -92,13 +94,12 @@ export default function Home() {
                   {profile.email}
                 </a>
               </div>
-              <p className="mt-5 hidden text-xs text-stone-600 sm:block">
-                Tip: press <kbd className="rounded border border-stone-700 px-1 font-mono text-stone-400">Ctrl K</kbd> to open the command terminal.
-              </p>
             </MouseDepth>
-            <ScrollTilt>
+            <ScrollTilt className="mx-auto w-full max-w-[420px]">
               <MouseDepth tilt={6}>
-                <HeroVisual />
+                <Reveal>
+                  <Portrait name={profile.name} location={profile.location} building={building} />
+                </Reveal>
               </MouseDepth>
             </ScrollTilt>
           </div>
@@ -107,67 +108,31 @@ export default function Home() {
         {/* about */}
         <AboutSection />
 
-        {/* featured: the interview */}
-        <section className="border-y border-stone-800/70 bg-[#0b0c0e]">
-          <Depth3D className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <div className="grid gap-10 md:grid-cols-2">
-            <div>
-              <Reveal>
-                <Eyebrow>Featured project</Eyebrow>
-                <h2 className="mt-2 font-display text-3xl text-stone-100 sm:text-4xl">The Interview</h2>
-                <p className="mt-4 leading-relaxed text-stone-300">
-                  Most portfolios ask you to scroll. This one asks you to sit down across from the Recruiter. A shotgun
-                  is loaded with a known number of live and blank shells in an unknown order. Read the odds, use your
-                  items, and outlast it to unlock the dossier.
-                </p>
-              </Reveal>
-              <FactFan facts={FEATURE_FACTS} className="mt-6 grid grid-cols-3 gap-3" />
-              <Reveal delay={0.3} className="mt-8">
-                <FxButton href="/interview" variant="amber" arrow>
-                  Play it now
-                </FxButton>
-              </Reveal>
-            </div>
-            <div>
-              <Reveal delay={0.1}>
-                <p className="text-[11px] font-bold uppercase tracking-[0.35em] text-stone-500">Under the hood</p>
-              </Reveal>
-              <RevealGroup as="ul" className="mt-4 space-y-3" stagger={0.1} delay={0.15}>
-                {ENGINEERING.map((e) => (
-                  <RevealItem as="li" key={e} className="flex gap-3 text-sm leading-relaxed text-stone-300">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" />
-                    {e}
-                  </RevealItem>
-                ))}
-              </RevealGroup>
-            </div>
-          </div>
+        {/* work */}
+        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <SectionHeading id="work" eyebrow="Work" title="Selected projects" intro="A few things I've built recently, from full-stack apps to AI experiments." />
+          <Depth3D max={4}>
+            <ProjectsSection projects={featuredProjects} moreUrl={profile.moreProjectsUrl} />
           </Depth3D>
         </section>
 
-        {/* work */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <SectionHeading id="work" eyebrow="Work" title="Project highlights" />
-          <ProjectsSection projects={shellProjects} moreUrl={profile.moreProjectsUrl} />
-        </section>
-
         {/* skills */}
-        <section className="relative overflow-hidden border-y border-stone-800/70 bg-[#0b0c0e]">
-          <CursorGlow size={520} start={[0.2, 0.4]} color="252,211,77" strength={0.06} />
-          <Depth3D className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <section className="relative overflow-hidden">
+          <CursorGlow size={560} start={[0.2, 0.4]} color="253,230,138" strength={0.07} />
+          <Depth3D className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <SectionHeading id="skills" eyebrow="Skills" title="What I work with" />
-            <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {skills.map((g, gi) => (
-                <div key={g.group}>
+                <div key={g.group} className="glass-card rounded-2xl p-5">
                   <Reveal delay={(gi % 3) * 0.08}>
-                    <p className="text-xs uppercase tracking-[0.25em] text-stone-500">{g.group}</p>
+                    <p className="font-code text-[11px] uppercase tracking-[0.16em] text-white/45">{g.group}</p>
                   </Reveal>
-                  <RevealGroup as="ul" className="mt-3 flex flex-wrap gap-1.5" stagger={0.04} delay={0.1 + (gi % 3) * 0.08}>
+                  <RevealGroup as="ul" className="mt-4 flex flex-wrap gap-1.5" stagger={0.04} delay={0.1 + (gi % 3) * 0.08}>
                     {g.items.map((s) => (
                       <RevealItem
                         as="li"
                         key={s}
-                        className="cursor-default rounded border border-stone-700 px-2.5 py-1 text-sm text-stone-200 transition-[border-color,background-color,color] duration-200 hover:border-amber-300/60 hover:bg-amber-300/10 hover:text-amber-100"
+                        className="cursor-default rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[13px] text-white/75 transition-[border-color,background-color,color] duration-200 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
                       >
                         {s}
                       </RevealItem>
@@ -180,7 +145,7 @@ export default function Home() {
         </section>
 
         {/* experience */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <SectionHeading id="experience" eyebrow="Timeline" title="Education & journey" />
           <Depth3D max={4}>
             <Timeline items={experience} />
@@ -188,47 +153,45 @@ export default function Home() {
         </section>
 
         {/* contact */}
-        <section id="contact" className="relative scroll-mt-24 overflow-hidden border-t border-stone-800/70">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-64"
-            style={{ background: "radial-gradient(ellipse 50% 100% at 50% 100%, rgba(252,211,77,0.07), transparent 70%)" }}
-          />
-          <CursorGlow size={560} start={[0.5, 0.6]} color="252,211,77" strength={0.07} />
-          <Depth3D className="relative mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
-            <Reveal>
-              <Eyebrow>Contact</Eyebrow>
-              <h2 className="mt-3 font-display text-4xl text-stone-100 sm:text-5xl">Let&apos;s talk.</h2>
-              <p className="mx-auto mt-4 max-w-xl text-stone-400">
-                Offering an internship, a research collaboration, or just want to argue about the Recruiter&apos;s AI? My
-                inbox is open.
-              </p>
-            </Reveal>
-            <Reveal delay={0.15} className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <FxButton href={`mailto:${profile.email}`} variant="amber" uppercase={false} className="tracking-wider">
-                {profile.email}
-              </FxButton>
-              <CopyEmail email={profile.email} />
-            </Reveal>
-            <Reveal delay={0.25} className="mt-6 flex justify-center gap-6 text-sm text-stone-400">
-              {profile.links.map((l) => (
-                <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={linkClass}>
-                  {l.label}
-                </a>
-              ))}
-            </Reveal>
+        <section id="contact" className="relative scroll-mt-28 overflow-hidden px-4 pb-24 pt-12 sm:px-6">
+          <CursorGlow size={620} start={[0.5, 0.55]} color="253,230,138" strength={0.12} />
+          <Depth3D className="relative mx-auto max-w-4xl">
+            <div className="relative isolate overflow-hidden rounded-[36px] px-6 py-14 text-center sm:px-12 sm:py-20">
+              <GlassLayer radius={36} bezel={30} refraction={56} dispersion />
+              <Reveal>
+                <Eyebrow>Contact</Eyebrow>
+                <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">Let&apos;s talk.</h2>
+                <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-white/60">
+                  Open to internships, research collaborations and interesting problems. The quickest way to reach me is
+                  email.
+                </p>
+              </Reveal>
+              <Reveal delay={0.15} className="mt-9 flex flex-wrap items-center justify-center gap-3">
+                <FxButton href={`mailto:${profile.email}`} variant="primary">
+                  {profile.email}
+                </FxButton>
+                <CopyEmail email={profile.email} />
+              </Reveal>
+              <Reveal delay={0.25} className="mt-7 flex justify-center gap-6 text-sm text-white/50">
+                {profile.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={linkClass}>
+                    {l.label}
+                  </a>
+                ))}
+              </Reveal>
+            </div>
           </Depth3D>
         </section>
       </main>
 
-      <footer className="border-t border-stone-800/70 py-6 text-center text-xs text-stone-600">
-        © {profile.name} · Built with Next.js and React Three Fiber ·{" "}
+      <footer className="border-t border-white/[0.06] py-7 text-center text-xs text-white/35">
+        © {profile.name} · Built with Next.js ·{" "}
         <span className="hidden sm:inline">
-          press <kbd className="rounded border border-stone-700 px-1 font-mono text-stone-400">Ctrl K</kbd> for the terminal
+          press <kbd className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-code text-white/55">Ctrl K</kbd> to search
         </span>
       </footer>
 
-      <ScrollShells />
+      <GlassDrift />
       <BackToTop />
       <CursorFollower />
     </div>

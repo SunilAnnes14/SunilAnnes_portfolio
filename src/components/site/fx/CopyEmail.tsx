@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { GlassLayer } from "../glass/GlassLayer";
 
 /** Copies an address to the clipboard and confirms with a short "Copied" state. */
 export function CopyEmail({ email, className = "" }: { email: string; className?: string }) {
@@ -27,9 +28,10 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
     <button
       type="button"
       onClick={copy}
-      className={`relative inline-flex min-w-[8.5rem] items-center justify-center gap-2 rounded-md border border-stone-600 px-4 py-3 text-sm uppercase tracking-[0.2em] text-stone-300 outline-none transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-stone-400 hover:text-stone-100 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-amber-300/80 motion-reduce:transform-none ${className}`}
+      className={`relative isolate inline-flex h-12 min-w-[8.5rem] items-center justify-center gap-2 rounded-full px-6 text-sm font-medium text-white/85 outline-none transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-white active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-amber-200/80 motion-reduce:transform-none ${className}`}
       aria-label={copied ? "Email address copied" : `Copy ${email}`}
     >
+      <GlassLayer radius="pill" bezel={12} refraction={26} />
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={copied ? "done" : "copy"}
@@ -39,7 +41,7 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
           transition={{ duration: 0.18 }}
           className={copied ? "text-emerald-300" : undefined}
         >
-          {copied ? "Copied ✓" : "Copy email"}
+          {copied ? "Copied" : "Copy email"}
         </motion.span>
       </AnimatePresence>
       <span className="sr-only" aria-live="polite">

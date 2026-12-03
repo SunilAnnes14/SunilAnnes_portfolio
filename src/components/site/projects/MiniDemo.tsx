@@ -441,7 +441,7 @@ export function MiniDemo({ kind, paused, label }: { kind: DemoKind; paused: bool
   const step = useDemoClock(paused, reduced);
   const Demo = DEMOS[kind];
   return (
-    <div className="rounded-md border border-stone-800 bg-black/50">
+    <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-black/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
       <svg
         viewBox="0 0 240 110"
         className={`${s.svg} ${paused ? s.paused : ""} block h-auto w-full`}

@@ -1,4 +1,4 @@
-/* Scoped to the Shell Loader mini demos; nothing here is global. */
+/* Scoped to the project mini demos; nothing here is global. */
 
 .svg * {
   transform-box: fill-box;

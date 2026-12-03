@@ -8,7 +8,7 @@ export interface NavItem {
   label: string;
 }
 
-/** Desktop nav links; the one for the section you're reading lights up with a sliding underline. */
+/** Desktop nav links; a small glass droplet slides to the one for the section you're reading. */
 export function NavLinks({ links }: { links: NavItem[] }) {
   const [active, setActive] = useState<string | null>(null);
 
@@ -42,28 +42,28 @@ export function NavLinks({ links }: { links: NavItem[] }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <ul className="hidden items-center gap-6 text-xs uppercase tracking-[0.2em] md:flex">
+      <ul className="hidden items-center gap-1 text-[13px] md:flex">
         {links.map((l) => {
           const on = active === l.href.slice(1);
           return (
             <li key={l.href} className="relative">
+              {on && (
+                <motion.span
+                  layoutId="nav-droplet"
+                  className="absolute inset-0 rounded-full bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_0_0_1px_rgba(255,255,255,0.06)]"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  aria-hidden
+                />
+              )}
               <a
                 href={l.href}
                 aria-current={on ? "true" : undefined}
-                className={`rounded px-0.5 py-1 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-amber-300/80 ${
-                  on ? "text-amber-200" : "text-stone-400 hover:text-stone-100"
+                className={`relative block rounded-full px-3.5 py-1.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-amber-200/80 ${
+                  on ? "text-white" : "text-white/55 hover:text-white/90"
                 }`}
               >
                 {l.label}
               </a>
-              {on && (
-                <motion.span
-                  layoutId="nav-underline"
-                  className="absolute -bottom-1.5 left-0 right-0 h-px bg-amber-300"
-                  transition={{ type: "spring", stiffness: 500, damping: 40 }}
-                  aria-hidden
-                />
-              )}
             </li>
           );
         })}

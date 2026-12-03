@@ -201,15 +201,25 @@ body {
   background: rgb(20 20 20 / 0.12);
 }
 
-/* The hero surname: each letter empties to an outline and fills again, one after another. */
+/* The hero first name: each letter arrives as an orange outline, then fills. */
+.hero-draw {
+  color: transparent;
+  -webkit-text-stroke: 0.014em var(--accent);
+  animation: hero-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes hero-draw {
+  to { color: var(--accent); }
+}
+
+/* The hero surname: each letter eases to an outline and fills again, one after another. */
 .hero-sweep {
   -webkit-text-stroke: 0.012em #141414;
-  animation: hero-sweep 7s ease-in-out infinite;
+  animation: hero-sweep 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 @keyframes hero-sweep {
-  0%, 52% { color: #141414; }
-  60%, 78% { color: transparent; }
-  86%, 100% { color: #141414; }
+  0%, 40% { color: #141414; }
+  55%, 68% { color: rgb(20 20 20 / 0); }
+  83%, 100% { color: #141414; }
 }
 
 /* Paper card: the light theme's content surface. */

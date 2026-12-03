@@ -11,7 +11,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import portrait from "@/assets/sunil-portrait.webp";
+import portrait from "@/assets/sunil-cutout.webp";
 import type { FeaturedProject } from "@/content/projectHighlights";
 import { OPEN_PROJECT_EVENT } from "../fx/events";
 import { prefersReducedMotion } from "../fx/motionPrefs";
@@ -22,18 +22,41 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** Pastel "covers" for the rotating project card, one per project in turn. */
 const COVERS = ["#d9d3f5", "#cfe3f3", "#f6d2bf", "#d4eadb", "#f3e1a8", "#e9cfe4"];
 
-/** A giant word whose letters rise into place one after another. */
-function BigWord({ word, className, delay = 0, sweep = false }: { word: string; className: string; delay?: number; sweep?: boolean }) {
+/**
+ * A giant word whose letters rise into place one after another on a soft spring. With `draw`,
+ * each letter arrives as an outline and then fills with colour; with `sweep`, the letters keep
+ * taking turns emptying to an outline and filling again. The padded clip keeps the tall glyphs
+ * whole (the line height is tighter than the letters).
+ */
+function BigWord({
+  word,
+  className,
+  delay = 0,
+  draw = false,
+  sweep = false,
+}: {
+  word: string;
+  className: string;
+  delay?: number;
+  draw?: boolean;
+  sweep?: boolean;
+}) {
   return (
-    <span aria-hidden className={`flex overflow-hidden pb-[0.04em] ${className}`}>
+    <span aria-hidden className={`-my-[0.12em] flex overflow-hidden py-[0.12em] ${className}`}>
       {word.split("").map((ch, i) => (
         <motion.span
           key={i}
-          className={`inline-block ${sweep ? "hero-sweep" : ""}`}
-          style={sweep ? { animationDelay: `${2.2 + i * 0.14}s` } : undefined}
-          initial={{ y: "105%" }}
-          animate={{ y: "0%" }}
-          transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.05 }}
+          className={`inline-block will-change-transform ${draw ? "hero-draw" : ""} ${sweep ? "hero-sweep" : ""}`}
+          style={
+            draw
+              ? { animationDelay: `${delay + 0.55 + i * 0.09}s` }
+              : sweep
+                ? { animationDelay: `${3 + i * 0.22}s` }
+                : undefined
+          }
+          initial={{ y: "115%", rotate: 7 }}
+          animate={{ y: "0%", rotate: 0 }}
+          transition={{ type: "spring", stiffness: 55, damping: 14, mass: 0.9, delay: delay + i * 0.08 }}
         >
           {ch}
         </motion.span>
@@ -138,8 +161,8 @@ function Stamp({ text }: { text: string }) {
 }
 
 /**
- * Editorial hero: the first name huge in orange, the photo standing in an arch between the two
- * names, the surname huge in black over the photo's foot (its letters sweep to outline and back).
+ * Editorial hero: the first name huge in orange (in front, always fully visible), the cut-out photo
+ * standing between the two names, the surname huge in black over the photo's foot (its letters sweep to outline and back).
  * Around them: roles and the motto, a rotating shelf of projects, and a note about current work.
  * The names drift apart as the page scrolls and lean with the mouse; an orange dot trails the pointer.
  */
@@ -166,7 +189,9 @@ export function EditorialHero({
   const reduced = useRef<boolean | null>(null);
 
   // Scroll: the names part ways, the photo sinks a little.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const { scrollYProgress: rawScroll } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  // Smoothed, so the parting follows the scroll with a little give instead of jumping with each wheel step.
+  const scrollYProgress = useSpring(rawScroll, { stiffness: 90, damping: 24, restDelta: 0.0005 });
   const firstX = useTransform(scrollYProgress, [0, 1], ["0vw", "-14vw"]);
   const lastX = useTransform(scrollYProgress, [0, 1], ["0vw", "14vw"]);
   const photoY = useTransform(scrollYProgress, [0, 1], [0, 90]);
@@ -216,34 +241,40 @@ export function EditorialHero({
         </h1>
 
         {/* first name */}
-        <motion.div style={{ x: firstX }} className="relative z-0 lg:absolute lg:left-[3vw] lg:top-[104px]">
+        <motion.div style={{ x: firstX }} className="relative z-20 lg:absolute lg:left-[3vw] lg:top-[104px]">
           <motion.div style={{ x: firstLeanX }}>
             <BigWord
               word={first.toUpperCase()}
+              draw
               className="text-[length:var(--fs)] font-black leading-[0.8] tracking-[-0.065em] text-[var(--accent)]"
             />
           </motion.div>
         </motion.div>
 
-        {/* photo in an arch */}
+        {/* the cut-out photo, standing between the names, with a pale disc rising behind it */}
         <motion.div
           style={{ y: photoY }}
-          className="relative z-10 mx-auto -mt-[calc(var(--fs)*0.25)] w-[min(78vw,380px)] lg:absolute lg:bottom-0 lg:left-[35%] lg:mt-0 lg:w-[calc(var(--fs)*2.05)] lg:max-w-[540px]"
+          className="relative z-10 mx-auto mt-2 w-[min(72vw,340px)] lg:absolute lg:bottom-0 lg:left-[45.5%] lg:mt-0 lg:w-[calc(var(--fs)*1.75)] lg:max-w-[520px]"
         >
-          <motion.div style={{ x: photoLeanX, y: photoLeanY }}>
+          <motion.div style={{ x: photoLeanX, y: photoLeanY }} className="relative">
+            <motion.span
+              aria-hidden
+              className="absolute left-1/2 top-[6%] -z-10 aspect-square w-[105%] -translate-x-1/2 rounded-full bg-[var(--paper-2)]"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", stiffness: 45, damping: 14, delay: 0.2 }}
+            />
             <motion.div
-              className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] bg-[var(--paper-2)]"
-              initial={{ clipPath: "inset(100% 0 0 0)" }}
-              animate={{ clipPath: "inset(0% 0 0 0)" }}
-              transition={{ duration: 1.1, ease: EASE, delay: 0.35 }}
+              initial={{ y: 80, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 50, damping: 15, mass: 1, delay: 0.35 }}
             >
               <Image
                 src={portrait}
                 alt={`Portrait of ${first} ${last}`}
-                fill
                 priority
-                sizes="(min-width: 1024px) 540px, 80vw"
-                className="object-cover object-top"
+                sizes="(min-width: 1024px) 520px, 72vw"
+                className="h-auto w-full [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]"
               />
             </motion.div>
           </motion.div>
@@ -302,12 +333,12 @@ export function EditorialHero({
 
         {/* what's on the desk now */}
         <motion.div
-          className="relative z-30 mt-10 w-full max-w-[400px] lg:absolute lg:right-[5vw] lg:top-[calc(104px+var(--fs)*1.85)] lg:mt-0"
+          className="relative z-30 mt-10 w-full max-w-[400px] lg:absolute lg:right-[3vw] lg:top-[calc(104px+var(--fs)*1.85)] lg:mt-0"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE, delay: 1.1 }}
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-black/55">
+          <p className="inline-block rounded-full bg-[var(--paper)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-black/60">
             Currently building <span className="text-[var(--accent)]">·</span> {building}
           </p>
           <a

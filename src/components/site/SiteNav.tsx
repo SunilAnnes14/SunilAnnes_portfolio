@@ -9,6 +9,7 @@ import { GlassLayer } from "./glass/GlassLayer";
 const LINKS: NavItem[] = [
   { href: "#about", label: "About" },
   { href: "#work", label: "Work" },
+  { href: "#game", label: "Game" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Timeline" },
 ];

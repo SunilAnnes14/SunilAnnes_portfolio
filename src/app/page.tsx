@@ -15,6 +15,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/site/fx/Reveal";
 import { ScrollTilt } from "@/components/site/fx/ScrollTilt";
 import { Timeline } from "@/components/site/fx/Timeline";
 import { GlassLayer } from "@/components/site/glass/GlassLayer";
+import { GameFeature } from "@/components/site/GameFeature";
 import { RoleTicker } from "@/components/site/RoleTicker";
 import { SiteNav } from "@/components/site/SiteNav";
 
@@ -115,6 +116,9 @@ export default function Home() {
             <ProjectsSection projects={featuredProjects} moreUrl={profile.moreProjectsUrl} />
           </Depth3D>
         </section>
+
+        {/* the game */}
+        <GameFeature />
 
         {/* skills */}
         <section className="relative overflow-hidden">

@@ -4,13 +4,14 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { profile } from "@/content/portfolio";
+import { game } from "@/content/game";
 import { featuredProjects } from "@/content/projectHighlights";
 import { GlassLayer } from "../glass/GlassLayer";
 import { OPEN_PROJECT_EVENT } from "./events";
 
 interface Command {
   id: string;
-  group: "Go to" | "Projects" | "Actions" | "Hidden";
+  group: "Go to" | "Projects" | "Play" | "Actions";
   label: string;
   hint?: string;
   /** Longer description, shown under the list while this command is highlighted. */
@@ -18,13 +19,6 @@ interface Command {
   keywords: string;
   run: () => void;
 }
-
-/** What the hidden game is, shown when its entry is highlighted. */
-export const GAME_DESCRIPTION =
-  "A portfolio you have to survive. Sit across the desk from the Recruiter and take turns with a shotgun loaded with live and blank shells in an unknown order. Read the odds, use seven items like the Debugger, Hotfix and Friday Deploy, and outlast it to unlock the dossier. Quick mode is one round, Full mode is three; a run takes about two minutes, with a 30-second tutorial.";
-
-/** Words that reveal the hidden page. It never shows in the default list. */
-const SECRET = /\b(interview|game|play|recruiter|secret|hidden)/;
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const noop = () => () => {};
@@ -72,6 +66,7 @@ export function CommandPalette() {
     return [
       go("about", "About", "bio who intro"),
       go("work", "Work", "projects highlights"),
+      go("game", "Game", "interview play recruiter"),
       go("skills", "Skills", "stack tech languages"),
       go("experience", "Timeline", "education journey experience"),
       go("contact", "Contact", "email talk hire"),
@@ -86,6 +81,15 @@ export function CommandPalette() {
           window.dispatchEvent(new CustomEvent(OPEN_PROJECT_EVENT, { detail: p.id }));
         },
       })),
+      {
+        id: "interview",
+        group: "Play",
+        label: `Play ${game.title}`,
+        hint: "Browser game",
+        detail: `${game.tagline} ${game.description}`,
+        keywords: "interview game play recruiter",
+        run: () => router.push(game.href),
+      },
       {
         id: "copy-email",
         group: "Actions",
@@ -119,26 +123,13 @@ export function CommandPalette() {
           window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent("Let's talk about a role")}`;
         },
       },
-      {
-        id: "interview",
-        group: "Hidden",
-        label: "The Interview",
-        hint: "Hidden game",
-        detail: GAME_DESCRIPTION,
-        keywords: "interview game play recruiter secret hidden",
-        run: () => router.push("/interview"),
-      },
     ];
   }, [router]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const secretAsked = q.length > 0 && SECRET.test(q);
-    const visible = commands.filter((c) => c.group !== "Hidden" || secretAsked);
-    if (!q) return visible;
-    const matches = visible.filter((c) => `${c.label} ${c.group} ${c.keywords}`.toLowerCase().includes(q));
-    // Whoever goes looking for the secret finds it first.
-    return secretAsked ? [...matches.filter((c) => c.group === "Hidden"), ...matches.filter((c) => c.group !== "Hidden")] : matches;
+    if (!q) return commands;
+    return commands.filter((c) => `${c.label} ${c.group} ${c.keywords}`.toLowerCase().includes(q));
   }, [commands, query]);
 
   const active = Math.min(cursor, Math.max(0, results.length - 1));

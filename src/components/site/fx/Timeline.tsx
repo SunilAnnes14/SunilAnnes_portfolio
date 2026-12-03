@@ -24,7 +24,7 @@ export function Timeline({ items }: { items: Job[] }) {
       <ol ref={ref} className="relative space-y-5 pl-8">
         {/* faint track + the drawn rail */}
         <span aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-white/[0.08]" />
-        <motion.span aria-hidden className="absolute bottom-0 left-0 top-0 w-px origin-top bg-gradient-to-b from-[#ff8ad8] via-[#a99bff]/70 to-[#7cc8ff]/10" style={{ scaleY: rail }} />
+        <motion.span aria-hidden className="absolute bottom-0 left-0 top-0 w-px origin-top bg-gradient-to-b from-[#8af0ff] via-[#8b9bff]/70 to-[#6ef5c8]/10" style={{ scaleY: rail }} />
         {items.map((j) => (
           <motion.li
             key={j.company + j.period}
@@ -41,7 +41,7 @@ export function Timeline({ items }: { items: Job[] }) {
           >
             <motion.span
               aria-hidden
-              className="absolute -left-[37px] top-7 h-3 w-3 rounded-full border border-white/40 bg-[radial-gradient(circle_at_35%_30%,#fff,#c8b8ff_40%,#ff5ec4)] shadow-[0_0_10px_rgba(255,94,196,0.45)]"
+              className="absolute -left-[37px] top-7 h-3 w-3 rounded-full border border-white/40 bg-[radial-gradient(circle_at_35%_30%,#fff,#c8b8ff_40%,#5ee7ff)] shadow-[0_0_10px_rgba(94,231,255,0.45)]"
               variants={{ hidden: { scale: 0 }, show: { scale: 1, transition: { type: "spring", stiffness: 500, damping: 18, delay: 0.15 } } }}
             />
             <p className="font-code text-[11px] uppercase tracking-[0.14em] text-white/45">{j.period}</p>

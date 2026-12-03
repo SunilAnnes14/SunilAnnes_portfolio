@@ -65,7 +65,7 @@ export function NavLinks({ links }: { links: NavItem[] }) {
                 }`}
               >
                 {l.label}
-                {l.highlight && <span aria-hidden className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#ff5ec4] shadow-[0_0_6px_#ff5ec4]" />}
+                {l.highlight && <span aria-hidden className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#5ee7ff] shadow-[0_0_6px_#5ee7ff]" />}
               </a>
             </li>
           );

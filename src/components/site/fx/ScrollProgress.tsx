@@ -9,7 +9,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden
-      className="absolute inset-x-8 bottom-0 h-px origin-left bg-gradient-to-r from-[#ff5ec4]/0 via-[#a99bff] to-[#7cc8ff]"
+      className="absolute inset-x-8 bottom-0 h-px origin-left bg-gradient-to-r from-[#5ee7ff]/0 via-[#8b9bff] to-[#6ef5c8]"
       style={{ scaleX }}
     />
   );

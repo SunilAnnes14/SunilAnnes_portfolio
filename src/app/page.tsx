@@ -48,7 +48,7 @@ export default function Home() {
       className="relative isolate min-h-dvh overflow-x-clip font-sans text-white/80 selection:bg-white/20 selection:text-white"
       style={{
         background:
-          "radial-gradient(900px circle at 78% 6%, rgb(122 107 255 / 0.1), transparent 65%), radial-gradient(800px circle at 6% 46%, rgb(255 94 196 / 0.05), transparent 70%), radial-gradient(700px circle at 94% 82%, rgb(70 180 255 / 0.05), transparent 70%), #000",
+          "radial-gradient(900px circle at 78% 6%, rgb(108 123 255 / 0.1), transparent 65%), radial-gradient(800px circle at 6% 46%, rgb(94 231 255 / 0.05), transparent 70%), radial-gradient(700px circle at 94% 82%, rgb(63 224 197 / 0.05), transparent 70%), #000",
       }}
     >
       {/* Faint grid behind everything, so the glass has something to bend. */}
@@ -123,7 +123,7 @@ export default function Home() {
 
         {/* skills */}
         <section className="relative overflow-hidden">
-          <CursorGlow size={560} start={[0.2, 0.4]} color="122,107,255" strength={0.09} />
+          <CursorGlow size={560} start={[0.2, 0.4]} color="108,123,255" strength={0.09} />
           <Depth3D className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <SectionHeading id="skills" eyebrow="skills." title="What I work with" />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -159,7 +159,7 @@ export default function Home() {
 
         {/* contact */}
         <section id="contact" className="relative scroll-mt-28 overflow-hidden px-4 pb-24 pt-12 sm:px-6">
-          <CursorGlow size={620} start={[0.5, 0.55]} color="255,94,196" strength={0.1} />
+          <CursorGlow size={620} start={[0.5, 0.55]} color="94,231,255" strength={0.1} />
           <Depth3D className="relative mx-auto max-w-4xl">
             <div className="relative isolate overflow-hidden rounded-[36px] px-6 py-14 text-center sm:px-12 sm:py-20">
               <GlassLayer radius={36} bezel={30} refraction={56} dispersion />

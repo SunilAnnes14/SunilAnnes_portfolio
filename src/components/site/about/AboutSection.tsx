@@ -70,7 +70,7 @@ export function AboutSection({ portrait }: { portrait: ReactNode }) {
         <div id="about" className="relative mb-8 scroll-mt-28">
           <motion.span
             aria-hidden
-            className="absolute -left-3 bottom-1 top-1 w-px origin-top rounded-full bg-gradient-to-b from-[#ff8ad8] via-[#a99bff] to-[#7cc8ff]/0 sm:-left-4"
+            className="absolute -left-3 bottom-1 top-1 w-px origin-top rounded-full bg-gradient-to-b from-[#8af0ff] via-[#8b9bff] to-[#6ef5c8]/0 sm:-left-4"
             style={{ scaleY: line }}
           />
           <p className="text-[15px] font-semibold tracking-[-0.01em] text-white/50">about.</p>

@@ -9,7 +9,7 @@ import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 /**
  * A crystal keycap: tapered, rounded, clear glass with dispersion and an iridescent sheen, lit by
- * coloured light strips so its edges split into pink, blue and orange. Everything is generated
+ * coloured light strips so its edges split into cyan, indigo, mint and violet. Everything is generated
  * here; nothing is downloaded.
  */
 
@@ -152,11 +152,11 @@ function Keycap({ label, still, motion }: { label: string; still: boolean; motio
 function Studio() {
   return (
     <Environment resolution={256} frames={1}>
-      <Lightformer form="rect" intensity={4} color="#ff3fb4" position={[-3, 1.5, 2]} scale={[1.2, 5, 1]} rotation-y={Math.PI / 3} />
-      <Lightformer form="rect" intensity={4} color="#3d7bff" position={[3, 0.5, 1.5]} scale={[1.2, 5, 1]} rotation-y={-Math.PI / 3} />
-      <Lightformer form="rect" intensity={3} color="#ff9a3d" position={[0, -2, 2.5]} scale={[5, 0.8, 1]} rotation-x={-Math.PI / 3} />
+      <Lightformer form="rect" intensity={4} color="#2fd8ff" position={[-3, 1.5, 2]} scale={[1.2, 5, 1]} rotation-y={Math.PI / 3} />
+      <Lightformer form="rect" intensity={4} color="#5b5bff" position={[3, 0.5, 1.5]} scale={[1.2, 5, 1]} rotation-y={-Math.PI / 3} />
+      <Lightformer form="rect" intensity={3} color="#a46bff" position={[0, -2, 2.5]} scale={[5, 0.8, 1]} rotation-x={-Math.PI / 3} />
       <Lightformer form="rect" intensity={6} color="#ffffff" position={[0, 3, 0]} scale={[4, 0.4, 1]} rotation-x={Math.PI / 2} />
-      <Lightformer form="ring" intensity={2.5} color="#b48cff" position={[0, 0.5, -3]} scale={2.5} />
+      <Lightformer form="ring" intensity={2.5} color="#7dffcf" position={[0, 0.5, -3]} scale={2.5} />
       <Lightformer form="rect" intensity={2} color="#ffffff" position={[2, 2, 3]} scale={[0.4, 3, 1]} rotation-y={-Math.PI / 4} />
     </Environment>
   );

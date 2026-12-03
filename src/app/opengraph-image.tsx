@@ -16,7 +16,7 @@ export default function Image() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0a0a0c",
+          backgroundColor: "#000000",
           backgroundImage:
             "radial-gradient(circle at 80% 10%, rgba(251,191,36,0.22), transparent 45%), radial-gradient(circle at 10% 90%, rgba(148,163,184,0.16), transparent 45%), linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
           backgroundSize: "100% 100%, 100% 100%, 64px 64px, 64px 64px",
@@ -40,7 +40,7 @@ export default function Image() {
             {profile.availability}
           </div>
           <div style={{ display: "flex", fontSize: 84, fontWeight: 700, marginTop: 26, color: "#ffffff", letterSpacing: -3 }}>{profile.name}</div>
-          <div style={{ display: "flex", fontSize: 34, marginTop: 8, color: "#fde68a" }}>{profile.role}</div>
+          <div style={{ display: "flex", fontSize: 34, marginTop: 8, color: "#8af0ff" }}>{profile.role}</div>
           <div style={{ display: "flex", fontSize: 26, marginTop: 30, color: "rgba(255,255,255,0.6)", lineHeight: 1.45 }}>{profile.headline}</div>
         </div>
       </div>

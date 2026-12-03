@@ -40,7 +40,7 @@ export default function Image() {
             {profile.availability}
           </div>
           <div style={{ display: "flex", fontSize: 84, fontWeight: 700, marginTop: 26, color: "#ffffff", letterSpacing: -3 }}>{profile.name}</div>
-          <div style={{ display: "flex", fontSize: 34, marginTop: 8, color: "#8af0ff" }}>{profile.role}</div>
+          <div style={{ display: "flex", fontSize: 34, marginTop: 8, color: "#5cc6d6" }}>{profile.role}</div>
           <div style={{ display: "flex", fontSize: 26, marginTop: 30, color: "rgba(255,255,255,0.6)", lineHeight: 1.45 }}>{profile.headline}</div>
         </div>
       </div>

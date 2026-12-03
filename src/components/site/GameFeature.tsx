@@ -15,7 +15,7 @@ import { GlassLayer } from "./glass/GlassLayer";
 export function GameFeature() {
   return (
     <section className="relative overflow-hidden px-4 py-24 sm:px-6">
-      <CursorGlow size={760} start={[0.7, 0.45]} color="63,224,197" strength={0.14} />
+      <CursorGlow size={760} start={[0.7, 0.45]} color="29,156,134" strength={0.14} />
       <div id="game" className="relative mx-auto max-w-6xl scroll-mt-28">
         <Depth3D max={4}>
           <div className="relative isolate overflow-hidden rounded-[36px] p-6 sm:p-12">
@@ -24,7 +24,7 @@ export function GameFeature() {
               <div>
                 <Reveal>
                   <p className="inline-flex items-center gap-2 font-code text-[11px] uppercase tracking-[0.18em] text-white/60">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#5ee7ff] shadow-[0_0_8px_#5ee7ff]" aria-hidden />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#1fa3b8] shadow-[0_0_8px_#1fa3b8]" aria-hidden />
                     Featured project · Playable now
                   </p>
                   <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">{game.title}</h2>

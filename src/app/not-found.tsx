@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <main
       className="relative isolate grid min-h-dvh place-items-center px-4 text-center font-sans"
-      style={{ background: "radial-gradient(700px circle at 50% 20%, rgb(108 123 255 / 0.12), transparent 70%), #000" }}
+      style={{ background: "radial-gradient(700px circle at 50% 20%, rgb(64 72 176 / 0.12), transparent 70%), #000" }}
     >
       <div aria-hidden className="site-grid pointer-events-none absolute inset-0 -z-10" />
       <div>

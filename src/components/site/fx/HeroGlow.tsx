@@ -11,7 +11,7 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 export function CursorGlow({
   size = 640,
   start = [0.75, 0.3],
-  color = "140,200,255",
+  color = "70,110,190",
   strength = 0.11,
 }: {
   size?: number;

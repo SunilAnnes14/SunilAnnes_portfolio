@@ -136,7 +136,7 @@ function Keycap({ label, still, motion }: { label: string; still: boolean; motio
           iridescenceThicknessRange={[100, 800]}
           clearcoat={1}
           clearcoatRoughness={0.05}
-          envMapIntensity={2}
+          envMapIntensity={1.7}
           color="#ffffff"
         />
       </mesh>
@@ -152,11 +152,11 @@ function Keycap({ label, still, motion }: { label: string; still: boolean; motio
 function Studio() {
   return (
     <Environment resolution={256} frames={1}>
-      <Lightformer form="rect" intensity={4} color="#2fd8ff" position={[-3, 1.5, 2]} scale={[1.2, 5, 1]} rotation-y={Math.PI / 3} />
-      <Lightformer form="rect" intensity={4} color="#5b5bff" position={[3, 0.5, 1.5]} scale={[1.2, 5, 1]} rotation-y={-Math.PI / 3} />
-      <Lightformer form="rect" intensity={3} color="#a46bff" position={[0, -2, 2.5]} scale={[5, 0.8, 1]} rotation-x={-Math.PI / 3} />
-      <Lightformer form="rect" intensity={6} color="#ffffff" position={[0, 3, 0]} scale={[4, 0.4, 1]} rotation-x={Math.PI / 2} />
-      <Lightformer form="ring" intensity={2.5} color="#7dffcf" position={[0, 0.5, -3]} scale={2.5} />
+      <Lightformer form="rect" intensity={4} color="#1590a8" position={[-3, 1.5, 2]} scale={[1.2, 5, 1]} rotation-y={Math.PI / 3} />
+      <Lightformer form="rect" intensity={4} color="#3a36a8" position={[3, 0.5, 1.5]} scale={[1.2, 5, 1]} rotation-y={-Math.PI / 3} />
+      <Lightformer form="rect" intensity={3} color="#6a3fb5" position={[0, -2, 2.5]} scale={[5, 0.8, 1]} rotation-x={-Math.PI / 3} />
+      <Lightformer form="rect" intensity={4} color="#ffffff" position={[0, 3, 0]} scale={[4, 0.4, 1]} rotation-x={Math.PI / 2} />
+      <Lightformer form="ring" intensity={2.5} color="#2f9c7a" position={[0, 0.5, -3]} scale={2.5} />
       <Lightformer form="rect" intensity={2} color="#ffffff" position={[2, 2, 3]} scale={[0.4, 3, 1]} rotation-y={-Math.PI / 4} />
     </Environment>
   );
@@ -213,7 +213,7 @@ export default function GlassKeycap3D({
       <directionalLight position={[2, 4, 3]} intensity={1.2} />
       <Keycap label={label} still={still} motion={motion} />
       <EffectComposer multisampling={4}>
-        <Bloom intensity={0.45} luminanceThreshold={0.82} mipmapBlur />
+        <Bloom intensity={0.3} luminanceThreshold={0.82} mipmapBlur />
       </EffectComposer>
     </Canvas>
   );

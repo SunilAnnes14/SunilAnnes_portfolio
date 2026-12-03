@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { game } from "@/content/game";
-import { Recruiter } from "@/components/game/Recruiter";
 import { Depth3D } from "./fx/Depth3D";
 import { FxButton } from "./fx/FxButton";
+import { GamePreview } from "./GamePreview";
 import { CursorGlow } from "./fx/HeroGlow";
 import { MouseDepth } from "./fx/MouseDepth";
 import { Reveal, RevealGroup, RevealItem } from "./fx/Reveal";
@@ -10,7 +10,7 @@ import { GlassLayer } from "./glass/GlassLayer";
 
 /**
  * The game, featured just after About: a large glass panel with what it is, a few facts and a live
- * preview, over a warm light that follows the mouse.
+ * 3D view of the interview room, over a warm light that follows the mouse.
  */
 export function GameFeature() {
   return (
@@ -55,10 +55,8 @@ export function GameFeature() {
                     className="group relative isolate block rounded-[26px] p-2.5 outline-none focus-visible:ring-2 focus-visible:ring-amber-200/80"
                   >
                     <GlassLayer radius={26} bezel={20} refraction={34} />
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[radial-gradient(ellipse_at_50%_35%,#1d2520,#060807_70%)]">
-                      <div className="absolute inset-x-[16%] bottom-0 top-[8%] transition-transform duration-500 group-hover:scale-[1.03]">
-                        <Recruiter />
-                      </div>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#050607]">
+                      <GamePreview />
                       <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                       <p className="absolute inset-x-0 bottom-0 p-4 text-sm font-medium text-white/85">The Recruiter will see you now.</p>
                     </div>

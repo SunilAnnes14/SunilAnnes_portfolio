@@ -1,6 +1,6 @@
 # Sunil Annes S K: portfolio
 
-A liquid-glass portfolio: floating glass surfaces that refract the page behind them, with scroll-linked 3D depth and mouse-driven motion. Right after the introduction it features a game, *The Interview*: a portfolio you have to survive. You sit across a desk from the Recruiter, a figure in a suit with a CRT monitor for a head. Between you is a shotgun loaded with a known number of live and blank shells in an unknown order. Clear each of the three rounds to unlock more of the dossier.
+An editorial portfolio on warm paper: the name set huge in orange and black around the portrait, a rotating shelf of projects, scroll-linked motion and mouse-driven details. In the middle of the page, in a dark band, it features a game, *The Interview*: a portfolio you have to survive. You sit across a desk from the Recruiter, a figure in a suit with a CRT monitor for a head. Between you is a shotgun loaded with a known number of live and blank shells in an unknown order. Clear each of the three rounds to unlock more of the dossier.
 
 | Route | What it is |
 |---|---|
@@ -9,9 +9,9 @@ A liquid-glass portfolio: floating glass surfaces that refract the page behind t
 
 `/resume` redirects to `/`. Unknown pages show a 404, and the site has a generated share image (`/opengraph-image`) and an SVG icon.
 
-## Liquid glass
+## Glass in the dark band
 
-Glass surfaces use `<GlassLayer>` ([`src/components/site/glass`](src/components/site/glass)). On desktop Chromium the backdrop is refracted through an SVG displacement filter (`backdrop-filter: url(#…)`), generated per element size from a rounded-rectangle bevel ([`displacementMap.ts`](src/components/site/glass/displacementMap.ts), unit-tested). Safari, Firefox, touch devices and "reduce transparency" get frosted glass instead. Content cards use static `.glass-card` styling so long pages stay smooth.
+The game band and the command menu keep liquid glass. Glass surfaces use `<GlassLayer>` ([`src/components/site/glass`](src/components/site/glass)). On desktop Chromium the backdrop is refracted through an SVG displacement filter (`backdrop-filter: url(#…)`), generated per element size from a rounded-rectangle bevel ([`displacementMap.ts`](src/components/site/glass/displacementMap.ts), unit-tested). Safari, Firefox, touch devices and "reduce transparency" get frosted glass instead. On the paper theme any glass layer renders as a plain paper card (`.theme-paper`), and `.theme-ink` marks the dark areas that keep real glass.
 
 ## Run it
 

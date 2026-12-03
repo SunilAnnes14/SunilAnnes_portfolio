@@ -3,15 +3,14 @@
 import Link from "next/link";
 import { useState, type PointerEvent, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion, useMotionValue, useSpring } from "motion/react";
-import { GlassLayer } from "../glass/GlassLayer";
 
-/** primary: warm-tinted glass for the main action. glass: clear glass for everything else. */
+/** primary: solid orange for the main action. glass: an outline that takes the text colour. */
 const VARIANT = {
-  primary: "text-white hover:brightness-110",
-  glass: "text-white/90 hover:text-white",
+  primary: "bg-[var(--accent)] text-white hover:brightness-105",
+  glass: "border border-current/25 hover:border-current",
 } as const;
 
-const RIPPLE = { primary: "bg-white/30", glass: "bg-white/25" } as const;
+const RIPPLE = { primary: "bg-white/30", glass: "bg-current/15" } as const;
 
 const SIZE = {
   md: "h-12 px-6 text-sm",
@@ -31,8 +30,8 @@ interface Ripple {
 }
 
 /**
- * Liquid-glass call-to-action link: tilts in 3D and leans toward the cursor (mouse only), sweeps a
- * highlight across the glass on hover, sends a ripple out from where it's clicked, and presses
+ * Call-to-action link: tilts in 3D and leans toward the cursor (mouse only), sweeps a
+ * highlight across it on hover, sends a ripple out from where it's clicked, and presses
  * down. With `arrow`, a → slides on hover. Reduced motion keeps only colour changes and fades.
  */
 export function FxButton({
@@ -85,11 +84,10 @@ export function FxButton({
     setRipples((list) => [...list, { id: e.timeStamp, x: e.clientX - r.left, y: e.clientY - r.top, size }]);
   };
 
-  const cls = `group relative isolate inline-flex items-center justify-center overflow-hidden rounded-full font-medium ${uppercase ? "uppercase tracking-[0.14em]" : "tracking-[-0.005em]"} outline-none transition-[color,filter] duration-300 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c] ${VARIANT[variant]} ${SIZE[size]} ${className}`;
+  const cls = `group relative isolate inline-flex items-center justify-center overflow-hidden rounded-full font-medium ${uppercase ? "uppercase tracking-[0.14em]" : "tracking-[-0.005em]"} outline-none transition-[color,filter] duration-300 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${VARIANT[variant]} ${SIZE[size]} ${className}`;
 
   const inner = (
     <>
-      <GlassLayer radius="pill" bezel={size === "sm" ? 9 : 12} refraction={size === "sm" ? 18 : 26} tone={variant === "primary" ? "accent" : "clear"} />
       {/* highlight sweeping across the glass */}
       <span
         aria-hidden

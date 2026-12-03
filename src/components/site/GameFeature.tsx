@@ -9,13 +9,13 @@ import { Reveal, RevealGroup, RevealItem } from "./fx/Reveal";
 import { GlassLayer } from "./glass/GlassLayer";
 
 /**
- * The game, featured just after About: a large glass panel with what it is, a few facts and a live
- * 3D view of the interview room, over a warm light that follows the mouse.
+ * The game, in a dark band in the middle of the page: a large glass panel with what it is, a few facts and a live
+ * 3D view of the interview room, over an orange light that follows the mouse.
  */
 export function GameFeature() {
   return (
-    <section className="relative overflow-hidden px-4 py-24 sm:px-6">
-      <CursorGlow size={760} start={[0.7, 0.45]} color="29,156,134" strength={0.14} />
+    <section className="theme-ink relative mx-2 overflow-hidden rounded-[32px] bg-[#141414] px-4 py-20 sm:mx-4 sm:rounded-[44px] sm:px-6 sm:py-28">
+      <CursorGlow size={760} start={[0.7, 0.45]} color="255,79,31" strength={0.16} />
       <div id="game" className="relative mx-auto max-w-6xl scroll-mt-28">
         <Depth3D max={4}>
           <div className="relative isolate overflow-hidden rounded-[36px] p-6 sm:p-12">
@@ -24,11 +24,11 @@ export function GameFeature() {
               <div>
                 <Reveal>
                   <p className="inline-flex items-center gap-2 font-code text-[11px] uppercase tracking-[0.18em] text-white/60">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#1fa3b8] shadow-[0_0_8px_#1fa3b8]" aria-hidden />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden />
                     Featured project · Playable now
                   </p>
-                  <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">{game.title}</h2>
-                  <p className="mt-3 text-xl font-medium tracking-[-0.015em] text-iri">{game.tagline}</p>
+                  <h2 className="mt-4 text-5xl font-black leading-[0.9] tracking-[-0.05em] text-white sm:text-7xl">{game.title}</h2>
+                  <p className="mt-3 text-xl font-medium tracking-[-0.015em] text-[var(--accent)]">{game.tagline}</p>
                   <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-white/65">{game.description}</p>
                 </Reveal>
                 <RevealGroup as="ul" className="mt-7 grid grid-cols-3 gap-3" stagger={0.1} delay={0.1}>

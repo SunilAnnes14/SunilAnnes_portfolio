@@ -43,10 +43,9 @@ function Reveal({ children, delay = 0, className }: { children: ReactNode; delay
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * The homepage About section: short, scannable pieces instead of one long paragraph, with the
- * portrait beside them (above them on small screens).
+ * The homepage About section: short, scannable pieces instead of one long paragraph.
  */
-export function AboutSection({ portrait }: { portrait: ReactNode }) {
+export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   // Accent line beside the heading draws downward as the section scrolls in (scaleY only).
@@ -65,25 +64,22 @@ export function AboutSection({ portrait }: { portrait: ReactNode }) {
   return (
     // "user": with reduced motion, transforms are skipped and only the fades remain.
     <MotionConfig reducedMotion="user">
-      <section ref={sectionRef} className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      <section ref={sectionRef} className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         {/* Same heading markup and id as the site's other section headings, plus the accent line in the margin. */}
         <div id="about" className="relative mb-8 scroll-mt-28">
           <motion.span
             aria-hidden
-            className="absolute -left-3 bottom-1 top-1 w-px origin-top rounded-full bg-gradient-to-b from-[#5cc6d6] via-[#5a63c9] to-[#2fae8c]/0 sm:-left-4"
+            className="absolute -left-3 bottom-1 top-1 w-px origin-top rounded-full bg-[var(--accent)] sm:-left-4"
             style={{ scaleY: line }}
           />
-          <p className="text-[15px] font-semibold tracking-[-0.01em] text-white/50">about.</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">{about.heading}</h2>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.26em] text-[var(--accent)]">About me</p>
+          <h2 className="mt-4 max-w-[18ch] text-4xl font-black leading-[0.95] tracking-[-0.045em] text-[#141414] sm:text-6xl">{about.heading}</h2>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
-          <Reveal className="mx-auto w-full max-w-[280px] lg:sticky lg:top-28 lg:order-last lg:max-w-none lg:self-start">
-            {portrait}
-          </Reveal>
+        <div>
           <div>
             <Reveal>
-              <p className="max-w-[56ch] text-xl leading-snug tracking-[-0.01em] text-white/85 sm:text-2xl">{about.intro}</p>
+              <p className="max-w-[56ch] text-xl leading-snug tracking-[-0.01em] text-black/85 sm:text-2xl">{about.intro}</p>
             </Reveal>
 
             <FactFan facts={about.facts} className="mt-10 grid gap-4 md:grid-cols-3" />
@@ -95,11 +91,11 @@ export function AboutSection({ portrait }: { portrait: ReactNode }) {
               whileInView="show"
               viewport={VIEWPORT}
             >
-              <motion.span variants={riseItem} className="mr-1 font-code text-[11px] uppercase tracking-[0.16em] text-white/45">
+              <motion.span variants={riseItem} className="mr-1 font-code text-[11px] uppercase tracking-[0.16em] text-black/50">
                 Currently learning
               </motion.span>
               {about.learning.map((topic) => (
-                <motion.span key={topic} variants={riseItem} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-white/80">
+                <motion.span key={topic} variants={riseItem} className="rounded-full border border-black/10 bg-black/[0.04] px-3 py-1 text-sm text-black/80">
                   {topic}
                 </motion.span>
               ))}
@@ -110,7 +106,7 @@ export function AboutSection({ portrait }: { portrait: ReactNode }) {
               it fades in first, then each hobby 80ms after the last. Screen readers get one plain sentence.
             */}
             <motion.p
-              className="mt-8 max-w-[60ch] text-base leading-relaxed text-white/55"
+              className="mt-8 max-w-[60ch] text-base leading-relaxed text-black/60"
               variants={{
                 hidden: { opacity: 0, y: 28 },
                 show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay: 0.5, staggerChildren: 0.08, delayChildren: 0.65 } },
@@ -119,7 +115,7 @@ export function AboutSection({ portrait }: { portrait: ReactNode }) {
               whileInView="show"
               viewport={VIEWPORT}
             >
-              <motion.span variants={fadeWord} className="font-code text-[11px] uppercase tracking-[0.16em] text-iri">
+              <motion.span variants={fadeWord} className="font-code text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
                 {hobbies.lead}
               </motion.span>{" "}
               {hobbies.items.map((h, i) => (
@@ -131,7 +127,7 @@ export function AboutSection({ portrait }: { portrait: ReactNode }) {
             </motion.p>
 
             <Reveal delay={0.65}>
-              <p className="mt-2 max-w-[60ch] text-base italic text-white/45">{about.closing}</p>
+              <p className="mt-2 max-w-[60ch] text-base italic text-black/50">{about.closing}</p>
             </Reveal>
           </div>
         </div>

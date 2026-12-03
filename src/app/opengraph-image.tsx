@@ -14,35 +14,26 @@ export default function Image() {
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "#000000",
-          backgroundImage:
-            "radial-gradient(circle at 80% 10%, rgba(251,191,36,0.22), transparent 45%), radial-gradient(circle at 10% 90%, rgba(148,163,184,0.16), transparent 45%), linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-          backgroundSize: "100% 100%, 100% 100%, 64px 64px, 64px 64px",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          backgroundColor: "#f3f1ec",
           fontFamily: "sans-serif",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            width: 1000,
-            padding: "64px 72px",
-            borderRadius: 40,
-            border: "1px solid rgba(255,255,255,0.16)",
-            background: "linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03))",
-            boxShadow: "0 30px 80px rgba(0,0,0,0.45)",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", fontSize: 22, color: "rgba(255,255,255,0.75)" }}>
-            <div style={{ display: "flex", width: 12, height: 12, borderRadius: 6, background: "#34d399", marginRight: 14 }} />
-            {profile.availability}
-          </div>
-          <div style={{ display: "flex", fontSize: 84, fontWeight: 700, marginTop: 26, color: "#ffffff", letterSpacing: -3 }}>{profile.name}</div>
-          <div style={{ display: "flex", fontSize: 34, marginTop: 8, color: "#5cc6d6" }}>{profile.role}</div>
-          <div style={{ display: "flex", fontSize: 26, marginTop: 30, color: "rgba(255,255,255,0.6)", lineHeight: 1.45 }}>{profile.headline}</div>
+        <div style={{ display: "flex", alignItems: "center", fontSize: 22, letterSpacing: 4, color: "#141414", textTransform: "uppercase" }}>
+          <div style={{ display: "flex", width: 12, height: 12, borderRadius: 6, background: "#ff4f1f", marginRight: 14 }} />
+          {profile.availability}
         </div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", fontSize: 200, fontWeight: 900, lineHeight: 0.85, color: "#ff4f1f", letterSpacing: -12 }}>
+            {profile.name.split(" ")[0].toUpperCase()}
+          </div>
+          <div style={{ display: "flex", fontSize: 200, fontWeight: 900, lineHeight: 0.85, color: "#141414", letterSpacing: -12, alignSelf: "flex-end" }}>
+            {profile.name.split(" ")[1].toUpperCase()}
+          </div>
+        </div>
+        <div style={{ display: "flex", fontSize: 30, color: "#141414" }}>{profile.motto}</div>
       </div>
     ),
     { ...size },

@@ -193,18 +193,17 @@ export function CommandPalette() {
         onClick={() => setOpen(true)}
         aria-label={`Open command menu (${shortcut})`}
         aria-haspopup="dialog"
-        className="relative isolate hidden h-9 items-center gap-2 rounded-full pl-3 pr-2 text-[13px] text-white/60 outline-none transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-white active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/70 motion-reduce:transform-none sm:inline-flex"
+        className="hidden h-10 items-center gap-2 rounded-full border border-black/15 pl-3.5 pr-2 text-[13px] text-black/60 outline-none transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#141414] hover:text-[#141414] active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transform-none sm:inline-flex"
       >
-        <GlassLayer radius="pill" bezel={9} refraction={16} />
         <SearchIcon className="h-3.5 w-3.5" />
-        <kbd className="rounded-md bg-white/[0.08] px-1.5 py-0.5 font-code text-[10px] text-white/70">{shortcut}</kbd>
+        <kbd className="rounded-md bg-black/[0.06] px-1.5 py-0.5 font-code text-[10px] text-black/60">{shortcut}</kbd>
       </button>
 
       <AnimatePresence>
         {open && (
           <motion.div
             key="menu"
-            className="fixed inset-0 z-[70] flex items-start justify-center bg-black/45 px-4 pt-[12vh]"
+            className="theme-ink fixed inset-0 z-[70] flex items-start justify-center bg-black/45 px-4 pt-[12vh]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -307,7 +306,7 @@ export function CommandPalette() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="fixed bottom-6 left-1/2 z-[71] -translate-x-1/2"
+            className="theme-ink fixed bottom-6 left-1/2 z-[71] -translate-x-1/2"
           >
             <span className="relative isolate inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-white">
               <GlassLayer radius="pill" bezel={10} refraction={18} tone="dark" />

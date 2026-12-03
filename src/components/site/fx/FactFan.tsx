@@ -49,10 +49,10 @@ function FanCard({ fact, slot, fold }: { fact: Fact; slot: number; fold: MotionV
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay: 0.1 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
     >
-      <TiltCard max={6} className="glass-card rounded-2xl transition-colors hover:border-white/15">
+      <TiltCard max={6} className="paper-card rounded-2xl transition-colors hover:border-black/20">
         <div className="p-5">
-          <p className="font-code text-[11px] uppercase tracking-[0.16em] text-white/45">{fact.label}</p>
-          <p className="mt-2 text-[15px] leading-relaxed text-white/80">{fact.text}</p>
+          <p className="font-code text-[11px] uppercase tracking-[0.16em] text-black/50">{fact.label}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-black/80">{fact.text}</p>
         </div>
       </TiltCard>
     </motion.div>

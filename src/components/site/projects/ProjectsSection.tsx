@@ -12,15 +12,15 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 function StatusBadge({ status }: { status: FeaturedProject["status"] }) {
   const live = status === "live";
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/70">
-      <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-amber-300"}`} aria-hidden />
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.04] px-2.5 py-1 text-[11px] font-medium text-black/70">
+      <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-emerald-500" : "bg-amber-500"}`} aria-hidden />
       {live ? "Live" : "In progress"}
     </span>
   );
 }
 
 const linkBtn =
-  "relative isolate inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium outline-none transition-[transform,color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/70 motion-reduce:transform-none";
+  "relative isolate inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium outline-none transition-[transform,color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transform-none";
 
 function ProjectDetail({ project, paused }: { project: FeaturedProject; paused: boolean }) {
   const live = project.href && !project.href.startsWith("/") ? project.href : null;
@@ -29,15 +29,15 @@ function ProjectDetail({ project, paused }: { project: FeaturedProject; paused: 
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={project.status} />
-          <span className="font-code text-[11px] uppercase tracking-[0.16em] text-white/40">{project.label}</span>
+          <span className="font-code text-[11px] uppercase tracking-[0.16em] text-black/45">{project.label}</span>
         </div>
-        <h3 className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">{project.title}</h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-white/65">{project.description}</p>
+        <h3 className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-[#141414] sm:text-3xl">{project.title}</h3>
+        <p className="mt-3 text-[15px] leading-relaxed text-black/65">{project.description}</p>
 
         <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-3">
           <p className="shrink-0">
-            <span className="block text-3xl font-semibold leading-none tracking-[-0.03em] text-white">{project.stat.value}</span>
-            <span className="mt-1 block text-xs text-white/45">{project.stat.label}</span>
+            <span className="block text-3xl font-semibold leading-none tracking-[-0.03em] text-[#141414]">{project.stat.value}</span>
+            <span className="mt-1 block text-xs text-black/50">{project.stat.label}</span>
           </p>
           <motion.ul
             className="flex flex-wrap gap-1.5"
@@ -50,7 +50,7 @@ function ProjectDetail({ project, paused }: { project: FeaturedProject; paused: 
               <motion.li
                 key={t}
                 variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0 } }}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/70"
+                className="rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-xs text-black/70"
               >
                 {t}
               </motion.li>
@@ -60,13 +60,12 @@ function ProjectDetail({ project, paused }: { project: FeaturedProject; paused: 
 
         <div className="mt-7 flex flex-wrap gap-2">
           {live && (
-            <a className={`${linkBtn} text-white`} href={live} target="_blank" rel="noreferrer">
-              <GlassLayer radius="pill" bezel={10} refraction={18} tone="accent" />
+            <a className={`${linkBtn} bg-[var(--accent)] text-white`} href={live} target="_blank" rel="noreferrer">
               Visit live site <span aria-hidden>↗</span>
             </a>
           )}
           {project.repo && (
-            <a className={`${linkBtn} text-white/85 hover:text-white`} href={project.repo} target="_blank" rel="noreferrer">
+            <a className={`${linkBtn} text-black/85 hover:text-[#141414]`} href={project.repo} target="_blank" rel="noreferrer">
               <GlassLayer radius="pill" bezel={10} refraction={18} />
               Source code <span aria-hidden>↗</span>
             </a>
@@ -74,7 +73,10 @@ function ProjectDetail({ project, paused }: { project: FeaturedProject; paused: 
         </div>
       </div>
 
-      <MiniDemo kind={project.demo} paused={paused} label={`Animated sketch of ${project.title}`} />
+      {/* The sketches are drawn for a dark screen. */}
+      <div className="theme-ink rounded-[20px] bg-[#141414] p-2 shadow-[0_18px_40px_rgba(20,20,20,0.18)]">
+        <MiniDemo kind={project.demo} paused={paused} label={`Animated sketch of ${project.title}`} />
+      </div>
     </div>
   );
 }
@@ -150,14 +152,14 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
                 tabIndex={on ? 0 : -1}
                 data-cursor-label="View"
                 onClick={() => select(p.id)}
-                className={`relative rounded-2xl px-4 py-2.5 text-left text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white/70 sm:text-center ${
-                  on ? "text-white" : "text-white/55 hover:text-white/85"
+                className={`relative rounded-2xl px-4 py-2.5 text-left text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-center ${
+                  on ? "text-[var(--paper)]" : "text-black/60 hover:text-[#141414]"
                 }`}
               >
                 {on && (
                   <motion.span
                     layoutId="project-droplet"
-                    className="absolute inset-0 rounded-2xl bg-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),inset_0_0_0_1px_rgba(255,255,255,0.07),0_4px_14px_rgba(0,0,0,0.25)]"
+                    className="absolute inset-0 rounded-2xl bg-[#141414]"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     aria-hidden
                   />
@@ -195,15 +197,15 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
             </AnimatePresence>
           </div>
 
-          <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4">
-            <p className="font-code text-xs text-white/40" aria-hidden>
+          <div className="mt-6 flex items-center justify-between gap-3 border-t border-black/10 pt-4">
+            <p className="font-code text-xs text-black/45" aria-hidden>
               {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
             </p>
             <div className="flex gap-2">
-              <button type="button" onClick={() => step(-1)} aria-label="Previous project" className={`${linkBtn} w-10 justify-center px-0 text-white/80 hover:text-white`}>
+              <button type="button" onClick={() => step(-1)} aria-label="Previous project" className={`${linkBtn} w-10 justify-center px-0 text-black/80 hover:text-[#141414]`}>
                 <GlassLayer radius="pill" bezel={9} refraction={16} />←
               </button>
-              <button type="button" onClick={() => step(1)} aria-label="Next project" className={`${linkBtn} w-10 justify-center px-0 text-white/80 hover:text-white`}>
+              <button type="button" onClick={() => step(1)} aria-label="Next project" className={`${linkBtn} w-10 justify-center px-0 text-black/80 hover:text-[#141414]`}>
                 <GlassLayer radius="pill" bezel={9} refraction={16} />→
               </button>
             </div>
@@ -218,7 +220,7 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
           href={moreUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-flex items-center gap-1.5 rounded text-sm text-white/55 underline-offset-4 outline-none transition-colors hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white/70"
+          className="mt-6 inline-flex items-center gap-1.5 rounded text-sm text-black/60 underline-offset-4 outline-none transition-colors hover:text-[#141414] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           More projects on GitHub <span aria-hidden>↗</span>
         </a>

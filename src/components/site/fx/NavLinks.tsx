@@ -10,12 +10,15 @@ export interface NavItem {
   highlight?: boolean;
 }
 
-/** Desktop nav links; a small glass droplet slides to the one for the section you're reading. */
-export function NavLinks({ links }: { links: NavItem[] }) {
+/**
+ * Editorial nav: links either side of a centred logo. The link for the section you're reading
+ * turns orange and gains a dot; a link can carry a small dot to call it out (the game).
+ */
+export function NavLinks({ left, right, logo }: { left: NavItem[]; right: NavItem[]; logo: React.ReactNode }) {
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
-    const ids = links.map((l) => l.href.slice(1));
+    const ids = [...left, ...right].map((l) => l.href.slice(1));
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -27,7 +30,7 @@ export function NavLinks({ links }: { links: NavItem[] }) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id;
       }
-      setActive(current);
+      setActive(current ?? ids[0]);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -40,37 +43,41 @@ export function NavLinks({ links }: { links: NavItem[] }) {
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [links]);
+  }, [left, right]);
+
+  const item = (l: NavItem) => {
+    const on = active === l.href.slice(1);
+    return (
+      <li key={l.href}>
+        <a
+          href={l.href}
+          aria-current={on ? "true" : undefined}
+          className={`relative flex items-center gap-2 rounded px-1 py-1 text-[13px] font-medium uppercase tracking-[0.14em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+            on ? "text-[var(--accent)]" : "text-[#141414] hover:text-[var(--accent)]"
+          }`}
+        >
+          {on && (
+            <motion.span
+              layoutId="nav-dot"
+              className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+              transition={{ type: "spring", stiffness: 420, damping: 32 }}
+              aria-hidden
+            />
+          )}
+          {l.label}
+          {l.highlight && !on && <span aria-hidden className="absolute -right-2.5 -top-0.5 h-2 w-2 rounded-full bg-[var(--accent)]" />}
+        </a>
+      </li>
+    );
+  };
 
   return (
     <MotionConfig reducedMotion="user">
-      <ul className="hidden items-center gap-1 text-[13px] md:flex">
-        {links.map((l) => {
-          const on = active === l.href.slice(1);
-          return (
-            <li key={l.href} className="relative">
-              {on && (
-                <motion.span
-                  layoutId="nav-droplet"
-                  className="absolute inset-0 rounded-full bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_0_0_1px_rgba(255,255,255,0.06)]"
-                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  aria-hidden
-                />
-              )}
-              <a
-                href={l.href}
-                aria-current={on ? "true" : undefined}
-                className={`relative block rounded-full px-3.5 py-1.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white/70 ${
-                  on ? "text-white" : "text-white/55 hover:text-white/90"
-                }`}
-              >
-                {l.label}
-                {l.highlight && <span aria-hidden className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#1fa3b8] shadow-[0_0_6px_#1fa3b8]" />}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="flex items-center gap-10">
+        <ul className="hidden items-center gap-10 lg:flex">{left.map(item)}</ul>
+        {logo}
+        <ul className="hidden items-center gap-10 lg:flex">{right.map(item)}</ul>
+      </div>
     </MotionConfig>
   );
 }

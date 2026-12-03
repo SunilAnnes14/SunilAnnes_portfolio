@@ -12,6 +12,10 @@ export const profile = {
   education: "B.Tech Artificial Intelligence and Data Science · LICET · 2024–2028",
   location: "Chennai, India",
   availability: "Open to internships & research",
+  /** The short role line in the hero. */
+  heroRoles: ["Full-stack", "AI & Data Science", "Student"],
+  /** The hero's one-liner (the second half of the headline). */
+  motto: "First, solve the problem. Then, write the code.",
   headline: "Full-stack developer and AI & Data Science student. First, solve the problem. Then, write the code.",
   summary:
     "I'm a third-year B.Tech Artificial Intelligence and Data Science student at Loyola-ICAM College of Engineering and Technology (LICET) in Chennai. I build full-stack web apps, mostly with Angular, TypeScript, Node.js and MongoDB, and I'm increasingly working on AI: my current project, CareerGapAI, maps the skills someone is missing for a career and turns them into a learning roadmap. I'm learning Docker, system design and cloud systems, and most days I'm probably debugging with coffee.",

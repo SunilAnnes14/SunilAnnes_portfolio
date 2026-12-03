@@ -13,9 +13,15 @@ interface Command {
   group: "Go to" | "Projects" | "Actions" | "Hidden";
   label: string;
   hint?: string;
+  /** Longer description, shown under the list while this command is highlighted. */
+  detail?: string;
   keywords: string;
   run: () => void;
 }
+
+/** What the hidden game is, shown when its entry is highlighted. */
+export const GAME_DESCRIPTION =
+  "A portfolio you have to survive. Sit across the desk from the Recruiter and take turns with a shotgun loaded with live and blank shells in an unknown order. Read the odds, use seven items like the Debugger, Hotfix and Friday Deploy, and outlast it to unlock the dossier. Quick mode is one round, Full mode is three; a run takes about two minutes, with a 30-second tutorial.";
 
 /** Words that reveal the hidden page. It never shows in the default list. */
 const SECRET = /\b(interview|game|play|recruiter|secret|hidden)/;
@@ -117,7 +123,8 @@ export function CommandPalette() {
         id: "interview",
         group: "Hidden",
         label: "The Interview",
-        hint: "A portfolio you have to survive",
+        hint: "Hidden game",
+        detail: GAME_DESCRIPTION,
         keywords: "interview game play recruiter secret hidden",
         run: () => router.push("/interview"),
       },
@@ -129,7 +136,9 @@ export function CommandPalette() {
     const secretAsked = q.length > 0 && SECRET.test(q);
     const visible = commands.filter((c) => c.group !== "Hidden" || secretAsked);
     if (!q) return visible;
-    return visible.filter((c) => `${c.label} ${c.group} ${c.keywords}`.toLowerCase().includes(q));
+    const matches = visible.filter((c) => `${c.label} ${c.group} ${c.keywords}`.toLowerCase().includes(q));
+    // Whoever goes looking for the secret finds it first.
+    return secretAsked ? [...matches.filter((c) => c.group === "Hidden"), ...matches.filter((c) => c.group !== "Hidden")] : matches;
   }, [commands, query]);
 
   const active = Math.min(cursor, Math.max(0, results.length - 1));
@@ -266,6 +275,21 @@ export function CommandPalette() {
                   );
                 })}
               </ul>
+
+              <AnimatePresence initial={false}>
+                {results[active]?.detail && (
+                  <motion.div
+                    key="detail"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="overflow-hidden border-t border-white/[0.08]"
+                  >
+                    <p className="px-5 py-4 text-[13px] leading-relaxed text-white/65">{results[active].detail}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <div className="flex gap-4 border-t border-white/[0.08] px-4 py-2.5 font-code text-[10px] uppercase tracking-[0.14em] text-white/35">
                 <span>↑↓ Move</span>

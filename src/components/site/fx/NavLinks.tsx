@@ -6,6 +6,8 @@ import { MotionConfig, motion } from "motion/react";
 export interface NavItem {
   href: `#${string}`;
   label: string;
+  /** Marks a link to call out, with a small accent dot. */
+  highlight?: boolean;
 }
 
 /** Desktop nav links; a small glass droplet slides to the one for the section you're reading. */
@@ -63,6 +65,7 @@ export function NavLinks({ links }: { links: NavItem[] }) {
                 }`}
               >
                 {l.label}
+                {l.highlight && <span aria-hidden className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_6px_#fcd34d]" />}
               </a>
             </li>
           );

@@ -1,11 +1,11 @@
 # Sunil Annes S K: portfolio
 
-A liquid-glass portfolio: floating glass surfaces that refract the page behind them, with scroll-linked 3D depth and mouse-driven motion. In the middle of the page it features a game, *The Interview*: a portfolio you have to survive. You sit across a desk from the Recruiter, a figure in a suit with a CRT monitor for a head. Between you is a shotgun loaded with a known number of live and blank shells in an unknown order. Clear each of the three rounds to unlock more of the dossier.
+A liquid-glass portfolio: floating glass surfaces that refract the page behind them, with scroll-linked 3D depth and mouse-driven motion. Right after the introduction it features a game, *The Interview*: a portfolio you have to survive. You sit across a desk from the Recruiter, a figure in a suit with a CRT monitor for a head. Between you is a shotgun loaded with a known number of live and blank shells in an unknown order. Clear each of the three rounds to unlock more of the dossier.
 
 | Route | What it is |
 |---|---|
-| `/` | The portfolio: hero with portrait, about, selected projects, the game, skills, timeline and contact. |
-| `/interview` | The game in real-time 3D (React Three Fiber), with a lightweight 2D view as a toggle and an automatic fallback. Featured mid-page on the portfolio and in the command menu (Ctrl K / ⌘K). |
+| `/` | The portfolio: hero with portrait, about, the game, selected projects, skills, timeline and contact. |
+| `/interview` | The game in real-time 3D (React Three Fiber), with a lightweight 2D view as a toggle and an automatic fallback. Featured on the portfolio right after About, and in the command menu (Ctrl K / ⌘K). |
 
 `/resume` redirects to `/`. Unknown pages show a 404, and the site has a generated share image (`/opengraph-image`) and an SVG icon.
 

@@ -109,6 +109,9 @@ export default function Home() {
         {/* about */}
         <AboutSection />
 
+        {/* the game: featured right after the introduction, before the project list */}
+        <GameFeature />
+
         {/* work */}
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <SectionHeading id="work" eyebrow="Work" title="Selected projects" intro="A few things I've built recently, from full-stack apps to AI experiments." />
@@ -116,9 +119,6 @@ export default function Home() {
             <ProjectsSection projects={featuredProjects} moreUrl={profile.moreProjectsUrl} />
           </Depth3D>
         </section>
-
-        {/* the game */}
-        <GameFeature />
 
         {/* skills */}
         <section className="relative overflow-hidden">

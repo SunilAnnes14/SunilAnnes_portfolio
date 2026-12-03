@@ -65,8 +65,8 @@ export function CommandPalette() {
     const ext = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
     return [
       go("about", "About", "bio who intro"),
-      go("work", "Work", "projects highlights"),
       go("game", "Game", "interview play recruiter"),
+      go("work", "Work", "projects highlights"),
       go("skills", "Skills", "stack tech languages"),
       go("experience", "Timeline", "education journey experience"),
       go("contact", "Contact", "email talk hire"),

@@ -1,6 +1,6 @@
 # Sunil Annes S K: portfolio
 
-An editorial portfolio on warm paper: the name set huge in orange and black around the portrait, a rotating shelf of projects, scroll-linked motion and mouse-driven details. In the middle of the page, in a dark band, it features a game, *The Interview*: a portfolio you have to survive. You sit across a desk from the Recruiter, a figure in a suit with a CRT monitor for a head. Between you is a shotgun loaded with a known number of live and blank shells in an unknown order. Clear each of the three rounds to unlock more of the dossier.
+An editorial portfolio on warm paper: the name set huge in orange and black around the portrait, a rotating shelf of projects, a shell loader for the work (pick a shell, the gun racks and fires, and the shot opens the project), scroll-linked motion and mouse-driven details. In the middle of the page, in a dark band, it features a game, *The Interview*: a portfolio you have to survive. You sit across a desk from the Recruiter, a figure in a suit with a CRT monitor for a head. Between you is a shotgun loaded with a known number of live and blank shells in an unknown order. Clear each of the three rounds to unlock more of the dossier.
 
 | Route | What it is |
 |---|---|

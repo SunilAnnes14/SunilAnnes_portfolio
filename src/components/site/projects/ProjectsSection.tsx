@@ -1,226 +1,332 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, MotionConfig, motion, useInView } from "motion/react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { AnimatePresence, LayoutGroup, MotionConfig, motion, useInView } from "motion/react";
 import type { FeaturedProject } from "@/content/projectHighlights";
+import { sfx, unlockAudio } from "@/game/sound";
 import { OPEN_PROJECT_EVENT } from "../fx/events";
-import { GlassLayer } from "../glass/GlassLayer";
+import { prefersReducedMotion } from "../fx/motionPrefs";
+import { Gun, HIT_AT } from "./Gun";
 import { MiniDemo } from "./MiniDemo";
+import { ShellButton } from "./Shell";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+/** How long a loaded shell takes to fly back to the rack before the next one loads. */
+const EJECT_MS = 400;
+const AUTO_LOAD_DELAY_MS = 500;
 
-function StatusBadge({ status }: { status: FeaturedProject["status"] }) {
-  const live = status === "live";
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.04] px-2.5 py-1 text-[11px] font-medium text-black/70">
-      <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-emerald-500" : "bg-amber-500"}`} aria-hidden />
-      {live ? "Live" : "In progress"}
-    </span>
-  );
-}
+const control =
+  "inline-flex h-9 items-center gap-1.5 rounded-full border border-black/15 px-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#141414] outline-none transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#141414] active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-35 disabled:hover:translate-y-0 disabled:hover:border-black/15 motion-reduce:transform-none";
 
 const linkBtn =
-  "relative isolate inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium outline-none transition-[transform,color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transform-none";
+  "inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold outline-none transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transform-none";
 
-function ProjectDetail({ project, paused }: { project: FeaturedProject; paused: boolean }) {
+/**
+ * The project screen, shown once the shot lands: it opens from the point of impact (its left edge,
+ * where the tracer arrives) with an orange ring, then the details print in one after another.
+ * Mounted only after a project is loaded on the client, so reading the motion preference is safe.
+ */
+function Hit({ project, paused }: { project: FeaturedProject; paused: boolean }) {
+  const [still] = useState(prefersReducedMotion);
+  const at = still ? 0 : HIT_AT;
   const live = project.href && !project.href.startsWith("/") ? project.href : null;
+
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
-      <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge status={project.status} />
-          <span className="font-code text-[11px] uppercase tracking-[0.16em] text-black/45">{project.label}</span>
-        </div>
-        <h3 className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-[#141414] sm:text-3xl">{project.title}</h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-black/65">{project.description}</p>
-
-        <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-3">
-          <p className="shrink-0">
-            <span className="block text-3xl font-semibold leading-none tracking-[-0.03em] text-[#141414]">{project.stat.value}</span>
-            <span className="mt-1 block text-xs text-black/50">{project.stat.label}</span>
-          </p>
-          <motion.ul
-            className="flex flex-wrap gap-1.5"
-            aria-label="Tech stack"
-            initial="hidden"
-            animate="show"
-            variants={{ show: { transition: { staggerChildren: 0.05, delayChildren: 0.1 } } }}
+    <div className="flex h-full flex-col">
+      {/* the visual */}
+      <div className="relative">
+        <motion.div
+          className="theme-ink rounded-[20px] bg-[#141414] p-2 shadow-[0_18px_40px_rgba(20,20,20,0.18)]"
+          initial={still ? { opacity: 0 } : { clipPath: "circle(0% at 0% 50%)" }}
+          animate={still ? { opacity: 1 } : { clipPath: "circle(150% at 0% 50%)" }}
+          transition={{ duration: still ? 0.25 : 0.75, ease: EASE, delay: at }}
+        >
+          <motion.div
+            initial={still ? false : { scale: 1.12 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.9, ease: EASE, delay: at }}
           >
-            {project.stack.map((t) => (
-              <motion.li
-                key={t}
-                variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0 } }}
-                className="rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-xs text-black/70"
-              >
-                {t}
-              </motion.li>
-            ))}
-          </motion.ul>
-        </div>
+            <MiniDemo kind={project.demo} paused={paused} label={`Animated sketch of ${project.title}`} />
+          </motion.div>
+        </motion.div>
+        {!still && (
+          // impact ring where the shot lands
+          <motion.span
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[var(--accent)]"
+            initial={{ scale: 0, opacity: 1 }}
+            animate={{ scale: 3.2, opacity: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: at }}
+          />
+        )}
+      </div>
 
-        <div className="mt-7 flex flex-wrap gap-2">
+      {/* the details */}
+      <motion.div
+        className="mt-6"
+        initial="hidden"
+        animate="show"
+        variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: at + 0.25 } } }}
+      >
+        <motion.div variants={rise} className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-black/70">
+            <span className={`h-1.5 w-1.5 rounded-full ${project.status === "live" ? "bg-[var(--accent)]" : "bg-[#141414]"}`} aria-hidden />
+            {project.status === "live" ? "Live" : "In progress"}
+          </span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/45">{project.label}</span>
+        </motion.div>
+        <motion.h3 variants={rise} className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#141414] sm:text-4xl">
+          {project.title}
+        </motion.h3>
+        <motion.p variants={rise} className="mt-3 text-[15px] leading-relaxed text-black/65">
+          {project.description}
+        </motion.p>
+        <motion.div variants={rise} className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-3">
+          <p className="shrink-0">
+            <span className="block text-4xl font-black leading-none tracking-[-0.04em] text-[var(--accent)]">{project.stat.value}</span>
+            <span className="mt-1 block text-[11px] uppercase tracking-[0.16em] text-black/50">{project.stat.label}</span>
+          </p>
+          <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
+            {project.stack.map((t) => (
+              <li key={t} className="rounded-full border border-black/10 px-2.5 py-1 text-xs text-black/70">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+        <motion.div variants={rise} className="mt-6 flex flex-wrap gap-2">
           {live && (
             <a className={`${linkBtn} bg-[var(--accent)] text-white`} href={live} target="_blank" rel="noreferrer">
               Visit live site <span aria-hidden>↗</span>
             </a>
           )}
           {project.repo && (
-            <a className={`${linkBtn} text-black/85 hover:text-[#141414]`} href={project.repo} target="_blank" rel="noreferrer">
-              <GlassLayer radius="pill" bezel={10} refraction={18} />
+            <a className={`${linkBtn} border border-black/15 text-[#141414] hover:border-[#141414]`} href={project.repo} target="_blank" rel="noreferrer">
               Source code <span aria-hidden>↗</span>
             </a>
           )}
-        </div>
-      </div>
-
-      {/* The sketches are drawn for a dark screen. */}
-      <div className="theme-ink rounded-[20px] bg-[#141414] p-2 shadow-[0_18px_40px_rgba(20,20,20,0.18)]">
-        <MiniDemo kind={project.demo} paused={paused} label={`Animated sketch of ${project.title}`} />
-      </div>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }
 
+const rise = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } };
+
+function SpeakerToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (!on) unlockAudio();
+        onChange(!on);
+      }}
+      aria-pressed={on}
+      aria-label={on ? "Turn loader sounds off" : "Turn loader sounds on"}
+      title={on ? "Sound on" : "Sound off"}
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-black/15 text-black/60 outline-none transition-colors hover:border-[#141414] hover:text-[#141414] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+    >
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M4 9h4l5-4v14l-5-4H4z" />
+        {on ? <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" /> : <path d="M17 9l5 6M22 9l-5 6" />}
+      </svg>
+    </button>
+  );
+}
+
 /**
- * Featured work: a glass tab bar picks a project (a droplet slides to the selected tab) and a
- * glass panel shows its details and a looping sketch of what it does. Arrow keys switch
- * projects; the command menu can open one by id.
+ * Featured work as a shell loader: each project is a shell in the rack. Picking one flies it into
+ * the gun, which racks and fires; the shot opens the project screen with its visual and details.
+ * The first project loads by itself the first time the section is half in view. Arrow keys load
+ * the previous or next shell, Escape unloads; the command menu and the hero can load one by id.
  */
 export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProject[]; moreUrl: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [activeId, setActiveId] = useState(projects[0]?.id ?? "");
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const onScreen = useInView(ref, { amount: 0.05 });
+  const sectionRef = useRef<HTMLDivElement>(null);
+  /** The shell in the gun right now. */
+  const [loadedId, setLoadedId] = useState<string | null>(null);
+  /** The shell being loaded or already loaded; prev/next count from it, so they stay right mid-eject. */
+  const [targetId, setTargetId] = useState<string | null>(null);
+  const [pulse, setPulse] = useState(0);
+  const [sound, setSound] = useState(false);
+  const halfInView = useInView(sectionRef, { amount: 0.4, once: true });
+  const onScreen = useInView(sectionRef, { amount: 0.05 });
 
-  const index = Math.max(0, projects.findIndex((p) => p.id === activeId));
-  const project = projects[index];
+  const pending = useRef<number | null>(null);
+  const userActed = useRef(false);
+  const autoLoaded = useRef(false);
 
-  const select = (id: string) => {
-    const next = projects.findIndex((p) => p.id === id);
-    if (next < 0 || next === index) return;
-    setDirection(next > index ? 1 : -1);
-    setActiveId(id);
+  const index = projects.findIndex((p) => p.id === loadedId);
+  const loaded = index >= 0 ? projects[index] : null;
+  const targetIndex = projects.findIndex((p) => p.id === targetId);
+
+  const clearPending = () => {
+    if (pending.current !== null) window.clearTimeout(pending.current);
+    pending.current = null;
   };
+  useEffect(() => clearPending, []);
+
+  /** Load a shell (or null to unload). A different loaded shell flies back to the rack first. */
+  const load = useCallback(
+    (id: string | null) => {
+      clearPending();
+      setTargetId(id);
+      if (loadedId && id && id !== loadedId && !prefersReducedMotion()) {
+        setLoadedId(null);
+        if (sound) sfx.shellDrop();
+        pending.current = window.setTimeout(() => {
+          pending.current = null;
+          setLoadedId(id);
+        }, EJECT_MS);
+        return;
+      }
+      if (!id && loadedId && sound) sfx.shellDrop();
+      setLoadedId(id);
+    },
+    [loadedId, sound],
+  );
+
+  const pick = useCallback(
+    (id: string | null) => {
+      userActed.current = true; // cancels a pending auto-load
+      load(id);
+    },
+    [load],
+  );
+
   const step = (dir: 1 | -1) => {
     const n = projects.length;
-    setDirection(dir);
-    setActiveId(projects[(index + dir + n) % n].id);
+    const next = targetIndex < 0 ? (dir === 1 ? 0 : n - 1) : (targetIndex + dir + n) % n;
+    pick(projects[next].id);
   };
 
-  // The command menu can open a project by id (it also scrolls here).
+  // The command menu and the hero's project shelf can load a project by id.
   useEffect(() => {
     const onOpen = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
-      if (projects.some((p) => p.id === id)) setActiveId(id);
+      if (projects.some((p) => p.id === id)) pick(id);
     };
     window.addEventListener(OPEN_PROJECT_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_PROJECT_EVENT, onOpen);
-  }, [projects]);
+  }, [pick, projects]);
 
-  const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const dir = e.key === "ArrowRight" ? 1 : -1;
-    const n = projects.length;
-    const next = projects[(index + dir + n) % n];
-    step(dir);
-    document.getElementById(`tab-${next.id}`)?.focus({ preventScroll: true });
+  // Load the first shell once, the first time the section is mostly in view.
+  useEffect(() => {
+    if (!halfInView || autoLoaded.current || userActed.current || projects.length === 0) return;
+    const t = window.setTimeout(() => {
+      if (userActed.current) return;
+      autoLoaded.current = true;
+      setLoadedId(projects[0].id);
+      setTargetId(projects[0].id);
+      setPulse((p) => p + 1);
+    }, AUTO_LOAD_DELAY_MS);
+    return () => window.clearTimeout(t);
+  }, [halfInView, projects]);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      step(1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      step(-1);
+    } else if (e.key === "Escape" && (loadedId || targetId)) {
+      pick(null);
+    }
   };
-
-  if (!project) return null;
 
   return (
     <MotionConfig reducedMotion="user">
-      <div ref={ref}>
-        <div
-          role="tablist"
-          aria-label="Featured projects"
-          onKeyDown={onTabKey}
-          className="relative isolate grid grid-cols-2 gap-1 rounded-[22px] p-1.5 sm:inline-grid sm:auto-cols-max sm:grid-flow-col"
-        >
-          <GlassLayer radius={22} bezel={16} refraction={28} dispersion />
-          {projects.map((p) => {
-            const on = p.id === project.id;
-            return (
-              <button
-                key={p.id}
-                id={`tab-${p.id}`}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                aria-controls="project-panel"
-                tabIndex={on ? 0 : -1}
-                data-cursor-label="View"
-                onClick={() => select(p.id)}
-                className={`relative rounded-2xl px-4 py-2.5 text-left text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-center ${
-                  on ? "text-[var(--paper)]" : "text-black/60 hover:text-[#141414]"
-                }`}
-              >
-                {on && (
-                  <motion.span
-                    layoutId="project-droplet"
-                    className="absolute inset-0 rounded-2xl bg-[#141414]"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    aria-hidden
-                  />
-                )}
-                <span className="relative">{p.title}</span>
-              </button>
-            );
-          })}
+      <div ref={sectionRef} onKeyDown={onKeyDown}>
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <p className="text-[13px] text-black/55">
+            Pick a shell to load it.
+            <span className="hidden sm:inline"> Arrow keys switch, Esc unloads.</span>
+          </p>
+          <SpeakerToggle on={sound} onChange={setSound} />
         </div>
 
-        <div
-          id="project-panel"
-          role="tabpanel"
-          aria-labelledby={`tab-${project.id}`}
-          className="relative isolate mt-5 overflow-hidden rounded-[28px] p-5 sm:p-8"
-        >
-          <GlassLayer radius={28} bezel={24} refraction={40} />
-          {/* Fixed minimum height so switching projects never shifts the page. */}
-          <div className="relative min-h-[620px] sm:min-h-[540px] lg:min-h-[360px]">
-            <AnimatePresence mode="wait" initial={false} custom={direction}>
-              <motion.div
-                key={project.id}
-                custom={direction}
-                variants={{
-                  enter: (d: number) => ({ opacity: 0, x: d * 28 }),
-                  center: { opacity: 1, x: 0, transition: { duration: 0.45, ease: EASE } },
-                  exit: (d: number) => ({ opacity: 0, x: d * -28, transition: { duration: 0.2 } }),
-                }}
-                initial="enter"
-                animate="center"
-                exit="exit"
-              >
-                <ProjectDetail project={project} paused={!onScreen} />
-              </motion.div>
-            </AnimatePresence>
-          </div>
+        <LayoutGroup>
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+            {/* gun and rack */}
+            <div className="flex flex-col gap-5">
+              <Gun loaded={loaded} soundOn={sound} />
+              <div className="rounded-[22px] bg-[var(--paper-2)] p-3 sm:p-4">
+                <div className="grid grid-cols-2 gap-1">
+                  {projects.map((p, i) => (
+                    <ShellButton
+                      key={p.id}
+                      project={p}
+                      index={i}
+                      loaded={p.id === loadedId}
+                      pulse={p.id === projects[0].id ? 0 : pulse}
+                      onPick={(id) => pick(id === targetId ? null : id)}
+                    />
+                  ))}
+                </div>
+                <p className="mt-2 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-black/45">
+                  <span className="text-[var(--accent)]">Orange</span> = live <span className="text-black/25">/</span> Black = in progress
+                </p>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex gap-2">
+                  <button type="button" className={control} onClick={() => step(-1)} aria-label="Load the previous project">
+                    ← Prev
+                  </button>
+                  <button type="button" className={control} onClick={() => step(1)} aria-label="Load the next project">
+                    Next →
+                  </button>
+                </div>
+                <button type="button" className={control} onClick={() => pick(null)} disabled={!loadedId && !targetId} aria-label="Unload the gun">
+                  Unload
+                </button>
+              </div>
+            </div>
 
-          <div className="mt-6 flex items-center justify-between gap-3 border-t border-black/10 pt-4">
-            <p className="font-code text-xs text-black/45" aria-hidden>
-              {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-            </p>
-            <div className="flex gap-2">
-              <button type="button" onClick={() => step(-1)} aria-label="Previous project" className={`${linkBtn} w-10 justify-center px-0 text-black/80 hover:text-[#141414]`}>
-                <GlassLayer radius="pill" bezel={9} refraction={16} />←
-              </button>
-              <button type="button" onClick={() => step(1)} aria-label="Next project" className={`${linkBtn} w-10 justify-center px-0 text-black/80 hover:text-[#141414]`}>
-                <GlassLayer radius="pill" bezel={9} refraction={16} />→
-              </button>
+            {/* the project screen the shot lands on; fixed minimum height so loading never shifts the page */}
+            <div className="paper-card relative min-h-[640px] rounded-[22px] p-5 sm:min-h-[600px] sm:p-6">
+              <div className="mb-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.26em] text-black/50">
+                <span>Project</span>
+                <span>{loaded ? `${String(index + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}` : "—"}</span>
+              </div>
+              <AnimatePresence mode="wait" initial={false}>
+                {loaded ? (
+                  <motion.div key={loaded.id} exit={{ opacity: 0, transition: { duration: 0.15 } }}>
+                    <Hit project={loaded} paused={!onScreen} />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="empty"
+                    className="grid min-h-[480px] place-items-center text-center"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                  >
+                    <div>
+                      <motion.p
+                        className="text-4xl font-black uppercase tracking-[-0.04em] text-black/20 sm:text-5xl"
+                        animate={{ opacity: [1, 0.45, 1] }}
+                        transition={{ duration: 1.8, repeat: Infinity }}
+                      >
+                        Chamber empty
+                      </motion.p>
+                      <p className="mt-3 text-[13px] text-black/50">Pick a shell from the rack.</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
-        </div>
+        </LayoutGroup>
 
         <p className="sr-only" aria-live="polite">
-          {`${project.title}. ${project.status === "live" ? "Live" : "In progress"}.`}
+          {loaded ? `Loaded ${loaded.title}. ${loaded.status === "live" ? "Live" : "In progress"}.` : "Chamber empty."}
         </p>
 
         <a
           href={moreUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-flex items-center gap-1.5 rounded text-sm text-black/60 underline-offset-4 outline-none transition-colors hover:text-[#141414] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="mt-8 inline-flex items-center gap-1.5 rounded text-[13px] font-semibold uppercase tracking-[0.16em] text-[#141414] underline-offset-4 outline-none transition-colors hover:text-[var(--accent)] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           More projects on GitHub <span aria-hidden>↗</span>
         </a>

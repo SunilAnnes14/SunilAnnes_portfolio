@@ -17,7 +17,8 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 
 /**
  * Live 3D view of the interview room for the game section: the camera drifts, leans toward the
- * pointer and pushes in as you scroll. Rendering pauses off screen. Without WebGL it shows the 2D
+ * pointer and pushes in as you scroll. The 3D scene only loads once the section first comes near
+ * the screen (so it doesn't hold up the intro and first paint), and rendering pauses off screen. Without WebGL it shows the 2D
  * Recruiter instead; with reduced motion the camera holds still.
  */
 export function GamePreview() {
@@ -25,18 +26,25 @@ export function GamePreview() {
   const mode = useSyncExternalStore(noop, clientMode, () => "pending");
   const still = useSyncExternalStore(noop, reducedMotion, () => false);
   const [onScreen, setOnScreen] = useState(false);
+  const [seen, setSeen] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { rootMargin: "200px 0px" });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setOnScreen(entry.isIntersecting);
+        if (entry.isIntersecting) setSeen(true);
+      },
+      { rootMargin: "400px 0px" },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   return (
     <div ref={ref} id="game-preview" className="absolute inset-0">
-      {mode === "3d" && <GamePreview3D still={still} active={onScreen} />}
+      {mode === "3d" && seen && <GamePreview3D still={still} active={onScreen} />}
       {mode === "2d" && (
         <div className="absolute inset-x-[16%] bottom-0 top-[8%]">
           <Recruiter />

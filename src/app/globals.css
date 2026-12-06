@@ -264,3 +264,31 @@ body {
 @keyframes intro-fallback {
   to { visibility: hidden; pointer-events: none; }
 }
+
+/* Intro greetings: each word slides up in, holds, and slides up out; the first is visible from the
+   first paint and the last one stays until the screen lifts. Timing is set inline per word. */
+.intro-word,
+.intro-word-last {
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+.intro-word { animation-name: intro-word; }
+.intro-word:first-child { animation-name: intro-word-first; }
+.intro-word-last { animation-name: intro-word-last; }
+@keyframes intro-word {
+  0% { opacity: 0; transform: translateY(22px); }
+  22%, 78% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-22px); }
+}
+@keyframes intro-word-first {
+  0%, 78% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-22px); }
+}
+@keyframes intro-word-last {
+  0% { opacity: 0; transform: translateY(22px); }
+  22%, 100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-word, .intro-word-last { animation: none !important; opacity: 0; }
+  .intro-word:first-child { opacity: 1; }
+}

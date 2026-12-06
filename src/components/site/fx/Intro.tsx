@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { prefersReducedMotion } from "./motionPrefs";
 
@@ -8,29 +8,54 @@ import { prefersReducedMotion } from "./motionPrefs";
 const INTRO_DONE_EVENT = "portfolio:intro-done";
 
 const WORDS = [
-  { text: "Hello", lang: "en", label: "English" },
-  { text: "வணக்கம்", lang: "ta", label: "Tamil" },
-  { text: "നമസ്കാരം", lang: "ml", label: "Malayalam" },
-  { text: "Bonjour", lang: "fr", label: "French" },
-  { text: "Hola", lang: "es", label: "Spanish" },
+  { text: "Hello", lang: "en" },
+  { text: "வணக்கம்", lang: "ta" },
+  { text: "നമസ്കാരം", lang: "ml" },
+  { text: "Bonjour", lang: "fr" },
+  { text: "Hola", lang: "es" },
 ] as const;
 
-/** How long each greeting stays, in ms. Five words plus the lift take about four seconds. */
-const STEP = 600;
+/** How long each greeting stays, in ms. Five words plus the lift take under three seconds. */
+const STEP = 400;
 const EASE = [0.76, 0, 0.24, 1] as const;
+
+/**
+ * The opening move under the lifting screen: the page rises from below and settles, and the nav
+ * drops in a beat later. Web Animations with no fill, so nothing is left transformed afterwards.
+ */
+function openPage() {
+  if (prefersReducedMotion()) return;
+  const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+  document.querySelector("main")?.animate(
+    [
+      { transform: "translateY(22vh) scale(0.94)", opacity: 0.3 },
+      { transform: "none", opacity: 1 },
+    ],
+    { duration: 1150, easing: ease },
+  );
+  document.querySelector("header")?.animate(
+    [
+      { transform: "translateY(-100%)", opacity: 0 },
+      { transform: "none", opacity: 1 },
+    ],
+    { duration: 700, delay: 450, easing: ease, fill: "backwards" },
+  );
+}
 
 /** Set once the intro has played, so moving between pages without a reload doesn't replay it. */
 let introPlayed = false;
 
 /**
  * A full orange screen that says hello in five languages (English, Tamil, Malayalam, French,
- * Spanish), one after another, then lifts away with a curved edge to show the portfolio. It is in
- * the server HTML, so the first paint is already orange. Click or press any key to skip; reduced
- * motion runs it faster. If scripts never load, a CSS fallback hides it after a few seconds.
+ * Spanish), one quick word after another, then lifts away with a curved edge to show the
+ * portfolio. It is in the server HTML and the words run as CSS animations, so the sequence starts
+ * on the first paint and stays smooth while scripts load. As it lifts, the page rises into place
+ * under it and the nav drops in. Click or press any key to skip; reduced motion shows just
+ * "Hello". If scripts never load, a CSS fallback hides it after a few seconds.
  */
 export function Intro() {
   const [show, setShow] = useState(() => !introPlayed);
-  const [index, setIndex] = useState(0);
+  const words = useRef<HTMLDivElement>(null);
 
   const finish = useCallback(() => {
     if (introPlayed) return;
@@ -38,23 +63,28 @@ export function Intro() {
     document.documentElement.style.overflow = "";
     setShow(false);
     window.dispatchEvent(new Event(INTRO_DONE_EVENT));
+    openPage();
   }, []);
 
   useEffect(() => {
     if (introPlayed) return;
-    const step = prefersReducedMotion() ? 320 : STEP;
     document.documentElement.style.overflow = "hidden";
-    const timers = WORDS.map((_, k) => window.setTimeout(() => setIndex(k), k * step));
-    timers.push(window.setTimeout(finish, WORDS.length * step + 220));
+    // Lift when the CSS sequence ends, measured from when it actually started (first paint),
+    // not from when this script happened to run.
+    const total = WORDS.length * STEP + 120;
+    const first = words.current?.firstElementChild?.getAnimations()[0];
+    const started = typeof first?.startTime === "number" ? first.startTime : null;
+    const now = document.timeline.currentTime;
+    const elapsed = started !== null && typeof now === "number" ? now - started : 0;
+    const timer = window.setTimeout(finish, Math.max(0, total - elapsed));
     window.addEventListener("keydown", finish);
     return () => {
-      timers.forEach(clearTimeout);
+      clearTimeout(timer);
       window.removeEventListener("keydown", finish);
       document.documentElement.style.overflow = "";
     };
   }, [finish]);
 
-  const word = WORDS[index];
   return (
     <AnimatePresence>
       {show && (
@@ -67,28 +97,17 @@ export function Intro() {
           transition={{ duration: 0.9, ease: EASE }}
           className="intro-splash fixed inset-0 z-[100] grid cursor-pointer select-none place-items-center bg-[var(--accent)] text-white"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={word.lang}
-              lang={word.lang}
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -28 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              className="flex flex-col items-center px-6 text-center"
-            >
-              <p className="flex items-center gap-[0.25em] text-[clamp(44px,10vw,132px)] font-black leading-[1.15] tracking-[-0.03em]">
-                <span aria-hidden className="inline-block h-[0.16em] w-[0.16em] rounded-full bg-white" />
-                {word.text}
-              </p>
-              <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-white/70">{word.label}</p>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* progress: one tick per greeting */}
-          <div className="absolute bottom-10 left-1/2 flex -translate-x-1/2 gap-2">
+          <div ref={words} className="grid place-items-center px-6 text-center">
             {WORDS.map((w, k) => (
-              <span key={w.lang} className={`h-[3px] w-7 rounded-full transition-colors duration-300 ${k <= index ? "bg-white" : "bg-white/30"}`} />
+              <p
+                key={w.lang}
+                lang={w.lang}
+                style={{ animationDelay: `${k * STEP}ms`, animationDuration: `${STEP}ms` }}
+                className={`${k === WORDS.length - 1 ? "intro-word-last" : "intro-word"} flex items-center gap-[0.25em] text-[clamp(44px,10vw,132px)] font-black leading-[1.15] tracking-[-0.03em] [grid-area:1/1]`}
+              >
+                <span aria-hidden className="inline-block h-[0.16em] w-[0.16em] rounded-full bg-white" />
+                {w.text}
+              </p>
             ))}
           </div>
 

@@ -27,7 +27,7 @@ const COVERS = ["#d9d3f5", "#cfe3f3", "#f6d2bf", "#d4eadb", "#f3e1a8", "#e9cfe4"
 /**
  * The cut-out photo, in black and white until the pointer reaches it.
  *
- * Mouse (laptop/desktop): a small, soft-edged patch of colour follows the cursor over the photo
+ * Mouse (laptop/desktop): a soft-edged patch of colour follows the cursor over the photo
  * and fades back to grey when it leaves. No other effect. The pointer is tracked on the window,
  * so the names drawn over the photo don't block it.
  *
@@ -40,7 +40,7 @@ function ColourPortrait({ alt }: { alt: string }) {
   const x = useSpring(0, follow);
   const y = useSpring(0, follow);
   const r = useSpring(0, { stiffness: 140, damping: 22 });
-  const mask = useMotionTemplate`radial-gradient(circle ${r}px at ${x}px ${y}px, #000 45%, transparent)`;
+  const mask = useMotionTemplate`radial-gradient(circle ${r}px at ${x}px ${y}px, #000 50%, transparent)`;
 
   // phones only: a small soft glow where the finger touched (36px, centred on it)
   const glowX = useTransform(x, (v) => v - 18);
@@ -75,7 +75,7 @@ function ColourPortrait({ alt }: { alt: string }) {
       }
       x.set(s.x);
       y.set(s.y);
-      r.set(s.w * 0.14);
+      r.set(s.w * 0.32);
     };
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "mouse") return;
@@ -90,7 +90,7 @@ function ColourPortrait({ alt }: { alt: string }) {
       tapped = !tapped;
       x.jump(s.x);
       y.jump(s.y);
-      const cover = Math.hypot(Math.max(s.x, s.w - s.x), Math.max(s.y, s.h - s.y)) / 0.45 + 10;
+      const cover = Math.hypot(Math.max(s.x, s.w - s.x), Math.max(s.y, s.h - s.y)) / 0.5 + 10;
       animate(r, tapped ? cover : 0, { duration: tapped ? 0.9 : 0.6, ease: EASE });
       animate(glowOpacity, [1, 0], { duration: 0.9, ease: "easeOut" });
     };

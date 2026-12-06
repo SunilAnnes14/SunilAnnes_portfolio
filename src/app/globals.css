@@ -256,3 +256,11 @@ body {
   0%, 100% { transform: rotate(1.4deg); }
   50% { transform: rotate(-1.4deg); }
 }
+
+/* If scripts never load, the intro still gets out of the way. */
+.intro-splash {
+  animation: intro-fallback 0s 6s forwards;
+}
+@keyframes intro-fallback {
+  to { visibility: hidden; pointer-events: none; }
+}

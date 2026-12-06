@@ -7,6 +7,7 @@ import { BackToTop } from "@/components/site/fx/BackToTop";
 import { CopyEmail } from "@/components/site/fx/CopyEmail";
 import { Depth3D } from "@/components/site/fx/Depth3D";
 import { FxButton } from "@/components/site/fx/FxButton";
+import { AfterIntro, Intro } from "@/components/site/fx/Intro";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/fx/Reveal";
 import { ThemeCord } from "@/components/site/fx/ThemeCord";
 import { Timeline } from "@/components/site/fx/Timeline";
@@ -44,16 +45,18 @@ export default function Home() {
 
       <main>
         <div id="top">
-          <EditorialHero
-            first={first}
-            last={last}
-            roles={profile.heroRoles}
-            motto={profile.motto}
-            location={profile.location}
-            availability={profile.availability}
-            building={building}
-            projects={featuredProjects}
-          />
+          <AfterIntro>
+            <EditorialHero
+              first={first}
+              last={last}
+              roles={profile.heroRoles}
+              motto={profile.motto}
+              location={profile.location}
+              availability={profile.availability}
+              building={building}
+              projects={featuredProjects}
+            />
+          </AfterIntro>
         </div>
 
         <AboutSection />
@@ -153,6 +156,7 @@ export default function Home() {
 
       <BackToTop />
       <ThemeCord />
+      <Intro />
     </div>
   );
 }

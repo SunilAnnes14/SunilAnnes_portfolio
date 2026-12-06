@@ -27,14 +27,14 @@ const COVERS = ["#d9d3f5", "#cfe3f3", "#f6d2bf", "#d4eadb", "#f3e1a8", "#e9cfe4"
 /**
  * The cut-out photo, in black and white until the pointer reaches it.
  *
- * Mouse: colour spreads from the cursor like ink: a lens of colour (with a thin ring) sits under
- * the pointer and two softer blobs trail behind it on slower springs, so moving smears colour
- * along the path before it catches up. Moving faster makes the splash bigger. It fades back to
- * grey when the cursor leaves. The pointer is tracked on the window, so the names drawn over the
+ * Mouse: colour spreads softly from the cursor, feathered so there is no visible edge, and two
+ * fainter blobs trail behind it on slower springs, so moving smears colour along the path before
+ * it catches up. A small soft glow sits right at the pointer. It fades back to grey when the
+ * cursor leaves. The pointer is tracked on the window, so the names drawn over the
  * photo don't block it.
  *
- * Touch: a tap sends a ripple out from the finger that floods the photo with colour; another tap
- * draws it back in to that point. A small hint shows until the first tap.
+ * Touch: a tap floods the photo with colour from the finger, with the same small glow where it
+ * touched; another tap draws the colour back in to that point. A small hint shows until the first tap.
  */
 function ColourPortrait({ alt }: { alt: string }) {
   const box = useRef<HTMLDivElement>(null);
@@ -48,19 +48,12 @@ function ColourPortrait({ alt }: { alt: string }) {
   const r1 = useSpring(0, { stiffness: 120, damping: 20 });
   const r2 = useTransform(r1, (r) => r * 0.85);
   const r3 = useTransform(r1, (r) => r * 0.68);
-  const mask = useMotionTemplate`radial-gradient(circle ${r1}px at ${x1}px ${y1}px, #000 62%, transparent), radial-gradient(circle ${r2}px at ${x2}px ${y2}px, #000 45%, transparent), radial-gradient(circle ${r3}px at ${x3}px ${y3}px, #000 30%, transparent)`;
+  const mask = useMotionTemplate`radial-gradient(circle ${r1}px at ${x1}px ${y1}px, #000 30%, rgba(0,0,0,0.6) 55%, transparent), radial-gradient(circle ${r2}px at ${x2}px ${y2}px, rgba(0,0,0,0.7) 20%, transparent), radial-gradient(circle ${r3}px at ${x3}px ${y3}px, rgba(0,0,0,0.5) 10%, transparent)`;
 
-  // the lens ring under the cursor (a 100px circle, scaled to the colour radius)
-  const ringX = useTransform(x1, (v) => v - 50);
-  const ringY = useTransform(y1, (v) => v - 50);
-  const ringScale = useTransform(r1, (r) => (r * 0.66) / 50);
-  const ringOpacity = useMotionValue(0);
-
-  // the tap ripple
-  const rippleX = useMotionValue(0);
-  const rippleY = useMotionValue(0);
-  const rippleScale = useMotionValue(0);
-  const rippleOpacity = useMotionValue(0);
+  // a small soft glow right at the pointer (36px, centred on it)
+  const glowX = useTransform(x1, (v) => v - 18);
+  const glowY = useTransform(y1, (v) => v - 18);
+  const glowOpacity = useMotionValue(0);
   const [hinted, setHinted] = useState(false);
 
   useEffect(() => {
@@ -83,7 +76,7 @@ function ColourPortrait({ alt }: { alt: string }) {
         if (inside) {
           inside = false;
           r1.set(0);
-          animate(ringOpacity, 0, { duration: 0.25 });
+          animate(glowOpacity, 0, { duration: 0.25 });
         }
         last = null;
         return;
@@ -94,7 +87,7 @@ function ColourPortrait({ alt }: { alt: string }) {
         inside = true;
         [x1, x2, x3].forEach((m) => m.jump(s.x));
         [y1, y2, y3].forEach((m) => m.jump(s.y));
-        animate(ringOpacity, 1, { duration: 0.3 });
+        animate(glowOpacity, 1, { duration: 0.3 });
       }
       x1.set(s.x);
       y1.set(s.y);
@@ -125,15 +118,10 @@ function ColourPortrait({ alt }: { alt: string }) {
       tapped = !tapped;
       [x1, x2, x3].forEach((m) => m.jump(s.x));
       [y1, y2, y3].forEach((m) => m.jump(s.y));
-      const cover = Math.hypot(Math.max(s.x, s.w - s.x), Math.max(s.y, s.h - s.y)) / 0.62 + 10;
+      const cover = Math.hypot(Math.max(s.x, s.w - s.x), Math.max(s.y, s.h - s.y)) / 0.3 + 10;
       animate(r1, tapped ? cover : 0, { duration: tapped ? 0.9 : 0.6, ease: EASE });
-      // a ring ripples out from the finger
-      rippleX.set(s.x - 50);
-      rippleY.set(s.y - 50);
-      rippleScale.set(0.2);
-      rippleOpacity.set(0.9);
-      animate(rippleScale, (cover * 1.1) / 50, { duration: 0.9, ease: EASE });
-      animate(rippleOpacity, 0, { duration: 0.9, ease: "easeOut" });
+      // a brief glow where the finger touched
+      animate(glowOpacity, [1, 0], { duration: 0.9, ease: "easeOut" });
     };
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerdown", onDown);
@@ -142,9 +130,8 @@ function ColourPortrait({ alt }: { alt: string }) {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
     };
-  }, [x1, y1, x2, y2, x3, y3, r1, ringOpacity, rippleX, rippleY, rippleScale, rippleOpacity]);
+  }, [x1, y1, x2, y2, x3, y3, r1, glowOpacity]);
 
-  const ring = "pointer-events-none absolute left-0 top-0 h-[100px] w-[100px] rounded-full";
   return (
     <div className="relative">
       <div ref={box} className="relative [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]">
@@ -154,13 +141,8 @@ function ColourPortrait({ alt }: { alt: string }) {
         </motion.div>
         <motion.span
           aria-hidden
-          className={`${ring} border-[1.5px] border-white/70 shadow-[0_0_0_1px_rgba(255,79,31,0.35),0_0_24px_rgba(255,79,31,0.25)]`}
-          style={{ x: ringX, y: ringY, scale: ringScale, opacity: ringOpacity }}
-        />
-        <motion.span
-          aria-hidden
-          className={`${ring} border-2 border-[var(--accent)]`}
-          style={{ x: rippleX, y: rippleY, scale: rippleScale, opacity: rippleOpacity }}
+          className="pointer-events-none absolute left-0 top-0 h-9 w-9 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.55)_0%,rgba(255,170,120,0.28)_38%,transparent_70%)] blur-[3px]"
+          style={{ x: glowX, y: glowY, opacity: glowOpacity }}
         />
       </div>
       {/* touch screens only: a hint until the first tap */}

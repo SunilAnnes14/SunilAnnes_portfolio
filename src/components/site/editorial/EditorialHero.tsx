@@ -27,110 +27,80 @@ const COVERS = ["#d9d3f5", "#cfe3f3", "#f6d2bf", "#d4eadb", "#f3e1a8", "#e9cfe4"
 /**
  * The cut-out photo, in black and white until the pointer reaches it.
  *
- * Mouse: colour spreads softly from the cursor, feathered so there is no visible edge, and two
- * fainter blobs trail behind it on slower springs, so moving smears colour along the path before
- * it catches up. A small soft glow sits right at the pointer. It fades back to grey when the
- * cursor leaves. The pointer is tracked on the window, so the names drawn over the
- * photo don't block it.
+ * Mouse (laptop/desktop): a small, soft-edged patch of colour follows the cursor over the photo
+ * and fades back to grey when it leaves. No other effect. The pointer is tracked on the window,
+ * so the names drawn over the photo don't block it.
  *
- * Touch: a tap floods the photo with colour from the finger, with the same small glow where it
- * touched; another tap draws the colour back in to that point. A small hint shows until the first tap.
+ * Touch (phones): a tap floods the photo with colour from the finger, with a small soft glow
+ * where it touched; another tap draws the colour back in. A small hint shows until the first tap.
  */
 function ColourPortrait({ alt }: { alt: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const lead = { stiffness: 260, damping: 26 };
-  const x1 = useSpring(0, lead);
-  const y1 = useSpring(0, lead);
-  const x2 = useSpring(0, { stiffness: 90, damping: 20 });
-  const y2 = useSpring(0, { stiffness: 90, damping: 20 });
-  const x3 = useSpring(0, { stiffness: 40, damping: 16 });
-  const y3 = useSpring(0, { stiffness: 40, damping: 16 });
-  const r1 = useSpring(0, { stiffness: 120, damping: 20 });
-  const r2 = useTransform(r1, (r) => r * 0.85);
-  const r3 = useTransform(r1, (r) => r * 0.68);
-  const mask = useMotionTemplate`radial-gradient(circle ${r1}px at ${x1}px ${y1}px, #000 30%, rgba(0,0,0,0.6) 55%, transparent), radial-gradient(circle ${r2}px at ${x2}px ${y2}px, rgba(0,0,0,0.7) 20%, transparent), radial-gradient(circle ${r3}px at ${x3}px ${y3}px, rgba(0,0,0,0.5) 10%, transparent)`;
+  const follow = { stiffness: 260, damping: 28 };
+  const x = useSpring(0, follow);
+  const y = useSpring(0, follow);
+  const r = useSpring(0, { stiffness: 140, damping: 22 });
+  const mask = useMotionTemplate`radial-gradient(circle ${r}px at ${x}px ${y}px, #000 45%, transparent)`;
 
-  // a small soft glow right at the pointer (36px, centred on it)
-  const glowX = useTransform(x1, (v) => v - 18);
-  const glowY = useTransform(y1, (v) => v - 18);
+  // phones only: a small soft glow where the finger touched (36px, centred on it)
+  const glowX = useTransform(x, (v) => v - 18);
+  const glowY = useTransform(y, (v) => v - 18);
   const glowOpacity = useMotionValue(0);
   const [hinted, setHinted] = useState(false);
 
   useEffect(() => {
     let tapped = false;
     let inside = false;
-    let last: { x: number; y: number; t: number } | null = null;
-    let settle = 0;
     const spot = (e: PointerEvent) => {
-      const r = box.current?.getBoundingClientRect();
-      if (!r) return null;
-      const x = e.clientX - r.left;
-      const y = e.clientY - r.top;
-      return { x, y, w: r.width, h: r.height, inside: x >= 0 && x <= r.width && y >= 0 && y <= r.height };
+      const b = box.current?.getBoundingClientRect();
+      if (!b) return null;
+      const px = e.clientX - b.left;
+      const py = e.clientY - b.top;
+      return { x: px, y: py, w: b.width, h: b.height, inside: px >= 0 && px <= b.width && py >= 0 && py <= b.height };
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const s = spot(e);
       if (!s) return;
       if (!s.inside) {
-        if (inside) {
-          inside = false;
-          r1.set(0);
-          animate(glowOpacity, 0, { duration: 0.25 });
-        }
-        last = null;
+        if (inside) r.set(0);
+        inside = false;
         return;
       }
-      const base = s.w * 0.34;
       if (!inside) {
-        // entering: start the trail where the cursor is, not where it last left
+        // entering: start where the cursor is, not where it last left
         inside = true;
-        [x1, x2, x3].forEach((m) => m.jump(s.x));
-        [y1, y2, y3].forEach((m) => m.jump(s.y));
-        animate(glowOpacity, 1, { duration: 0.3 });
+        x.jump(s.x);
+        y.jump(s.y);
       }
-      x1.set(s.x);
-      y1.set(s.y);
-      x2.set(s.x);
-      y2.set(s.y);
-      x3.set(s.x);
-      y3.set(s.y);
-      // faster movement makes a bigger splash, which settles back once the cursor rests
-      const now = performance.now();
-      const speed = last ? Math.hypot(s.x - last.x, s.y - last.y) / Math.max(8, now - last.t) : 0;
-      last = { x: s.x, y: s.y, t: now };
-      r1.set(base + Math.min(speed * 26, base * 0.7));
-      window.clearTimeout(settle);
-      settle = window.setTimeout(() => inside && r1.set(base), 140);
+      x.set(s.x);
+      y.set(s.y);
+      r.set(s.w * 0.14);
     };
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "mouse") return;
       const s = spot(e);
       if (!s) return;
       if (!s.inside) {
-        if (tapped) {
-          tapped = false;
-          r1.set(0);
-        }
+        if (tapped) r.set(0);
+        tapped = false;
         return;
       }
       setHinted(true);
       tapped = !tapped;
-      [x1, x2, x3].forEach((m) => m.jump(s.x));
-      [y1, y2, y3].forEach((m) => m.jump(s.y));
-      const cover = Math.hypot(Math.max(s.x, s.w - s.x), Math.max(s.y, s.h - s.y)) / 0.3 + 10;
-      animate(r1, tapped ? cover : 0, { duration: tapped ? 0.9 : 0.6, ease: EASE });
-      // a brief glow where the finger touched
+      x.jump(s.x);
+      y.jump(s.y);
+      const cover = Math.hypot(Math.max(s.x, s.w - s.x), Math.max(s.y, s.h - s.y)) / 0.45 + 10;
+      animate(r, tapped ? cover : 0, { duration: tapped ? 0.9 : 0.6, ease: EASE });
       animate(glowOpacity, [1, 0], { duration: 0.9, ease: "easeOut" });
     };
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerdown", onDown);
     return () => {
-      window.clearTimeout(settle);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
     };
-  }, [x1, y1, x2, y2, x3, y3, r1, glowOpacity]);
+  }, [x, y, r, glowOpacity]);
 
   return (
     <div className="relative">

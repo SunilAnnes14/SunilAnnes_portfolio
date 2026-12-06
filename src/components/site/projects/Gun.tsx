@@ -60,7 +60,8 @@ export function Gun({ loaded, soundOn }: { loaded: FeaturedProject | null; sound
       </div>
 
       {/* The gun, drawn with positioned shapes so the slot can host the flying shell. */}
-      <div className="relative mx-auto mt-4 aspect-[16/7] w-full max-w-[460px]">
+      {/* Narrower on phones, so the muzzle flash has room inside the card. */}
+      <div className="relative mt-4 aspect-[16/7] w-[84%] max-w-[460px] sm:mx-auto sm:w-full">
         <div data-gun className="absolute inset-0 origin-[18%_55%]">
           {/* stock */}
           <div className={`absolute left-[1%] top-[40%] h-[30%] w-[24%] -skew-y-6 rounded-l-[40%] rounded-r-md ${ink}`} />
@@ -101,7 +102,7 @@ export function Gun({ loaded, soundOn }: { loaded: FeaturedProject | null; sound
         <span
           data-tracer
           aria-hidden
-          className="pointer-events-none absolute left-[99%] top-[calc(36%-1.5px)] h-[3px] w-[70%] origin-left rounded-full bg-gradient-to-r from-[#ffd2a8] to-[var(--accent)] opacity-0"
+          className="pointer-events-none absolute left-[99%] top-[calc(36%-1.5px)] h-[3px] w-[22%] origin-left sm:w-[70%] rounded-full bg-gradient-to-r from-[#ffd2a8] to-[var(--accent)] opacity-0"
           style={{ transform: "scaleX(0)" }}
         />
       </div>

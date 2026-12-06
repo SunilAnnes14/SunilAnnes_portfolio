@@ -14,6 +14,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** How long a loaded shell takes to fly back to the rack before the next one loads. */
 const EJECT_MS = 400;
 const AUTO_LOAD_DELAY_MS = 500;
+/** Phones and tablets: the layout stacks, so the project screen sits below the gun. */
+const STACKED = "(max-width: 1023px)";
+const isStacked = () => window.matchMedia(STACKED).matches;
 
 const control =
   "inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink outline-none transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-35 disabled:hover:translate-y-0 disabled:hover:border-ink/15 motion-reduce:transform-none";
@@ -22,23 +25,32 @@ const linkBtn =
   "inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold outline-none transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transform-none";
 
 /**
- * The project screen, shown once the shot lands: it opens from the point of impact (its left edge,
- * where the tracer arrives) with an orange ring, then the details print in one after another.
+ * The project screen, shown once the shot lands: it takes a jolt from the hit and opens from the
+ * point of impact with an orange ring, then the details print in one after another. Side by side
+ * (desktop) the shot arrives from the left; stacked (phones) the gun is above, so it opens from
+ * the top centre instead.
  * Mounted only after a project is loaded on the client, so reading the motion preference is safe.
  */
 function Hit({ project, paused }: { project: FeaturedProject; paused: boolean }) {
   const [still] = useState(prefersReducedMotion);
+  const [stacked] = useState(isStacked);
   const at = still ? 0 : HIT_AT;
+  const origin = stacked ? "50% 0%" : "0% 50%";
   const live = project.href && !project.href.startsWith("/") ? project.href : null;
 
   return (
     <div className="flex h-full flex-col">
-      {/* the visual */}
-      <div className="relative">
+      {/* the visual, with a jolt from the hit */}
+      <motion.div
+        className="relative"
+        initial={false}
+        animate={still ? undefined : stacked ? { y: [0, 10, -3, 0] } : { x: [0, 10, -3, 0] }}
+        transition={{ duration: 0.45, ease: "easeOut", delay: at }}
+      >
         <motion.div
           className="theme-ink rounded-[20px] bg-[#141414] p-2 shadow-[0_18px_40px_rgba(20,20,20,0.18)]"
-          initial={still ? { opacity: 0 } : { clipPath: "circle(0% at 0% 50%)" }}
-          animate={still ? { opacity: 1 } : { clipPath: "circle(150% at 0% 50%)" }}
+          initial={still ? { opacity: 0 } : { clipPath: `circle(0% at ${origin})` }}
+          animate={still ? { opacity: 1 } : { clipPath: `circle(150% at ${origin})` }}
           transition={{ duration: still ? 0.25 : 0.75, ease: EASE, delay: at }}
         >
           <motion.div
@@ -53,13 +65,15 @@ function Hit({ project, paused }: { project: FeaturedProject; paused: boolean })
           // impact ring where the shot lands
           <motion.span
             aria-hidden
-            className="pointer-events-none absolute left-0 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[var(--accent)]"
+            className={`pointer-events-none absolute h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[var(--accent)] ${
+              stacked ? "left-1/2 top-0" : "left-0 top-1/2"
+            }`}
             initial={{ scale: 0, opacity: 1 }}
             animate={{ scale: 3.2, opacity: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: at }}
           />
         )}
-      </div>
+      </motion.div>
 
       {/* the details */}
       <motion.div
@@ -142,6 +156,8 @@ function SpeakerToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) =
  */
 export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProject[]; moreUrl: string }) {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
+  const scrollTimer = useRef<number | null>(null);
   /** The shell in the gun right now. */
   const [loadedId, setLoadedId] = useState<string | null>(null);
   /** The shell being loaded or already loaded; prev/next count from it, so they stay right mid-eject. */
@@ -164,6 +180,23 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
     pending.current = null;
   };
   useEffect(() => clearPending, []);
+  useEffect(() => () => window.clearTimeout(scrollTimer.current ?? undefined), []);
+
+  /**
+   * Stacked layout (phones): the project screen is below the gun, so once the shell has landed,
+   * scroll just enough for the top of the screen to be in view when the shot hits.
+   */
+  const showScreen = useCallback(() => {
+    if (!isStacked()) return;
+    window.clearTimeout(scrollTimer.current ?? undefined);
+    scrollTimer.current = window.setTimeout(() => {
+      const el = screenRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const need = r.top + Math.min(r.height, 340) - window.innerHeight;
+      if (need > 0) window.scrollBy({ top: need, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    }, 420);
+  }, []);
 
   /** Load a shell (or null to unload). A different loaded shell flies back to the rack first. */
   const load = useCallback(
@@ -193,10 +226,19 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
     [load],
   );
 
+  /** A pick from the rack or the Prev/Next buttons: load it, and on phones bring the screen into view. */
+  const pickHere = useCallback(
+    (id: string | null) => {
+      pick(id);
+      if (id) showScreen();
+    },
+    [pick, showScreen],
+  );
+
   const step = (dir: 1 | -1) => {
     const n = projects.length;
     const next = targetIndex < 0 ? (dir === 1 ? 0 : n - 1) : (targetIndex + dir + n) % n;
-    pick(projects[next].id);
+    pickHere(projects[next].id);
   };
 
   // The command menu and the hero's project shelf can load a project by id.
@@ -250,7 +292,7 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
             {/* gun and rack */}
             <div className="flex flex-col gap-5">
               <Gun loaded={loaded} soundOn={sound} />
-              <div className="rounded-[22px] bg-[var(--paper-2)] p-3 sm:p-4">
+              <div className="order-first rounded-[22px] bg-[var(--paper-2)] p-3 sm:p-4 lg:order-none">
                 <div className="grid grid-cols-2 gap-1">
                   {projects.map((p, i) => (
                     <ShellButton
@@ -259,7 +301,7 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
                       index={i}
                       loaded={p.id === loadedId}
                       pulse={p.id === projects[0].id ? 0 : pulse}
-                      onPick={(id) => pick(id === targetId ? null : id)}
+                      onPick={(id) => pickHere(id === targetId ? null : id)}
                     />
                   ))}
                 </div>
@@ -283,7 +325,7 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
             </div>
 
             {/* the project screen the shot lands on; fixed minimum height so loading never shifts the page */}
-            <div className="paper-card relative min-h-[640px] rounded-[22px] p-5 sm:min-h-[600px] sm:p-6">
+            <div ref={screenRef} className="paper-card relative min-h-[640px] rounded-[22px] p-5 sm:min-h-[600px] sm:p-6">
               <div className="mb-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.26em] text-ink/50">
                 <span>Project</span>
                 <span>{loaded ? `${String(index + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}` : "—"}</span>

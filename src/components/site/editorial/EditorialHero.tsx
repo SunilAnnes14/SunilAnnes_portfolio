@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
+  animate,
   AnimatePresence,
   MotionConfig,
   motion,
@@ -24,58 +25,154 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const COVERS = ["#d9d3f5", "#cfe3f3", "#f6d2bf", "#d4eadb", "#f3e1a8", "#e9cfe4"];
 
 /**
- * The cut-out photo, in black and white until the cursor reaches it: then colour spreads out from
- * the pointer in a soft circle that follows it around, and fades back to grey when it leaves. On
- * touch screens a tap turns the colour on or off. The pointer is tracked on the window, so the
- * names drawn over the photo don't block it.
+ * The cut-out photo, in black and white until the pointer reaches it.
+ *
+ * Mouse: colour spreads from the cursor like ink: a lens of colour (with a thin ring) sits under
+ * the pointer and two softer blobs trail behind it on slower springs, so moving smears colour
+ * along the path before it catches up. Moving faster makes the splash bigger. It fades back to
+ * grey when the cursor leaves. The pointer is tracked on the window, so the names drawn over the
+ * photo don't block it.
+ *
+ * Touch: a tap sends a ripple out from the finger that floods the photo with colour; another tap
+ * draws it back in to that point. A small hint shows until the first tap.
  */
 function ColourPortrait({ alt }: { alt: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const spot = { stiffness: 160, damping: 22 };
-  const cx = useSpring(50, spot);
-  const cy = useSpring(35, spot);
-  const radius = useSpring(0, { stiffness: 70, damping: 18 });
-  const edge = useTransform(radius, (r) => r + 22);
-  const mask = useMotionTemplate`radial-gradient(circle at ${cx}% ${cy}%, #000 ${radius}%, transparent ${edge}%)`;
+  const lead = { stiffness: 260, damping: 26 };
+  const x1 = useSpring(0, lead);
+  const y1 = useSpring(0, lead);
+  const x2 = useSpring(0, { stiffness: 90, damping: 20 });
+  const y2 = useSpring(0, { stiffness: 90, damping: 20 });
+  const x3 = useSpring(0, { stiffness: 40, damping: 16 });
+  const y3 = useSpring(0, { stiffness: 40, damping: 16 });
+  const r1 = useSpring(0, { stiffness: 120, damping: 20 });
+  const r2 = useTransform(r1, (r) => r * 0.85);
+  const r3 = useTransform(r1, (r) => r * 0.68);
+  const mask = useMotionTemplate`radial-gradient(circle ${r1}px at ${x1}px ${y1}px, #000 62%, transparent), radial-gradient(circle ${r2}px at ${x2}px ${y2}px, #000 45%, transparent), radial-gradient(circle ${r3}px at ${x3}px ${y3}px, #000 30%, transparent)`;
+
+  // the lens ring under the cursor (a 100px circle, scaled to the colour radius)
+  const ringX = useTransform(x1, (v) => v - 50);
+  const ringY = useTransform(y1, (v) => v - 50);
+  const ringScale = useTransform(r1, (r) => (r * 0.66) / 50);
+  const ringOpacity = useMotionValue(0);
+
+  // the tap ripple
+  const rippleX = useMotionValue(0);
+  const rippleY = useMotionValue(0);
+  const rippleScale = useMotionValue(0);
+  const rippleOpacity = useMotionValue(0);
+  const [hinted, setHinted] = useState(false);
 
   useEffect(() => {
     let tapped = false;
-    const locate = (e: PointerEvent) => {
+    let inside = false;
+    let last: { x: number; y: number; t: number } | null = null;
+    let settle = 0;
+    const spot = (e: PointerEvent) => {
       const r = box.current?.getBoundingClientRect();
-      if (!r) return false;
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
-      if (inside) {
-        cx.set(x * 100);
-        cy.set(y * 100);
-      }
-      return inside;
+      if (!r) return null;
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      return { x, y, w: r.width, h: r.height, inside: x >= 0 && x <= r.width && y >= 0 && y <= r.height };
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      radius.set(locate(e) ? 34 : 0);
+      const s = spot(e);
+      if (!s) return;
+      if (!s.inside) {
+        if (inside) {
+          inside = false;
+          r1.set(0);
+          animate(ringOpacity, 0, { duration: 0.25 });
+        }
+        last = null;
+        return;
+      }
+      const base = s.w * 0.34;
+      if (!inside) {
+        // entering: start the trail where the cursor is, not where it last left
+        inside = true;
+        [x1, x2, x3].forEach((m) => m.jump(s.x));
+        [y1, y2, y3].forEach((m) => m.jump(s.y));
+        animate(ringOpacity, 1, { duration: 0.3 });
+      }
+      x1.set(s.x);
+      y1.set(s.y);
+      x2.set(s.x);
+      y2.set(s.y);
+      x3.set(s.x);
+      y3.set(s.y);
+      // faster movement makes a bigger splash, which settles back once the cursor rests
+      const now = performance.now();
+      const speed = last ? Math.hypot(s.x - last.x, s.y - last.y) / Math.max(8, now - last.t) : 0;
+      last = { x: s.x, y: s.y, t: now };
+      r1.set(base + Math.min(speed * 26, base * 0.7));
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => inside && r1.set(base), 140);
     };
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "mouse") return;
-      const inside = locate(e);
-      tapped = inside ? !tapped : false;
-      radius.set(tapped ? 140 : 0);
+      const s = spot(e);
+      if (!s) return;
+      if (!s.inside) {
+        if (tapped) {
+          tapped = false;
+          r1.set(0);
+        }
+        return;
+      }
+      setHinted(true);
+      tapped = !tapped;
+      [x1, x2, x3].forEach((m) => m.jump(s.x));
+      [y1, y2, y3].forEach((m) => m.jump(s.y));
+      const cover = Math.hypot(Math.max(s.x, s.w - s.x), Math.max(s.y, s.h - s.y)) / 0.62 + 10;
+      animate(r1, tapped ? cover : 0, { duration: tapped ? 0.9 : 0.6, ease: EASE });
+      // a ring ripples out from the finger
+      rippleX.set(s.x - 50);
+      rippleY.set(s.y - 50);
+      rippleScale.set(0.2);
+      rippleOpacity.set(0.9);
+      animate(rippleScale, (cover * 1.1) / 50, { duration: 0.9, ease: EASE });
+      animate(rippleOpacity, 0, { duration: 0.9, ease: "easeOut" });
     };
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerdown", onDown);
     return () => {
+      window.clearTimeout(settle);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
     };
-  }, [cx, cy, radius]);
+  }, [x1, y1, x2, y2, x3, y3, r1, ringOpacity, rippleX, rippleY, rippleScale, rippleOpacity]);
 
+  const ring = "pointer-events-none absolute left-0 top-0 h-[100px] w-[100px] rounded-full";
   return (
-    <div ref={box} className="relative [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]">
-      <Image src={portrait} alt={alt} priority sizes="(min-width: 1024px) 520px, 72vw" className="h-auto w-full grayscale contrast-[1.05]" />
-      <motion.div aria-hidden className="absolute inset-0" style={{ maskImage: mask, WebkitMaskImage: mask }}>
-        <Image src={portrait} alt="" priority sizes="(min-width: 1024px) 520px, 72vw" className="h-auto w-full" />
-      </motion.div>
+    <div className="relative">
+      <div ref={box} className="relative [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]">
+        <Image src={portrait} alt={alt} priority sizes="(min-width: 1024px) 520px, 72vw" className="h-auto w-full grayscale contrast-[1.05]" />
+        <motion.div aria-hidden className="absolute inset-0" style={{ maskImage: mask, WebkitMaskImage: mask }}>
+          <Image src={portrait} alt="" priority sizes="(min-width: 1024px) 520px, 72vw" className="h-auto w-full saturate-[1.12]" />
+        </motion.div>
+        <motion.span
+          aria-hidden
+          className={`${ring} border-[1.5px] border-white/70 shadow-[0_0_0_1px_rgba(255,79,31,0.35),0_0_24px_rgba(255,79,31,0.25)]`}
+          style={{ x: ringX, y: ringY, scale: ringScale, opacity: ringOpacity }}
+        />
+        <motion.span
+          aria-hidden
+          className={`${ring} border-2 border-[var(--accent)]`}
+          style={{ x: rippleX, y: rippleY, scale: rippleScale, opacity: rippleOpacity }}
+        />
+      </div>
+      {/* touch screens only: a hint until the first tap */}
+      <motion.span
+        aria-hidden
+        className="pointer-events-none absolute right-[8%] top-[14%] rounded-full bg-ink px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--paper)] [@media(hover:hover)]:hidden"
+        initial={{ opacity: 0, y: 6 }}
+        animate={hinted ? { opacity: 0, y: -6 } : { opacity: [0, 1, 1, 0.6, 1], y: 0 }}
+        transition={hinted ? { duration: 0.3 } : { duration: 3, delay: 1.2, repeat: Infinity, repeatType: "mirror" }}
+      >
+        Tap for colour
+      </motion.span>
     </div>
   );
 }

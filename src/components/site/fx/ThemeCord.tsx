@@ -7,10 +7,10 @@ import { prefersReducedMotion } from "./motionPrefs";
 /** Fired after the theme changes, so every cord (and anything else) can re-read it. */
 const THEME_EVENT = "portfolio:theme";
 /** Resting cord length below the nav, and how far the bead can be pulled. */
-const CORD = 58;
-const PULL_MAX = 64;
+const CORD = 140;
+const PULL_MAX = 80;
 /** Pull at least this far (px) and let go to flip the lights. */
-const PULL_TRIGGER = 26;
+const PULL_TRIGGER = 30;
 
 const subscribe = (cb: () => void) => {
   window.addEventListener(THEME_EVENT, cb);

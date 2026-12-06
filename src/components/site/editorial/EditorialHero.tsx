@@ -6,6 +6,7 @@ import {
   AnimatePresence,
   MotionConfig,
   motion,
+  useMotionTemplate,
   useMotionValue,
   useScroll,
   useSpring,
@@ -21,6 +22,63 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Pastel "covers" for the rotating project card, one per project in turn. */
 const COVERS = ["#d9d3f5", "#cfe3f3", "#f6d2bf", "#d4eadb", "#f3e1a8", "#e9cfe4"];
+
+/**
+ * The cut-out photo, in black and white until the cursor reaches it: then colour spreads out from
+ * the pointer in a soft circle that follows it around, and fades back to grey when it leaves. On
+ * touch screens a tap turns the colour on or off. The pointer is tracked on the window, so the
+ * names drawn over the photo don't block it.
+ */
+function ColourPortrait({ alt }: { alt: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const spot = { stiffness: 160, damping: 22 };
+  const cx = useSpring(50, spot);
+  const cy = useSpring(35, spot);
+  const radius = useSpring(0, { stiffness: 70, damping: 18 });
+  const edge = useTransform(radius, (r) => r + 22);
+  const mask = useMotionTemplate`radial-gradient(circle at ${cx}% ${cy}%, #000 ${radius}%, transparent ${edge}%)`;
+
+  useEffect(() => {
+    let tapped = false;
+    const locate = (e: PointerEvent) => {
+      const r = box.current?.getBoundingClientRect();
+      if (!r) return false;
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+      if (inside) {
+        cx.set(x * 100);
+        cy.set(y * 100);
+      }
+      return inside;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      radius.set(locate(e) ? 34 : 0);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") return;
+      const inside = locate(e);
+      tapped = inside ? !tapped : false;
+      radius.set(tapped ? 140 : 0);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [cx, cy, radius]);
+
+  return (
+    <div ref={box} className="relative [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]">
+      <Image src={portrait} alt={alt} priority sizes="(min-width: 1024px) 520px, 72vw" className="h-auto w-full grayscale contrast-[1.05]" />
+      <motion.div aria-hidden className="absolute inset-0" style={{ maskImage: mask, WebkitMaskImage: mask }}>
+        <Image src={portrait} alt="" priority sizes="(min-width: 1024px) 520px, 72vw" className="h-auto w-full" />
+      </motion.div>
+    </div>
+  );
+}
 
 /**
  * A giant word whose letters rise into place one after another on a soft spring. With `draw`,
@@ -257,13 +315,7 @@ export function EditorialHero({
               animate={{ y: 0, opacity: 1 }}
               transition={{ type: "spring", stiffness: 50, damping: 15, mass: 1, delay: 0.35 }}
             >
-              <Image
-                src={portrait}
-                alt={`Portrait of ${first} ${last}`}
-                priority
-                sizes="(min-width: 1024px) 520px, 72vw"
-                className="h-auto w-full [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]"
-              />
+              <ColourPortrait alt={`Portrait of ${first} ${last}`} />
             </motion.div>
           </motion.div>
         </motion.div>

@@ -51,7 +51,6 @@ export function GameFeature() {
                   <Link
                     href={game.href}
                     aria-label={`Play ${game.title}`}
-                    data-cursor-label="Play"
                     className="group relative isolate block rounded-[26px] p-2.5 outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                   >
                     <GlassLayer radius={26} bezel={20} refraction={34} />

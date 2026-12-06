@@ -5,7 +5,6 @@ import { AboutSection } from "@/components/site/about/AboutSection";
 import { EditorialHero } from "@/components/site/editorial/EditorialHero";
 import { BackToTop } from "@/components/site/fx/BackToTop";
 import { CopyEmail } from "@/components/site/fx/CopyEmail";
-import { CursorFollower } from "@/components/site/fx/CursorFollower";
 import { Depth3D } from "@/components/site/fx/Depth3D";
 import { FxButton } from "@/components/site/fx/FxButton";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/fx/Reveal";
@@ -152,7 +151,6 @@ export default function Home() {
       </footer>
 
       <BackToTop />
-      <CursorFollower />
     </div>
   );
 }

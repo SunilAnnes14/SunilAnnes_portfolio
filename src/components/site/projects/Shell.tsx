@@ -93,7 +93,6 @@ export function ShellButton({
     <button
       type="button"
       onClick={() => onPick(project.id)}
-      data-cursor-label={loaded ? "Unload" : "Load"}
       aria-pressed={loaded}
       aria-label={`${project.title}, ${project.label}, ${status}. ${loaded ? "Loaded; press to unload." : "Press to load."}`}
       className="group flex flex-col items-center gap-2 rounded-xl px-2 py-3 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"

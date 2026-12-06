@@ -103,7 +103,6 @@ function ProjectShelf({ projects }: { projects: FeaturedProject[] }) {
       <button
         type="button"
         onClick={open}
-        data-cursor-label="View"
         aria-label={`Open ${project.title} in Work`}
         className="relative grid h-[186px] w-full place-items-center overflow-hidden rounded-[14px] bg-[var(--paper-2)] outline-none [perspective:700px] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
       >
@@ -164,7 +163,7 @@ function Stamp({ text }: { text: string }) {
  * Editorial hero: the first name huge in orange (in front, always fully visible), the cut-out photo
  * standing between the two names, the surname huge in black over the photo's foot (its letters sweep to outline and back).
  * Around them: roles and the motto, a rotating shelf of projects, and a note about current work.
- * The names drift apart as the page scrolls and lean with the mouse; an orange dot trails the pointer.
+ * The names drift apart as the page scrolls and lean with the mouse.
  */
 export function EditorialHero({
   first,
@@ -196,16 +195,13 @@ export function EditorialHero({
   const lastX = useTransform(scrollYProgress, [0, 1], ["0vw", "14vw"]);
   const photoY = useTransform(scrollYProgress, [0, 1], [0, 90]);
 
-  // Mouse: a gentle lean, and the orange dot that trails the pointer.
+  // Mouse: a gentle lean.
   const mx = useSpring(useMotionValue(0), { stiffness: 70, damping: 18 });
   const my = useSpring(useMotionValue(0), { stiffness: 70, damping: 18 });
   const firstLeanX = useTransform(mx, (v) => v * -14);
   const lastLeanX = useTransform(mx, (v) => v * 18);
   const photoLeanX = useTransform(mx, (v) => v * 6);
   const photoLeanY = useTransform(my, (v) => v * 4);
-  const dotX = useSpring(useMotionValue(-40), { stiffness: 90, damping: 16, mass: 0.8 });
-  const dotY = useSpring(useMotionValue(-40), { stiffness: 90, damping: 16, mass: 0.8 });
-  const [dotOn, setDotOn] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -217,18 +213,10 @@ export function EditorialHero({
       const r = el.getBoundingClientRect();
       mx.set(((e.clientX - r.left) / r.width) * 2 - 1);
       my.set(((e.clientY - r.top) / r.height) * 2 - 1);
-      dotX.set(e.clientX - r.left + 26);
-      dotY.set(e.clientY - r.top + 22);
-      setDotOn(true);
     };
-    const onLeave = () => setDotOn(false);
     el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    return () => {
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
-    };
-  }, [mx, my, dotX, dotY]);
+    return () => el.removeEventListener("pointermove", onMove);
+  }, [mx, my]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -343,22 +331,12 @@ export function EditorialHero({
           </p>
           <a
             href="#contact"
-            data-cursor-label="Write"
             className="group mt-3 flex -rotate-[1.5deg] items-center justify-between gap-4 rounded-[10px] bg-[#faf9f6] py-4 pl-6 pr-4 shadow-[0_14px_34px_rgba(20,20,20,0.1),0_1px_0_rgba(0,0,0,0.04)] outline-none transition-transform duration-300 hover:rotate-0 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transition-none"
           >
             <span className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#141414]">A note to recruiters</span>
             <Stamp text="OPEN TO WORK · SAY HELLO · " />
           </a>
         </motion.div>
-
-        {/* the orange dot that trails the pointer */}
-        <motion.span
-          aria-hidden
-          className="pointer-events-none absolute left-0 top-0 z-40 hidden h-3.5 w-3.5 rounded-full bg-[var(--accent)] lg:block"
-          style={{ x: dotX, y: dotY }}
-          animate={{ opacity: dotOn ? 1 : 0, scale: dotOn ? 1 : 0.3 }}
-          transition={{ duration: 0.25 }}
-        />
       </section>
     </MotionConfig>
   );

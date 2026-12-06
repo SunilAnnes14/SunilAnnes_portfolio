@@ -49,9 +49,20 @@ export const viewport: Viewport = {
   themeColor: "#060708",
 };
 
+const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${mono.variable} ${display.variable} ${vt.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}>
+    // The theme class is set before hydration by the script below, so React shouldn't warn about it.
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${mono.variable} ${display.variable} ${vt.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <head>
+        {/* Applies a saved dark mode before the first paint, so the page never flashes light. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full bg-[#060708] font-mono text-stone-200">{children}</body>
     </html>
   );

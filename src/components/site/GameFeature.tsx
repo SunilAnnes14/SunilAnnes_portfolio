@@ -14,7 +14,7 @@ import { GlassLayer } from "./glass/GlassLayer";
  */
 export function GameFeature() {
   return (
-    <section className="theme-ink relative mx-2 overflow-hidden rounded-[32px] bg-[#141414] px-4 py-20 sm:mx-4 sm:rounded-[44px] sm:px-6 sm:py-28">
+    <section className="theme-ink relative mx-2 overflow-hidden rounded-[32px] bg-[#141414] ring-1 ring-ink/[0.08] px-4 py-20 sm:mx-4 sm:rounded-[44px] sm:px-6 sm:py-28">
       <CursorGlow size={760} start={[0.7, 0.45]} color="255,79,31" strength={0.16} />
       <div id="game" className="relative mx-auto max-w-6xl scroll-mt-28">
         <Depth3D max={4}>

@@ -48,13 +48,13 @@ export function Gun({ loaded, soundOn }: { loaded: FeaturedProject | null; sound
     }
   }, [loadedId, animate, scope]);
 
-  const ink = "bg-[#141414]";
+  const ink = "bg-ink";
   return (
     <div ref={scope} className="paper-card relative z-10 rounded-[22px] p-5">
-      <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.26em] text-black/50">
+      <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.26em] text-ink/50">
         <span>Chamber</span>
         <span className="flex items-center gap-1.5">
-          <span className={`h-2 w-2 rounded-full transition-colors ${loaded ? "bg-[var(--accent)]" : "bg-black/20"}`} aria-hidden />
+          <span className={`h-2 w-2 rounded-full transition-colors ${loaded ? "bg-[var(--accent)]" : "bg-ink/20"}`} aria-hidden />
           {loaded ? "Loaded" : "Empty"}
         </span>
       </div>
@@ -78,13 +78,13 @@ export function Gun({ loaded, soundOn }: { loaded: FeaturedProject | null; sound
             ))}
           </div>
           {/* trigger guard */}
-          <div className="absolute left-[33%] top-[72%] h-[16%] w-[12%] rounded-b-full border-2 border-t-0 border-[#141414]" />
+          <div className="absolute left-[33%] top-[72%] h-[16%] w-[12%] rounded-b-full border-2 border-t-0 border-ink" />
           {/* loading slot */}
           <div className="absolute left-[24%] top-[33%] h-[34%] w-[32%] rounded-sm bg-[var(--paper-2)] p-[2%] shadow-[inset_0_2px_8px_rgba(0,0,0,0.25)]">
             {loaded ? (
               <ShellArt key={loaded.id} project={loaded} inChamber />
             ) : (
-              <span className="grid h-full place-items-center text-[9px] font-semibold uppercase tracking-[0.25em] text-black/35">slot</span>
+              <span className="grid h-full place-items-center text-[9px] font-semibold uppercase tracking-[0.25em] text-ink/35">slot</span>
             )}
           </div>
 
@@ -94,7 +94,7 @@ export function Gun({ loaded, soundOn }: { loaded: FeaturedProject | null; sound
               <path d="M0 30 L22 22 L30 2 L36 22 L60 30 L36 38 L30 58 L22 38 Z" fill="currentColor" />
               <circle cx="14" cy="30" r="9" fill="#ffd2a8" />
             </svg>
-            <span data-smoke className="absolute -top-4 left-1 h-8 w-8 rounded-full bg-black/10 opacity-0 blur-[2px]" />
+            <span data-smoke className="absolute -top-4 left-1 h-8 w-8 rounded-full bg-ink/10 opacity-0 blur-[2px]" />
           </div>
         </div>
         {/* The tracer is outside the recoiling body so it flies straight. */}

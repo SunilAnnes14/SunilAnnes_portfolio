@@ -73,13 +73,13 @@ export function AboutSection() {
             style={{ scaleY: line }}
           />
           <p className="text-[12px] font-semibold uppercase tracking-[0.26em] text-[var(--accent)]">About me</p>
-          <h2 className="mt-4 max-w-[18ch] text-4xl font-black leading-[0.95] tracking-[-0.045em] text-[#141414] sm:text-6xl">{about.heading}</h2>
+          <h2 className="mt-4 max-w-[18ch] text-4xl font-black leading-[0.95] tracking-[-0.045em] text-ink sm:text-6xl">{about.heading}</h2>
         </div>
 
         <div>
           <div>
             <Reveal>
-              <p className="max-w-[56ch] text-xl leading-snug tracking-[-0.01em] text-black/85 sm:text-2xl">{about.intro}</p>
+              <p className="max-w-[56ch] text-xl leading-snug tracking-[-0.01em] text-ink/85 sm:text-2xl">{about.intro}</p>
             </Reveal>
 
             <FactFan facts={about.facts} className="mt-10 grid gap-4 md:grid-cols-3" />
@@ -91,11 +91,11 @@ export function AboutSection() {
               whileInView="show"
               viewport={VIEWPORT}
             >
-              <motion.span variants={riseItem} className="mr-1 font-code text-[11px] uppercase tracking-[0.16em] text-black/50">
+              <motion.span variants={riseItem} className="mr-1 font-code text-[11px] uppercase tracking-[0.16em] text-ink/50">
                 Currently learning
               </motion.span>
               {about.learning.map((topic) => (
-                <motion.span key={topic} variants={riseItem} className="rounded-full border border-black/10 bg-black/[0.04] px-3 py-1 text-sm text-black/80">
+                <motion.span key={topic} variants={riseItem} className="rounded-full border border-ink/10 bg-ink/[0.04] px-3 py-1 text-sm text-ink/80">
                   {topic}
                 </motion.span>
               ))}
@@ -106,7 +106,7 @@ export function AboutSection() {
               it fades in first, then each hobby 80ms after the last. Screen readers get one plain sentence.
             */}
             <motion.p
-              className="mt-8 max-w-[60ch] text-base leading-relaxed text-black/60"
+              className="mt-8 max-w-[60ch] text-base leading-relaxed text-ink/60"
               variants={{
                 hidden: { opacity: 0, y: 28 },
                 show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay: 0.5, staggerChildren: 0.08, delayChildren: 0.65 } },
@@ -127,7 +127,7 @@ export function AboutSection() {
             </motion.p>
 
             <Reveal delay={0.65}>
-              <p className="mt-2 max-w-[60ch] text-base italic text-black/50">{about.closing}</p>
+              <p className="mt-2 max-w-[60ch] text-base italic text-ink/50">{about.closing}</p>
             </Reveal>
           </div>
         </div>

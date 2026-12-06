@@ -38,7 +38,7 @@ export function SiteNav() {
         <div className="flex w-40 justify-end">
           <a
             href="#contact"
-            className="group inline-flex h-12 items-center gap-3 rounded-full border border-black/20 pl-5 pr-1.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#141414] outline-none transition-colors hover:border-[#141414] focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:pl-6"
+            className="group inline-flex h-12 items-center gap-3 rounded-full border border-ink/20 pl-5 pr-1.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink outline-none transition-colors hover:border-ink focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:pl-6"
           >
             Contact
             <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--accent)] text-white transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none">

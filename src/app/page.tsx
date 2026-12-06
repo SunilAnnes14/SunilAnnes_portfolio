@@ -8,6 +8,7 @@ import { CopyEmail } from "@/components/site/fx/CopyEmail";
 import { Depth3D } from "@/components/site/fx/Depth3D";
 import { FxButton } from "@/components/site/fx/FxButton";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/fx/Reveal";
+import { ThemeCord } from "@/components/site/fx/ThemeCord";
 import { Timeline } from "@/components/site/fx/Timeline";
 import { GameFeature } from "@/components/site/GameFeature";
 import { SiteNav } from "@/components/site/SiteNav";
@@ -22,8 +23,8 @@ function SectionHeading({ id, label, title, intro }: { id: string; label: string
     <div id={id} className="mb-12 scroll-mt-28">
       <Reveal>
         <Label>{label}</Label>
-        <h2 className="mt-4 max-w-[18ch] text-4xl font-black leading-[0.95] tracking-[-0.045em] text-[#141414] sm:text-6xl">{title}</h2>
-        {intro && <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-black/60">{intro}</p>}
+        <h2 className="mt-4 max-w-[18ch] text-4xl font-black leading-[0.95] tracking-[-0.045em] text-ink sm:text-6xl">{title}</h2>
+        {intro && <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink/60">{intro}</p>}
       </Reveal>
     </div>
   );
@@ -38,7 +39,7 @@ const [first, last] = profile.name.split(" ");
 
 export default function Home() {
   return (
-    <div className="theme-paper relative isolate min-h-dvh overflow-x-clip bg-[var(--paper)] font-sans text-[#141414] selection:bg-[var(--accent)] selection:text-white">
+    <div className="theme-paper relative isolate min-h-dvh overflow-x-clip bg-[var(--paper)] font-sans text-ink selection:bg-[var(--accent)] selection:text-white">
       <SiteNav />
 
       <main>
@@ -75,7 +76,7 @@ export default function Home() {
             {skills.map((g, gi) => (
               <div key={g.group} className="paper-card rounded-2xl p-6">
                 <Reveal delay={(gi % 3) * 0.08}>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-black/50">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/50">
                     <span className="text-[var(--accent)]">0{gi + 1} / </span>
                     {g.group}
                   </p>
@@ -85,7 +86,7 @@ export default function Home() {
                     <RevealItem
                       as="li"
                       key={s}
-                      className="cursor-default rounded-full border border-black/10 px-3 py-1 text-[13px] text-black/75 transition-[border-color,background-color,color] duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+                      className="cursor-default rounded-full border border-ink/10 px-3 py-1 text-[13px] text-ink/75 transition-[border-color,background-color,color] duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
                     >
                       {s}
                     </RevealItem>
@@ -106,23 +107,23 @@ export default function Home() {
 
         {/* contact */}
         <section id="contact" className="scroll-mt-28 px-[4vw] pb-20 pt-16">
-          <div className="mx-auto max-w-[1400px] border-t border-black/15 pt-14">
+          <div className="mx-auto max-w-[1400px] border-t border-ink/15 pt-14">
             <Reveal>
               <Label>Contact</Label>
             </Reveal>
             <Reveal delay={0.05}>
               <p aria-hidden className="mt-6 text-[clamp(64px,15vw,240px)] font-black leading-[0.8] tracking-[-0.065em]">
-                <span className="text-[var(--accent)]">Let&apos;s</span> <span className="text-[#141414]">talk.</span>
+                <span className="text-[var(--accent)]">Let&apos;s</span> <span className="text-ink">talk.</span>
               </p>
               <h2 className="sr-only">Let&apos;s talk.</h2>
             </Reveal>
             <div className="mt-12 grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
               <Reveal delay={0.1}>
-                <p className="max-w-[46ch] text-[17px] leading-relaxed text-black/65">
+                <p className="max-w-[46ch] text-[17px] leading-relaxed text-ink/65">
                   Open to internships, research collaborations and interesting problems. The quickest way to reach me is
                   email.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#141414]">
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-ink">
                   {profile.links.map((l) => (
                     <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={linkClass}>
                       {l.label} ↗
@@ -141,16 +142,17 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 px-[4vw] py-7 pr-24 text-[12px] uppercase tracking-[0.16em] text-black/50">
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 px-[4vw] py-7 pr-24 text-[12px] uppercase tracking-[0.16em] text-ink/50">
         <span>
           © {profile.name} <span className="text-[var(--accent)]">/</span> {profile.location}
         </span>
         <span className="hidden sm:inline">
-          Press <kbd className="rounded-md bg-black/[0.06] px-1.5 py-0.5 font-code normal-case tracking-normal text-black/60">Ctrl K</kbd> to search
+          Press <kbd className="rounded-md bg-ink/[0.06] px-1.5 py-0.5 font-code normal-case tracking-normal text-ink/60">Ctrl K</kbd> to search
         </span>
       </footer>
 
       <BackToTop />
+      <ThemeCord />
     </div>
   );
 }

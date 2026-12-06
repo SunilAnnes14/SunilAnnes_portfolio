@@ -193,10 +193,10 @@ export function CommandPalette() {
         onClick={() => setOpen(true)}
         aria-label={`Open command menu (${shortcut})`}
         aria-haspopup="dialog"
-        className="hidden h-10 items-center gap-2 rounded-full border border-black/15 pl-3.5 pr-2 text-[13px] text-black/60 outline-none transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#141414] hover:text-[#141414] active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transform-none sm:inline-flex"
+        className="hidden h-10 items-center gap-2 rounded-full border border-ink/15 pl-3.5 pr-2 text-[13px] text-ink/60 outline-none transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink hover:text-ink active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transform-none sm:inline-flex"
       >
         <SearchIcon className="h-3.5 w-3.5" />
-        <kbd className="rounded-md bg-black/[0.06] px-1.5 py-0.5 font-code text-[10px] text-black/60">{shortcut}</kbd>
+        <kbd className="rounded-md bg-ink/[0.06] px-1.5 py-0.5 font-code text-[10px] text-ink/60">{shortcut}</kbd>
       </button>
 
       <AnimatePresence>

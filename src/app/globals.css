@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Theme ink: near-black on paper, near-white in dark mode. Works with opacity, e.g. text-ink/60. */
+  --color-ink: var(--ink);
   --font-mono: var(--font-mono-ui), ui-monospace, monospace;
   --font-display: var(--font-display-face), var(--font-mono-ui), serif;
   /* Portfolio typefaces (the game keeps its own). */
@@ -180,8 +182,25 @@ body {
 :root {
   --paper: #f3f1ec;
   --paper-2: #ebe7df;
+  --card: #faf9f6;
   --ink: #141414;
   --accent: #ff4f1f;
+}
+
+/* Dark mode (the pull-cord): the same layout with the lights off. */
+:root.dark {
+  --paper: #101010;
+  --paper-2: #1c1b19;
+  --card: #171716;
+  --ink: #f1eee8;
+  color-scheme: dark;
+}
+
+/* The theme switch spreads out as a circle from the cord's bead (see ThemeCord). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Letters drawn as outlines (the hero's surname sweeps between solid and outline). */
@@ -192,13 +211,13 @@ body {
 
 /* Any glass left inside the light theme becomes a plain paper card. Dark bands opt out. */
 .theme-paper .glass-layer:not(.theme-ink *) {
-  background: #faf9f6;
+  background: var(--card);
   box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 10px 30px rgb(20 20 20 / 0.06);
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 .theme-paper .glass-layer:not(.theme-ink *)::before {
-  background: rgb(20 20 20 / 0.12);
+  background: color-mix(in oklab, var(--ink) 12%, transparent);
 }
 
 /* The hero first name: each letter arrives as an orange outline, then fills. */
@@ -213,18 +232,27 @@ body {
 
 /* The hero surname: each letter eases to an outline and fills again, one after another. */
 .hero-sweep {
-  -webkit-text-stroke: 0.012em #141414;
+  -webkit-text-stroke: 0.012em var(--ink);
   animation: hero-sweep 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 @keyframes hero-sweep {
-  0%, 40% { color: #141414; }
-  55%, 68% { color: rgb(20 20 20 / 0); }
-  83%, 100% { color: #141414; }
+  0%, 40% { color: var(--ink); }
+  55%, 68% { color: transparent; }
+  83%, 100% { color: var(--ink); }
 }
 
 /* Paper card: the light theme's content surface. */
 .paper-card {
-  background: #faf9f6;
-  border: 1px solid rgb(20 20 20 / 0.08);
+  background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
   box-shadow: 0 1px 0 rgb(0 0 0 / 0.03), 0 12px 30px rgb(20 20 20 / 0.05);
+}
+
+/* The theme pull-cord sways a little at rest. */
+.cord-sway {
+  animation: cord-sway 5.5s ease-in-out infinite;
+}
+@keyframes cord-sway {
+  0%, 100% { transform: rotate(1.4deg); }
+  50% { transform: rotate(-1.4deg); }
 }

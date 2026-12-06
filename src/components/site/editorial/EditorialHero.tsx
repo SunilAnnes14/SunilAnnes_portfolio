@@ -119,8 +119,8 @@ function ProjectShelf({ projects }: { projects: FeaturedProject[] }) {
         </AnimatePresence>
       </button>
       <div className="mt-3 flex items-center justify-between gap-3 text-[13px]">
-        <p className="shrink-0 font-semibold text-[#141414]">{index === 0 ? "Latest project" : "Also by Sunil"}</p>
-        <p className="min-w-0 truncate text-black/55">
+        <p className="shrink-0 font-semibold text-ink">{index === 0 ? "Latest project" : "Also by Sunil"}</p>
+        <p className="min-w-0 truncate text-ink/55">
           {project.stack.slice(0, 3).map((s, i) => (
             <span key={s}>
               {i > 0 && <span className="text-[var(--accent)]"> / </span>}
@@ -132,7 +132,7 @@ function ProjectShelf({ projects }: { projects: FeaturedProject[] }) {
           type="button"
           onClick={open}
           aria-label={`Open ${project.title}`}
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-white outline-none transition-transform duration-200 hover:rotate-45 focus-visible:ring-2 focus-visible:ring-[#141414]"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-white outline-none transition-transform duration-200 hover:rotate-45 focus-visible:ring-2 focus-visible:ring-ink"
         >
           <Arrow className="h-3.5 w-3.5" />
         </button>
@@ -278,7 +278,7 @@ export function EditorialHero({
               word={last.toUpperCase()}
               delay={0.25}
               sweep
-              className="text-[length:var(--fs)] font-black leading-[0.8] tracking-[-0.065em] text-[#141414]"
+              className="text-[length:var(--fs)] font-black leading-[0.8] tracking-[-0.065em] text-ink"
             />
           </motion.div>
         </motion.div>
@@ -290,7 +290,7 @@ export function EditorialHero({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE, delay: 0.8 }}
         >
-          <p className="text-[12px] font-medium uppercase leading-[2] tracking-[0.2em] text-[#141414]">
+          <p className="text-[12px] font-medium uppercase leading-[2] tracking-[0.2em] text-ink">
             {roles.map((r, i) => (
               <span key={r}>
                 {i > 0 && <span className="text-[var(--accent)]"> / </span>}
@@ -298,9 +298,9 @@ export function EditorialHero({
               </span>
             ))}
           </p>
-          <p className="mt-4 text-[26px] font-medium leading-[1.15] tracking-[-0.02em] text-[#141414]">{motto}</p>
+          <p className="mt-4 text-[26px] font-medium leading-[1.15] tracking-[-0.02em] text-ink">{motto}</p>
           <span className="mt-5 block h-[3px] w-12 bg-[var(--accent)]" aria-hidden />
-          <p className="mt-5 flex items-center gap-2 text-[13px] text-black/60">
+          <p className="mt-5 flex items-center gap-2 text-[13px] text-ink/60">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -326,14 +326,14 @@ export function EditorialHero({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE, delay: 1.1 }}
         >
-          <p className="inline-block rounded-full bg-[var(--paper)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-black/60">
+          <p className="inline-block rounded-full bg-[var(--paper)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-ink/60">
             Currently building <span className="text-[var(--accent)]">·</span> {building}
           </p>
           <a
             href="#contact"
-            className="group mt-3 flex -rotate-[1.5deg] items-center justify-between gap-4 rounded-[10px] bg-[#faf9f6] py-4 pl-6 pr-4 shadow-[0_14px_34px_rgba(20,20,20,0.1),0_1px_0_rgba(0,0,0,0.04)] outline-none transition-transform duration-300 hover:rotate-0 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transition-none"
+            className="group mt-3 flex -rotate-[1.5deg] items-center justify-between gap-4 rounded-[10px] bg-[var(--card)] py-4 pl-6 pr-4 shadow-[0_14px_34px_rgba(20,20,20,0.1),0_1px_0_rgba(0,0,0,0.04)] outline-none transition-transform duration-300 hover:rotate-0 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transition-none"
           >
-            <span className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#141414]">A note to recruiters</span>
+            <span className="text-[12px] font-semibold uppercase tracking-[0.24em] text-ink">A note to recruiters</span>
             <Stamp text="OPEN TO WORK · SAY HELLO · " />
           </a>
         </motion.div>

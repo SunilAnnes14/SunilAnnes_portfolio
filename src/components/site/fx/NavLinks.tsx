@@ -53,7 +53,7 @@ export function NavLinks({ left, right, logo }: { left: NavItem[]; right: NavIte
           href={l.href}
           aria-current={on ? "true" : undefined}
           className={`relative flex items-center gap-2 rounded px-1 py-1 text-[13px] font-medium uppercase tracking-[0.14em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
-            on ? "text-[var(--accent)]" : "text-[#141414] hover:text-[var(--accent)]"
+            on ? "text-[var(--accent)]" : "text-ink hover:text-[var(--accent)]"
           }`}
         >
           {on && (

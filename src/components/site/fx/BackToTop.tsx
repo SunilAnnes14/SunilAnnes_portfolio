@@ -43,7 +43,7 @@ export function BackToTop() {
             exit={{ opacity: 0, y: 16 }}
             whileHover={{ y: -4 }}
             whileTap={{ scale: 0.92 }}
-            className="fixed bottom-5 right-5 z-30 grid h-12 w-12 place-items-center rounded-full bg-[var(--accent)] text-white shadow-[0_10px_24px_rgba(255,79,31,0.3)] outline-none focus-visible:ring-2 focus-visible:ring-[#141414]"
+            className="fixed bottom-5 right-5 z-30 grid h-12 w-12 place-items-center rounded-full bg-[var(--accent)] text-white shadow-[0_10px_24px_rgba(255,79,31,0.3)] outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M12 19V5M6 11l6-6 6 6" />

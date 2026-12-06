@@ -7,14 +7,17 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * A flat shotgun shell lying on its side: brass head on the left, the hull printed with the project
- * name. Orange hull = live, black = in progress. It shares a layoutId between the rack and the gun,
+ * name. Orange hull = live, plain ink = in progress. It shares a layoutId between the rack and the gun,
  * so moving it animates the flight with transforms only.
  */
 export function ShellArt({ project, inChamber = false }: { project: FeaturedProject; inChamber?: boolean }) {
   const name = project.title;
   const long = name.length > 12;
   const gid = `hull-${project.id}`;
-  const hull = project.status === "live" ? "#ff4f1f" : "#141414";
+  const live = project.status === "live";
+  // SVG attributes can't read CSS variables, so the theme colours go in style.
+  const hull = live ? "#ff4f1f" : "var(--ink)";
+  const print = live ? "#faf9f6" : "var(--paper)";
   return (
     <motion.div
       layoutId={`shell-${project.id}`}
@@ -38,7 +41,7 @@ export function ShellArt({ project, inChamber = false }: { project: FeaturedProj
             <stop offset="1" stopColor="#000000" stopOpacity="0.25" />
           </linearGradient>
         </defs>
-        <rect x="30" y="4" width="136" height="40" rx="6" fill={hull} />
+        <rect x="30" y="4" width="136" height="40" rx="6" style={{ fill: hull }} />
         <rect x="30" y="4" width="136" height="40" rx="6" fill={`url(#${gid}-sheen)`} />
         {[0, 1, 2].map((i) => (
           <line key={i} x1={158 + i * 2.6} y1="9" x2={158 + i * 2.6} y2="39" stroke="#000" strokeOpacity="0.25" strokeWidth="1.2" />
@@ -53,8 +56,7 @@ export function ShellArt({ project, inChamber = false }: { project: FeaturedProj
           fontSize={long ? 11 : 13}
           fontWeight="900"
           letterSpacing="0.4"
-          fill="#faf9f6"
-          style={{ fontFamily: "var(--font-geist), sans-serif" }}
+          style={{ fontFamily: "var(--font-geist), sans-serif", fill: print }}
           {...(long ? { textLength: 118, lengthAdjust: "spacingAndGlyphs" } : {})}
         >
           {name.toUpperCase()}
@@ -68,7 +70,7 @@ export function ShellArt({ project, inChamber = false }: { project: FeaturedProj
 function ShellOutline() {
   return (
     <svg viewBox="0 0 170 48" className="h-full w-full" aria-hidden>
-      <rect x="2" y="3" width="164" height="42" rx="6" fill="none" stroke="#141414" strokeOpacity="0.25" strokeDasharray="5 5" />
+      <rect x="2" y="3" width="164" height="42" rx="6" fill="none" style={{ stroke: "var(--ink)" }} strokeOpacity="0.3" strokeDasharray="5 5" />
     </svg>
   );
 }
@@ -110,7 +112,7 @@ export function ShellButton({
       </motion.div>
       <span
         className={`text-[10px] font-semibold uppercase tracking-[0.22em] transition-colors ${
-          loaded ? "text-[var(--accent)]" : "text-black/45 group-hover:text-[#141414]"
+          loaded ? "text-[var(--accent)]" : "text-ink/45 group-hover:text-ink"
         }`}
       >
         {loaded ? "Loaded" : project.label}

@@ -16,7 +16,7 @@ const EJECT_MS = 400;
 const AUTO_LOAD_DELAY_MS = 500;
 
 const control =
-  "inline-flex h-9 items-center gap-1.5 rounded-full border border-black/15 px-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#141414] outline-none transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#141414] active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-35 disabled:hover:translate-y-0 disabled:hover:border-black/15 motion-reduce:transform-none";
+  "inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink outline-none transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-35 disabled:hover:translate-y-0 disabled:hover:border-ink/15 motion-reduce:transform-none";
 
 const linkBtn =
   "inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold outline-none transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transform-none";
@@ -69,26 +69,26 @@ function Hit({ project, paused }: { project: FeaturedProject; paused: boolean })
         variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: at + 0.25 } } }}
       >
         <motion.div variants={rise} className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-black/70">
-            <span className={`h-1.5 w-1.5 rounded-full ${project.status === "live" ? "bg-[var(--accent)]" : "bg-[#141414]"}`} aria-hidden />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70">
+            <span className={`h-1.5 w-1.5 rounded-full ${project.status === "live" ? "bg-[var(--accent)]" : "bg-ink"}`} aria-hidden />
             {project.status === "live" ? "Live" : "In progress"}
           </span>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/45">{project.label}</span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/45">{project.label}</span>
         </motion.div>
-        <motion.h3 variants={rise} className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#141414] sm:text-4xl">
+        <motion.h3 variants={rise} className="mt-3 text-3xl font-black tracking-[-0.04em] text-ink sm:text-4xl">
           {project.title}
         </motion.h3>
-        <motion.p variants={rise} className="mt-3 text-[15px] leading-relaxed text-black/65">
+        <motion.p variants={rise} className="mt-3 text-[15px] leading-relaxed text-ink/65">
           {project.description}
         </motion.p>
         <motion.div variants={rise} className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-3">
           <p className="shrink-0">
             <span className="block text-4xl font-black leading-none tracking-[-0.04em] text-[var(--accent)]">{project.stat.value}</span>
-            <span className="mt-1 block text-[11px] uppercase tracking-[0.16em] text-black/50">{project.stat.label}</span>
+            <span className="mt-1 block text-[11px] uppercase tracking-[0.16em] text-ink/50">{project.stat.label}</span>
           </p>
           <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
             {project.stack.map((t) => (
-              <li key={t} className="rounded-full border border-black/10 px-2.5 py-1 text-xs text-black/70">
+              <li key={t} className="rounded-full border border-ink/10 px-2.5 py-1 text-xs text-ink/70">
                 {t}
               </li>
             ))}
@@ -101,7 +101,7 @@ function Hit({ project, paused }: { project: FeaturedProject; paused: boolean })
             </a>
           )}
           {project.repo && (
-            <a className={`${linkBtn} border border-black/15 text-[#141414] hover:border-[#141414]`} href={project.repo} target="_blank" rel="noreferrer">
+            <a className={`${linkBtn} border border-ink/15 text-ink hover:border-ink`} href={project.repo} target="_blank" rel="noreferrer">
               Source code <span aria-hidden>↗</span>
             </a>
           )}
@@ -124,7 +124,7 @@ function SpeakerToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) =
       aria-pressed={on}
       aria-label={on ? "Turn loader sounds off" : "Turn loader sounds on"}
       title={on ? "Sound on" : "Sound off"}
-      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-black/15 text-black/60 outline-none transition-colors hover:border-[#141414] hover:text-[#141414] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/15 text-ink/60 outline-none transition-colors hover:border-ink hover:text-ink focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
     >
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M4 9h4l5-4v14l-5-4H4z" />
@@ -238,7 +238,7 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
     <MotionConfig reducedMotion="user">
       <div ref={sectionRef} onKeyDown={onKeyDown}>
         <div className="mb-6 flex items-center justify-between gap-4">
-          <p className="text-[13px] text-black/55">
+          <p className="text-[13px] text-ink/55">
             Pick a shell to load it.
             <span className="hidden sm:inline"> Arrow keys switch, Esc unloads.</span>
           </p>
@@ -263,8 +263,8 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
                     />
                   ))}
                 </div>
-                <p className="mt-2 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-black/45">
-                  <span className="text-[var(--accent)]">Orange</span> = live <span className="text-black/25">/</span> Black = in progress
+                <p className="mt-2 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/45">
+                  <span className="text-[var(--accent)]">Orange</span> = live <span className="text-ink/25">/</span> Plain = in progress
                 </p>
               </div>
               <div className="flex items-center justify-between gap-2">
@@ -284,7 +284,7 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
 
             {/* the project screen the shot lands on; fixed minimum height so loading never shifts the page */}
             <div className="paper-card relative min-h-[640px] rounded-[22px] p-5 sm:min-h-[600px] sm:p-6">
-              <div className="mb-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.26em] text-black/50">
+              <div className="mb-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.26em] text-ink/50">
                 <span>Project</span>
                 <span>{loaded ? `${String(index + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}` : "—"}</span>
               </div>
@@ -303,13 +303,13 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
                   >
                     <div>
                       <motion.p
-                        className="text-4xl font-black uppercase tracking-[-0.04em] text-black/20 sm:text-5xl"
+                        className="text-4xl font-black uppercase tracking-[-0.04em] text-ink/20 sm:text-5xl"
                         animate={{ opacity: [1, 0.45, 1] }}
                         transition={{ duration: 1.8, repeat: Infinity }}
                       >
                         Chamber empty
                       </motion.p>
-                      <p className="mt-3 text-[13px] text-black/50">Pick a shell from the rack.</p>
+                      <p className="mt-3 text-[13px] text-ink/50">Pick a shell from the rack.</p>
                     </div>
                   </motion.div>
                 )}
@@ -326,7 +326,7 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
           href={moreUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-8 inline-flex items-center gap-1.5 rounded text-[13px] font-semibold uppercase tracking-[0.16em] text-[#141414] underline-offset-4 outline-none transition-colors hover:text-[var(--accent)] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="mt-8 inline-flex items-center gap-1.5 rounded text-[13px] font-semibold uppercase tracking-[0.16em] text-ink underline-offset-4 outline-none transition-colors hover:text-[var(--accent)] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           More projects on GitHub <span aria-hidden>↗</span>
         </a>

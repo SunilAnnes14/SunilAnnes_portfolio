@@ -23,7 +23,7 @@ export function Timeline({ items }: { items: Job[] }) {
     <MotionConfig reducedMotion="user">
       <ol ref={ref} className="relative space-y-5 pl-8">
         {/* faint track + the drawn rail */}
-        <span aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-black/[0.1]" />
+        <span aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-ink/[0.1]" />
         <motion.span aria-hidden className="absolute bottom-0 left-0 top-0 w-px origin-top bg-[var(--accent)]" style={{ scaleY: rail }} />
         {items.map((j) => (
           <motion.li
@@ -44,10 +44,10 @@ export function Timeline({ items }: { items: Job[] }) {
               className="absolute -left-[37px] top-7 h-3 w-3 rounded-full border-2 border-[var(--paper)] bg-[var(--accent)]"
               variants={{ hidden: { scale: 0 }, show: { scale: 1, transition: { type: "spring", stiffness: 500, damping: 18, delay: 0.15 } } }}
             />
-            <p className="font-code text-[11px] uppercase tracking-[0.14em] text-black/50">{j.period}</p>
-            <p className="mt-2 text-lg font-medium tracking-[-0.01em] text-[#141414]">{j.role}</p>
-            <p className="text-sm text-black/60">{j.company}</p>
-            <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-black/60 marker:text-[var(--accent)]">
+            <p className="font-code text-[11px] uppercase tracking-[0.14em] text-ink/50">{j.period}</p>
+            <p className="mt-2 text-lg font-medium tracking-[-0.01em] text-ink">{j.role}</p>
+            <p className="text-sm text-ink/60">{j.company}</p>
+            <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-ink/60 marker:text-[var(--accent)]">
               {j.points.map((pt) => (
                 <li key={pt}>{pt}</li>
               ))}

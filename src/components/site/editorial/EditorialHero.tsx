@@ -427,9 +427,10 @@ export function EditorialHero({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE, delay: 1.1 }}
         >
-          <p className="inline-block rounded-full bg-[var(--paper)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-ink/60">
-            Currently building <span className="text-[var(--accent)]">·</span> {building}
-          </p>
+          <div className="paper-card rounded-xl p-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-ink/45">Currently building</p>
+            <p className="mt-1.5 text-[15px] font-semibold tracking-[-0.01em] text-ink">{building}</p>
+          </div>
           <a
             href="#contact"
             className="group mt-3 flex -rotate-[1.5deg] items-center justify-between gap-4 rounded-[10px] bg-[var(--card)] py-4 pl-6 pr-4 shadow-[0_14px_34px_rgba(20,20,20,0.1),0_1px_0_rgba(0,0,0,0.04)] outline-none transition-transform duration-300 hover:rotate-0 focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transition-none"

@@ -84,12 +84,12 @@ export default function Home() {
                     {g.group}
                   </p>
                 </Reveal>
-                <RevealGroup as="ul" className="mt-4 flex flex-wrap gap-1.5" stagger={0.04} delay={0.1 + (gi % 3) * 0.08}>
+                <RevealGroup as="ul" className="mt-4 grid grid-cols-2 gap-2" stagger={0.04} delay={0.1 + (gi % 3) * 0.08}>
                   {g.items.map((s) => (
                     <RevealItem
                       as="li"
                       key={s}
-                      className="cursor-default rounded-full border border-ink/10 px-3 py-1 text-[13px] text-ink/75 transition-[border-color,background-color,color] duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+                      className="cursor-default rounded-xl border border-ink/10 bg-[var(--paper)] px-3 py-2.5 text-[13px] text-ink/75 transition-[border-color,background-color,color] duration-200 hover:border-[var(--accent)] hover:bg-[var(--card)] hover:text-ink"
                     >
                       {s}
                     </RevealItem>

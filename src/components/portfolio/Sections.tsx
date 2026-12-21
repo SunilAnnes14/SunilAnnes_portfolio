@@ -21,13 +21,13 @@ export function Skills() {
   return (
     <section>
       <H>Skills</H>
-      <dl className="space-y-2 text-sm">
+      <dl className="grid gap-3 sm:grid-cols-2">
         {skills.map((g) => (
-          <div key={g.group} className="sm:flex sm:gap-3">
-            <dt className="w-24 shrink-0 text-stone-500">{g.group}</dt>
-            <dd className="flex flex-wrap gap-1.5">
+          <div key={g.group} className="rounded-xl border border-stone-700/70 bg-white/[0.02] p-4">
+            <dt className="text-[11px] font-bold uppercase tracking-[0.2em] text-stone-500">{g.group}</dt>
+            <dd className="mt-3 grid grid-cols-2 gap-2">
               {g.items.map((s) => (
-                <span key={s} className="rounded border border-stone-700 px-2 py-0.5 text-xs text-stone-300">
+                <span key={s} className="rounded-lg border border-stone-700 bg-black/20 px-2.5 py-2 text-xs text-stone-300">
                   {s}
                 </span>
               ))}

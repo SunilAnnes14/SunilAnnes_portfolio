@@ -85,19 +85,20 @@ export function AboutSection() {
             <FactFan facts={about.facts} className="mt-10 grid gap-4 md:grid-cols-3" />
 
             <motion.div
-              className="mt-10 flex flex-wrap items-center gap-2"
+              className="mt-10 grid gap-3 sm:grid-cols-3"
               variants={stagger(0.08, 0.35)}
               initial="hidden"
               whileInView="show"
               viewport={VIEWPORT}
             >
-              <motion.span variants={riseItem} className="mr-1 font-code text-[11px] uppercase tracking-[0.16em] text-ink/50">
+              <motion.p variants={riseItem} className="font-code text-[11px] uppercase tracking-[0.16em] text-ink/50 sm:col-span-3">
                 Currently learning
-              </motion.span>
-              {about.learning.map((topic) => (
-                <motion.span key={topic} variants={riseItem} className="rounded-full border border-ink/10 bg-ink/[0.04] px-3 py-1 text-sm text-ink/80">
-                  {topic}
-                </motion.span>
+              </motion.p>
+              {about.learning.map((topic, i) => (
+                <motion.div key={topic} variants={riseItem} className="paper-card rounded-xl p-4">
+                  <p className="font-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">0{i + 1}</p>
+                  <p className="mt-2 text-[15px] font-medium text-ink/80">{topic}</p>
+                </motion.div>
               ))}
             </motion.div>
 

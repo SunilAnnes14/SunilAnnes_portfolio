@@ -23,10 +23,10 @@ export function GameFeature() {
             <div className="grid items-center gap-10 md:grid-cols-[1fr_1fr] md:gap-14">
               <div>
                 <Reveal>
-                  <p className="inline-flex items-center gap-2 font-code text-[11px] uppercase tracking-[0.18em] text-white/60">
+                  <div className="glass-card inline-flex items-center gap-2 rounded-xl px-3 py-2 font-code text-[11px] uppercase tracking-[0.18em] text-white/60">
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden />
                     Featured project · Playable now
-                  </p>
+                  </div>
                   <h2 className="mt-4 text-5xl font-black leading-[0.9] tracking-[-0.05em] text-white sm:text-7xl">{game.title}</h2>
                   <p className="mt-3 text-xl font-medium tracking-[-0.015em] text-[var(--accent)]">{game.tagline}</p>
                   <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-white/65">{game.description}</p>

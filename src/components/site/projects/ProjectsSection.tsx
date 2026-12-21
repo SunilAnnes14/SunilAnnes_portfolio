@@ -82,12 +82,14 @@ function Hit({ project, paused }: { project: FeaturedProject; paused: boolean })
         animate="show"
         variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: at + 0.25 } } }}
       >
-        <motion.div variants={rise} className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70">
+        <motion.div variants={rise} className="flex flex-wrap items-stretch gap-2">
+          <div className="paper-card inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70">
             <span className={`h-1.5 w-1.5 rounded-full ${project.status === "live" ? "bg-[var(--accent)]" : "bg-ink"}`} aria-hidden />
             {project.status === "live" ? "Live" : "In progress"}
-          </span>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/45">{project.label}</span>
+          </div>
+          <div className="paper-card inline-flex items-center rounded-xl px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/45">
+            {project.label}
+          </div>
         </motion.div>
         <motion.h3 variants={rise} className="mt-3 text-3xl font-black tracking-[-0.04em] text-ink sm:text-4xl">
           {project.title}
@@ -100,9 +102,9 @@ function Hit({ project, paused }: { project: FeaturedProject; paused: boolean })
             <span className="block text-4xl font-black leading-none tracking-[-0.04em] text-[var(--accent)]">{project.stat.value}</span>
             <span className="mt-1 block text-[11px] uppercase tracking-[0.16em] text-ink/50">{project.stat.label}</span>
           </p>
-          <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
+          <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
             {project.stack.map((t) => (
-              <li key={t} className="rounded-full border border-ink/10 px-2.5 py-1 text-xs text-ink/70">
+              <li key={t} className="rounded-xl border border-ink/10 bg-[var(--paper)] px-3 py-2 text-xs text-ink/70">
                 {t}
               </li>
             ))}

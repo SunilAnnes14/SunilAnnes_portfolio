@@ -11,6 +11,7 @@ const LEFT: NavItem[] = [
 const RIGHT: NavItem[] = [
   { href: "#game", label: "Game", highlight: true },
   { href: "#work", label: "Work" },
+  { href: "#behind-pages", label: "Behind the Pages" },
 ];
 
 /** Paper nav bar: links either side of the name, search on the left, contact on the right. */

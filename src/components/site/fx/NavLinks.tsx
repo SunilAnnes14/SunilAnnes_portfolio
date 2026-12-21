@@ -73,10 +73,10 @@ export function NavLinks({ left, right, logo }: { left: NavItem[]; right: NavIte
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex items-center gap-10">
-        <ul className="hidden items-center gap-10 lg:flex">{left.map(item)}</ul>
+      <div className="flex items-center gap-6 xl:gap-10">
+        <ul className="hidden items-center gap-6 lg:flex xl:gap-10">{left.map(item)}</ul>
         {logo}
-        <ul className="hidden items-center gap-10 lg:flex">{right.map(item)}</ul>
+        <ul className="hidden items-center gap-6 lg:flex xl:gap-10">{right.map(item)}</ul>
       </div>
     </MotionConfig>
   );

@@ -1,6 +1,7 @@
 import { experience, profile, projects, skills } from "@/content/portfolio";
 import { featuredProjects } from "@/content/projectHighlights";
 import { ProjectsSection } from "@/components/site/projects/ProjectsSection";
+import { BehindThePages } from "@/components/site/behind/BehindThePages";
 import { AboutSection } from "@/components/site/about/AboutSection";
 import { EditorialHero } from "@/components/site/editorial/EditorialHero";
 import { BackToTop } from "@/components/site/fx/BackToTop";
@@ -71,6 +72,8 @@ export default function Home() {
             <ProjectsSection projects={featuredProjects} moreUrl={profile.moreProjectsUrl} />
           </Depth3D>
         </section>
+
+        <BehindThePages />
 
         {/* skills */}
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">

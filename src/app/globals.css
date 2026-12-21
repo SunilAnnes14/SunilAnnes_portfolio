@@ -248,6 +248,11 @@ body {
   box-shadow: 0 1px 0 rgb(0 0 0 / 0.03), 0 12px 30px rgb(20 20 20 / 0.05);
 }
 
+#behind-pages-dialog::backdrop {
+  background: rgb(0 0 0 / 0.82);
+  backdrop-filter: blur(6px);
+}
+
 /* The theme pull-cord sways a little at rest. */
 .cord-sway {
   animation: cord-sway 5.5s ease-in-out infinite;

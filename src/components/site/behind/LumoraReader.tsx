@@ -1,0 +1,300 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { GlobalWorkerOptions, getDocument, type PDFDocumentLoadingTask, type PDFDocumentProxy, type RenderTask } from "pdfjs-dist";
+import { LUMORA_PDF, LUMORA_TOTAL_PAGES, lumoraPages } from "@/content/lumora";
+import { usePrefersReducedMotion } from "../fx/motionPrefs";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+const MIN_ZOOM = 0.7;
+const MAX_ZOOM = 2;
+
+const flip = {
+  enter: (direction: number) => ({ opacity: 0, x: direction * 18, rotateY: direction * 10 }),
+  center: { opacity: 1, x: 0, rotateY: 0 },
+  exit: (direction: number) => ({ opacity: 0, x: direction * -18, rotateY: direction * -10 }),
+};
+
+function PageCanvas({ pdf, page, zoom }: { pdf: PDFDocumentProxy; page: number; zoom: number }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    const parent = canvasRef.current?.parentElement;
+    if (!parent) return;
+    const update = () => setWidth(parent.clientWidth);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(parent);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !width) return;
+    let cancelled = false;
+    let task: RenderTask | null = null;
+
+    const render = async () => {
+      const pdfPage = await pdf.getPage(page);
+      if (cancelled) return;
+      const base = pdfPage.getViewport({ scale: 1 });
+      const fit = Math.min(1.35, Math.max(0.3, (width - 8) / base.width));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const viewport = pdfPage.getViewport({ scale: fit * zoom * dpr });
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.style.width = `${Math.floor(base.width * fit * zoom)}px`;
+      canvas.style.height = "auto";
+      task = pdfPage.render({ canvas, viewport });
+      try {
+        await task.promise;
+      } catch {
+        if (!cancelled) throw new Error("Page render failed");
+      }
+    };
+
+    void render().catch(() => {});
+    return () => {
+      cancelled = true;
+      task?.cancel();
+    };
+  }, [pdf, page, width, zoom]);
+
+  return <canvas ref={canvasRef} className="mx-auto block max-w-full bg-white shadow-[0_12px_30px_rgba(0,0,0,0.45)]" aria-label={`Lumora page ${page}`} role="img" />;
+}
+
+export function LumoraReader({ onClose }: { onClose: () => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [current, setCurrent] = useState(lumoraPages[0]);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [zoom, setZoom] = useState(1);
+  const still = usePrefersReducedMotion();
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    closeRef.current?.focus({ preventScroll: true });
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    let task: PDFDocumentLoadingTask | null = null;
+
+    const load = async () => {
+      try {
+        GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+        const response = await fetch(LUMORA_PDF);
+        if (!response.ok) throw new Error("PDF unavailable");
+        const data = new Uint8Array(await response.arrayBuffer());
+        if (cancelled) return;
+        task = getDocument({ data });
+        const document = await task.promise;
+        if (cancelled) {
+          void task.destroy();
+          return;
+        }
+        setPdf(document);
+        setStatus("ready");
+      } catch {
+        if (!cancelled) setStatus("error");
+      }
+    };
+
+    void load();
+    return () => {
+      cancelled = true;
+      if (task) void task.destroy();
+    };
+  }, []);
+
+  const turn = useCallback((step: 1 | -1) => {
+    setDirection(step);
+    setCurrent((page) => {
+      const index = lumoraPages.indexOf(page);
+      const next = Math.min(lumoraPages.length - 1, Math.max(0, index + step));
+      return lumoraPages[next];
+    });
+  }, []);
+
+  const changeZoom = useCallback((delta: number) => {
+    setZoom((value) => Math.round(Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, value + delta)) * 10) / 10);
+  }, []);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      turn(1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      turn(-1);
+    } else if (event.key === "+" || event.key === "=") {
+      event.preventDefault();
+      changeZoom(0.1);
+    } else if (event.key === "-") {
+      event.preventDefault();
+      changeZoom(-0.1);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      onClose();
+    }
+  };
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse") return;
+    drag.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const start = drag.current;
+    drag.current = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) turn(dx < 0 ? 1 : -1);
+  };
+
+  const index = Math.max(0, lumoraPages.indexOf(current));
+  const nearby = [index - 1, index, index + 1].flatMap((i) => (i >= 0 && i < lumoraPages.length ? [lumoraPages[i]] : []));
+
+  const control =
+    "inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-35";
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <dialog
+        ref={dialogRef}
+        onKeyDown={onKeyDown}
+        onCancel={(event) => {
+          event.preventDefault();
+          onClose();
+        }}
+        onClose={onClose}
+        onMouseDown={(event) => {
+          if (event.target === dialogRef.current) onClose();
+        }}
+        aria-label="Read Lumora magazine"
+        className="lumora-reader theme-ink w-[calc(100%-1rem)] max-w-[860px] rounded-[24px] border border-white/10 bg-[#141414] p-3 text-white shadow-2xl outline-none sm:p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">Lumora · second edition</p>
+            <p className="mt-1 text-[12px] text-white/50">Arrow keys, swipe or the buttons to turn pages.</p>
+          </div>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-white outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          >
+            Close <span aria-hidden className="text-lg leading-none">×</span>
+          </button>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-y border-white/10 py-2.5">
+          <div className="flex items-center gap-2">
+            <button type="button" className={control} onClick={() => turn(-1)} disabled={index === 0} aria-label="Previous page">
+              ← Prev
+            </button>
+            <button type="button" className={control} onClick={() => turn(1)} disabled={index === lumoraPages.length - 1} aria-label="Next page">
+              Next →
+            </button>
+          </div>
+          <div className="flex items-center gap-2">
+            <button type="button" className={control} onClick={() => changeZoom(-0.1)} disabled={zoom === MIN_ZOOM} aria-label="Zoom out">
+              −
+            </button>
+            <span className="font-code text-[11px] text-white/60" aria-live="polite">
+              {Math.round(zoom * 100)}%
+            </span>
+            <button type="button" className={control} onClick={() => changeZoom(0.1)} disabled={zoom === MAX_ZOOM} aria-label="Zoom in">
+              +
+            </button>
+            <label className="ml-1 flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-white/50">
+              Page
+              <select
+                value={current}
+                onChange={(event) => {
+                  const page = Number(event.target.value);
+                  setDirection(page > current ? 1 : -1);
+                  setCurrent(page);
+                }}
+                aria-label="Jump to a Lumora page"
+                className="rounded-lg border border-white/20 bg-[#1c1b19] px-2 py-1.5 font-code text-[11px] text-white outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              >
+                {lumoraPages.map((page) => (
+                  <option key={page} value={page}>
+                    {page}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => (drag.current = null)}
+          className="relative mt-4 flex min-h-[50vh] touch-pan-y items-start justify-center overflow-auto rounded-xl bg-[#e9e7e1] p-2 sm:p-4"
+          style={{ perspective: 1200 }}
+        >
+          {status === "loading" && (
+            <div className="grid min-h-[50vh] w-full place-items-center text-center text-[#141414]">
+              <div>
+                <span aria-hidden className="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-[#141414]/20 border-t-[var(--accent)] motion-reduce:animate-none" />
+                <p className="mt-3 font-code text-[11px] uppercase tracking-[0.18em]">Opening Lumora…</p>
+              </div>
+            </div>
+          )}
+          {status === "error" && (
+            <div className="grid min-h-[50vh] w-full place-items-center text-center text-[#141414]">
+              <p className="text-[14px] font-semibold">Lumora could not be opened right now.</p>
+            </div>
+          )}
+          {status === "ready" && pdf && (
+            <>
+              {nearby
+                .filter((page) => page !== current)
+                .map((page) => (
+                  <div key={page} aria-hidden className="pointer-events-none absolute inset-2 opacity-0 sm:inset-4">
+                    <PageCanvas pdf={pdf} page={page} zoom={zoom} />
+                  </div>
+                ))}
+              <AnimatePresence mode="wait" initial={false} custom={direction}>
+                <motion.div
+                  key={current}
+                  custom={direction}
+                  variants={flip}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={still ? { duration: 0 } : { duration: 0.28, ease: EASE }}
+                  style={{ transformOrigin: "50% 50%", transformStyle: "preserve-3d" }}
+                  className="relative w-full"
+                >
+                  <PageCanvas pdf={pdf} page={current} zoom={zoom} />
+                </motion.div>
+              </AnimatePresence>
+            </>
+          )}
+        </div>
+
+        <p className="sr-only" aria-live="polite">
+          {status === "loading" ? "Opening Lumora." : status === "error" ? "Lumora could not be opened." : `Page ${current} of ${LUMORA_TOTAL_PAGES}.`}
+        </p>
+      </dialog>
+    </MotionConfig>
+  );
+}

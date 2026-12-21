@@ -1,4 +1,5 @@
 import { experience, profile, projects, skills } from "@/content/portfolio";
+import { SkillsDeck } from "@/components/site/skills/SkillsDeck";
 import { featuredProjects } from "@/content/projectHighlights";
 import { ProjectsSection } from "@/components/site/projects/ProjectsSection";
 import { BehindThePages } from "@/components/site/behind/BehindThePages";
@@ -9,7 +10,7 @@ import { CopyEmail } from "@/components/site/fx/CopyEmail";
 import { Depth3D } from "@/components/site/fx/Depth3D";
 import { FxButton } from "@/components/site/fx/FxButton";
 import { AfterIntro, Intro } from "@/components/site/fx/Intro";
-import { Reveal, RevealGroup, RevealItem } from "@/components/site/fx/Reveal";
+import { Reveal } from "@/components/site/fx/Reveal";
 import { ThemeCord } from "@/components/site/fx/ThemeCord";
 import { Timeline } from "@/components/site/fx/Timeline";
 import { GameFeature } from "@/components/site/GameFeature";
@@ -73,34 +74,10 @@ export default function Home() {
           </Depth3D>
         </section>
 
-        <BehindThePages />
-
         {/* skills */}
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <SectionHeading id="skills" label="Skills" title="What I work with." />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {skills.map((g, gi) => (
-              <div key={g.group} className="paper-card rounded-2xl p-6">
-                <Reveal delay={(gi % 3) * 0.08}>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/50">
-                    <span className="text-[var(--accent)]">0{gi + 1} / </span>
-                    {g.group}
-                  </p>
-                </Reveal>
-                <RevealGroup as="ul" className="mt-4 grid grid-cols-2 gap-2" stagger={0.04} delay={0.1 + (gi % 3) * 0.08}>
-                  {g.items.map((s) => (
-                    <RevealItem
-                      as="li"
-                      key={s}
-                      className="cursor-default rounded-xl border border-ink/10 bg-[var(--paper)] px-3 py-2.5 text-[13px] text-ink/75 transition-[border-color,background-color,color] duration-200 hover:border-[var(--accent)] hover:bg-[var(--card)] hover:text-ink"
-                    >
-                      {s}
-                    </RevealItem>
-                  ))}
-                </RevealGroup>
-              </div>
-            ))}
-          </div>
+          <SkillsDeck skills={skills} />
         </section>
 
         {/* experience */}
@@ -110,6 +87,8 @@ export default function Home() {
             <Timeline items={experience} />
           </Depth3D>
         </section>
+
+        <BehindThePages />
 
         {/* contact */}
         <section id="contact" className="scroll-mt-28 px-[4vw] pb-20 pt-16">

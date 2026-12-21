@@ -253,6 +253,11 @@ body {
   backdrop-filter: blur(6px);
 }
 
+.lumora-reader::backdrop {
+  background: rgb(0 0 0 / 0.86);
+  backdrop-filter: blur(8px);
+}
+
 /* The theme pull-cord sways a little at rest. */
 .cord-sway {
   animation: cord-sway 5.5s ease-in-out infinite;

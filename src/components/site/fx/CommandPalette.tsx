@@ -69,6 +69,7 @@ export function CommandPalette() {
       go("work", "Work", "projects highlights"),
       go("skills", "Skills", "stack tech languages"),
       go("experience", "Timeline", "education journey experience"),
+      go("behind-pages", "Behind the Pages", "editorial lumora magazine"),
       go("contact", "Contact", "email talk hire"),
       ...featuredProjects.map<Command>((p) => ({
         id: `project-${p.id}`,

@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { behindThePages, type BehindPageImage } from "@/content/behindThePages";
 import { Depth3D } from "../fx/Depth3D";
 import { Reveal, RevealGroup, RevealItem } from "../fx/Reveal";
+
+const LumoraReader = dynamic(() => import("./LumoraReader").then((mod) => mod.LumoraReader), { ssr: false });
 
 function ZoomImage({
   image,
@@ -47,6 +50,7 @@ function ZoomImage({
 
 export function BehindThePages() {
   const [selected, setSelected] = useState<BehindPageImage | null>(null);
+  const [readerOpen, setReaderOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -94,6 +98,13 @@ export function BehindThePages() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">{behindThePages.role}</p>
               <p className="mt-2 text-[13px] text-ink/55">{behindThePages.department}</p>
               <p className="mt-6 text-[17px] leading-relaxed text-ink/70">{behindThePages.description}</p>
+              <button
+                type="button"
+                onClick={() => setReaderOpen(true)}
+                className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-[var(--accent)] px-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-white outline-none transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)] motion-reduce:transform-none"
+              >
+                Read Lumora <span aria-hidden>↗</span>
+              </button>
             </div>
           </Reveal>
         </div>
@@ -156,6 +167,8 @@ export function BehindThePages() {
           </div>
         )}
       </dialog>
+
+      {readerOpen && <LumoraReader onClose={() => setReaderOpen(false)} />}
     </section>
   );
 }

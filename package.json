@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run check:public && next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:public": "node scripts/check-public-assets.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -16,7 +17,6 @@
     "@react-three/postprocessing": "^3.2.2",
     "motion": "^14.14.0",
     "next": "16.4.6",
-    "pdfjs-dist": "^6.5.438",
     "postprocessing": "^6.39.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",

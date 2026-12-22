@@ -1,4 +1,4 @@
-import type { StaticImageData } from "next/image";
+﻿import type { StaticImageData } from "next/image";
 import cover from "@/assets/behind-the-pages/cover.webp";
 import contents from "@/assets/behind-the-pages/contents.webp";
 import timeline from "@/assets/behind-the-pages/timeline.webp";
@@ -26,7 +26,6 @@ export const behindThePages = {
     alt: "Cover of Lumora, the second edition of the NEXUS department magazine",
     caption: "Lumora, second edition: cover",
   } satisfies BehindPageImage,
-  insideTitle: "Inside the issue",
   inside: [
     {
       src: contents,
@@ -62,4 +61,3 @@ export const selectedPages = [
   ...behindThePages.inside,
   behindThePages.team,
 ] satisfies BehindPageImage[];
-

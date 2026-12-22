@@ -248,16 +248,6 @@ body {
   box-shadow: 0 1px 0 rgb(0 0 0 / 0.03), 0 12px 30px rgb(20 20 20 / 0.05);
 }
 
-#behind-pages-dialog::backdrop {
-  background: rgb(0 0 0 / 0.82);
-  backdrop-filter: blur(6px);
-}
-
-.lumora-reader::backdrop {
-  background: rgb(0 0 0 / 0.86);
-  backdrop-filter: blur(8px);
-}
-
 .lumora-book-stage {
   padding: 18px;
   perspective: 1400px;
@@ -311,56 +301,6 @@ body {
   inset: 0;
   pointer-events: none;
   background: linear-gradient(115deg, rgb(255 255 255 / 0.22), transparent 35%, rgb(0 0 0 / 0.18));
-}
-
-.lumora-spread {
-  position: relative;
-  display: grid;
-  width: 100%;
-  max-width: 760px;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  perspective: 1600px;
-  transform-style: preserve-3d;
-}
-
-.lumora-spread--wide {
-  max-width: 100%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-}
-
-.lumora-sheet {
-  position: relative;
-  min-width: 0;
-  padding: 6px;
-  background: #fff;
-  box-shadow: 0 12px 30px rgb(0 0 0 / 0.35);
-}
-
-.lumora-sheet::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.24), transparent 18%, transparent 82%, rgb(0 0 0 / 0.12));
-  opacity: 0.5;
-}
-
-.lumora-sheet--left {
-  border-radius: 4px 1px 1px 4px;
-}
-
-.lumora-sheet--right {
-  border-radius: 1px 4px 4px 1px;
-}
-
-.lumora-spread--wide .lumora-sheet--left {
-  box-shadow: inset -13px 0 20px -16px rgb(0 0 0 / 0.7), 0 12px 30px rgb(0 0 0 / 0.35);
-}
-
-.lumora-spread--wide .lumora-sheet--right {
-  box-shadow: inset 13px 0 20px -16px rgb(0 0 0 / 0.7), 0 12px 30px rgb(0 0 0 / 0.35);
 }
 
 /* The theme pull-cord sways a little at rest. */

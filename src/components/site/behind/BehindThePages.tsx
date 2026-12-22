@@ -1,11 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { behindThePages, type BehindPageImage } from "@/content/behindThePages";
+import { behindThePages, selectedPages, type BehindPageImage } from "@/content/behindThePages";
 import { Depth3D } from "../fx/Depth3D";
 import { Reveal, RevealGroup, RevealItem } from "../fx/Reveal";
+import { LumoraBook } from "./LumoraBook";
 
 const LumoraReader = dynamic(() => import("./LumoraReader").then((mod) => mod.LumoraReader), { ssr: false });
 
@@ -40,7 +41,7 @@ function ZoomImage({
           aria-hidden
           className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-ink text-[var(--paper)] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
-          ↗
+          â†—
         </span>
       </button>
       <figcaption className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/50">{image.caption}</figcaption>
@@ -86,12 +87,7 @@ export function BehindThePages() {
       <Depth3D max={3}>
         <div className="grid gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start md:gap-12">
           <Reveal>
-            <ZoomImage
-              image={behindThePages.cover}
-              onOpen={setSelected}
-              sizes="(min-width: 768px) 38vw, 80vw"
-              className="mx-auto w-full max-w-sm"
-            />
+            <LumoraBook pages={selectedPages} label={behindThePages.selectedTitle} />
           </Reveal>
           <Reveal delay={0.08}>
             <div className="paper-card rounded-2xl p-6 sm:p-8">
@@ -103,7 +99,7 @@ export function BehindThePages() {
                 onClick={() => setReaderOpen(true)}
                 className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-[var(--accent)] px-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-white outline-none transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)] motion-reduce:transform-none"
               >
-                Read Lumora <span aria-hidden>↗</span>
+                Read Lumora <span aria-hidden>â†—</span>
               </button>
             </div>
           </Reveal>
@@ -152,7 +148,7 @@ export function BehindThePages() {
                 onClick={() => setSelected(null)}
                 className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-white outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
-                Close <span aria-hidden className="text-lg leading-none">×</span>
+                Close <span aria-hidden className="text-lg leading-none">Ã—</span>
               </button>
             </div>
             <div className="flex justify-center">

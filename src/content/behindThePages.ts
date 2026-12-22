@@ -16,6 +16,7 @@ export const behindThePages = {
   id: "behind-pages",
   label: "Editorial",
   title: "Behind the Pages",
+  selectedTitle: "Selected pages",
   role: "Editorial Head, NEXUS",
   department: "Department of Artificial Intelligence and Data Science, LICET",
   description:
@@ -55,3 +56,10 @@ export const behindThePages = {
     caption: "Team Lumora",
   } satisfies BehindPageImage,
 };
+
+export const selectedPages = [
+  behindThePages.cover,
+  ...behindThePages.inside,
+  behindThePages.team,
+] satisfies BehindPageImage[];
+

@@ -162,78 +162,80 @@ export function SkillsDeck({ skills }: { skills: SkillGroup[] }) {
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
           onPointerCancel={() => (drag.current = null)}
-          className="relative mx-auto h-[440px] w-[min(92vw,560px)] touch-pan-y select-none sm:h-[400px]"
+          className="relative mx-auto h-[460px] w-[min(92vw,560px)] touch-pan-y select-none sm:h-[420px]"
           style={{ perspective: 1200 }}
         >
-          {backCards
-            .slice()
-            .reverse()
-            .map(({ offset, skill, index }) => (
-              <div
-                key={`${skill.group}-${index}`}
-                aria-hidden
-                className="paper-card pointer-events-none absolute inset-0 rounded-[24px] border border-ink/15 bg-[linear-gradient(145deg,var(--card),var(--paper-2))] p-6"
-                style={{
-                  zIndex: 10 - offset,
-                  transform: `translate3d(${offset * 10}px, ${offset * 10}px, ${-offset * 28}px) rotate(${offset * 1.8}deg) scale(${1 - offset * 0.03})`,
-                  opacity: 1 - offset * 0.14,
-                  boxShadow: `0 ${10 + offset * 8}px ${24 + offset * 10}px rgba(20,20,20,${0.12 - offset * 0.015})`,
-                  transition: still ? "none" : "transform 560ms cubic-bezier(0.22,1,0.36,1), opacity 560ms cubic-bezier(0.22,1,0.36,1)",
+          <div className="absolute inset-x-4 inset-y-0 sm:inset-x-6">
+            {backCards
+              .slice()
+              .reverse()
+              .map(({ offset, skill, index }) => (
+                <div
+                  key={`${skill.group}-${index}`}
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 rounded-[24px] border-[1.5px] border-ink/25 bg-[linear-gradient(145deg,var(--card),var(--paper-2))] p-6"
+                  style={{
+                    zIndex: 10 - offset,
+                    transform: `translate3d(${offset * 14}px, ${offset * 14}px, ${-offset * 28}px) rotate(${offset * 2.4}deg) scale(${1 - offset * 0.025})`,
+                    opacity: 1,
+                    boxShadow: `0 ${14 + offset * 8}px ${30 + offset * 10}px color-mix(in srgb, var(--ink) ${18 - offset * 2}%, transparent)`,
+                    transition: still ? "none" : "transform 560ms cubic-bezier(0.22,1,0.36,1), box-shadow 560ms cubic-bezier(0.22,1,0.36,1)",
+                  }}
+                >
+                  <p className="font-code text-[12px] tracking-[0.18em] text-[var(--accent)]">{pad(index + 1)}</p>
+                  <p className="mt-3 text-[22px] font-black leading-none tracking-[-0.04em] text-ink/70">{skill.group}</p>
+                </div>
+              ))}
+
+            <AnimatePresence initial={false} custom={dir} mode="popLayout">
+              <motion.button
+                key={active}
+                ref={cardRef}
+                type="button"
+                custom={dir}
+                variants={cardVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                onAnimationComplete={(definition) => {
+                  if (definition === "center") onDone();
                 }}
+                onClick={() => shuffle(true)}
+                aria-label={`${current.group}. ${current.items.length} skills. Card ${active + 1} of ${count}. Activate to shuffle.`}
+                style={{ zIndex: 20, transformOrigin: "50% 85%", willChange: "transform, opacity" }}
+                className="paper-card group absolute inset-0 flex w-full flex-col overflow-hidden rounded-[24px] border-[1.5px] border-ink/35 bg-[linear-gradient(145deg,var(--card),var(--paper-2))] p-5 text-left shadow-[0_24px_60px_color-mix(in_srgb,var(--ink)_20%,transparent)] outline-none transition-[border-color,box-shadow] duration-200 hover:border-[var(--accent)] hover:shadow-[0_28px_70px_color-mix(in_srgb,var(--accent)_18%,transparent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)] sm:p-7"
               >
-                <p className="font-code text-[12px] tracking-[0.18em] text-[var(--accent)]">{pad(index + 1)}</p>
-                <p className="mt-3 text-[22px] font-black leading-none tracking-[-0.04em] text-ink/80">{skill.group}</p>
-              </div>
-            ))}
-
-          <AnimatePresence initial={false} custom={dir} mode="popLayout">
-            <motion.button
-              key={active}
-              ref={cardRef}
-              type="button"
-              custom={dir}
-              variants={cardVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              onAnimationComplete={(definition) => {
-                if (definition === "center") onDone();
-              }}
-              onClick={() => shuffle(true)}
-              aria-label={`${current.group}. ${current.items.length} skills. Card ${active + 1} of ${count}. Activate to shuffle.`}
-              style={{ zIndex: 20, transformOrigin: "50% 85%", willChange: "transform, opacity" }}
-              className="paper-card group absolute inset-0 flex w-full flex-col overflow-hidden rounded-[24px] border border-ink/15 bg-[linear-gradient(145deg,var(--card),var(--paper-2))] p-5 text-left shadow-[0_24px_60px_rgba(20,20,20,0.22)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)] sm:p-7"
-            >
-              <span className="flex items-start justify-between gap-4">
-                <span className="font-code text-[12px] font-semibold tracking-[0.2em] text-[var(--accent)]">
-                  {pad(active + 1)} / {pad(count)}
+                <span className="flex items-start justify-between gap-4">
+                  <span className="font-code text-[12px] font-semibold tracking-[0.2em] text-[var(--accent)]">
+                    {pad(active + 1)} / {pad(count)}
+                  </span>
+                  <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full border border-ink/15 text-ink/50 transition-[transform,border-color,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:border-[var(--accent)] group-focus-visible:text-[var(--accent)] motion-reduce:transition-none">
+                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 11 11 5M6 5h5v5" />
+                    </svg>
+                  </span>
                 </span>
-                <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full border border-ink/10 text-ink/45 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 11 11 5M6 5h5v5" />
-                  </svg>
-                </span>
-              </span>
 
-              <span className="mt-5 block">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ink/45">Skill stack</span>
-                <span className="mt-2 block text-[32px] font-black leading-[0.98] tracking-[-0.05em] text-ink sm:text-[38px]">{current.group}</span>
-                <span className="mt-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/45">
-                  <span>{current.items.length} skills</span>
-                  <span aria-hidden className="inline-block h-1 w-1 rounded-full bg-current" />
-                  <span>click to shuffle</span>
+                <span className="mt-5 block">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ink/45">Skill stack</span>
+                  <span className="mt-2 block text-[32px] font-black leading-[0.98] tracking-[-0.05em] text-ink sm:text-[38px]">{current.group}</span>
+                  <span className="mt-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/45">
+                    <span>{current.items.length} skills</span>
+                    <span aria-hidden className="inline-block h-1 w-1 rounded-full bg-current" />
+                    <span>click to shuffle</span>
+                  </span>
                 </span>
-              </span>
 
-              <ul className="mt-5 grid content-start grid-cols-2 gap-2 sm:grid-cols-3">
-                {current.items.map((skill) => (
-                  <li key={skill} className="rounded-xl border border-ink/10 bg-[var(--paper)] px-3 py-2 text-[12px] leading-tight text-ink/75 sm:text-[13px]">
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </motion.button>
-          </AnimatePresence>
+                <ul className="mt-5 grid content-start grid-cols-2 gap-2 sm:grid-cols-3">
+                  {current.items.map((skill) => (
+                    <li key={skill} className="rounded-xl border border-ink/20 bg-[var(--paper)] px-3 py-2 text-[12px] leading-tight text-ink/80 sm:text-[13px]">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </motion.button>
+            </AnimatePresence>
+          </div>
         </div>
 
         <p className="sr-only" aria-live="polite">

@@ -1,4 +1,4 @@
-﻿import { readdirSync, statSync } from "node:fs";
+﻿import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const publicDir = join(process.cwd(), "public");
@@ -19,7 +19,9 @@ function walk(dir) {
   }
 }
 
-walk(publicDir);
+if (existsSync(publicDir)) {
+  walk(publicDir);
+}
 
 if (bad.length > 0) {
   console.error("public/ asset check failed:");

@@ -11,6 +11,22 @@ const MIN_ZOOM = 0.7;
 const MAX_ZOOM = 2;
 const SPREAD = "(min-width: 768px)";
 
+function ArrowIcon({ dir }: { dir: "left" | "right" }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      {dir === "left" ? <path d="M10 3 5 8l5 5M5 8h7" /> : <path d="M6 3l5 5-5 5M11 8H4" />}
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+      <path d="M4 4l8 8M12 4 4 12" />
+    </svg>
+  );
+}
+
 function PageCanvas({ pdf, page, zoom }: { pdf: PDFDocumentProxy; page: number; zoom: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [width, setWidth] = useState(0);
@@ -178,7 +194,7 @@ export function LumoraReader({ onClose }: { onClose: () => void }) {
   const nearby = [currentIndex - 2, currentIndex - 1, currentIndex, currentIndex + 1, currentIndex + 2, currentIndex + 3]
     .filter((index) => index >= 0 && index < lumoraPages.length)
     .map((index) => lumoraPages[index])
-    .filter((page) => !visible.includes(page));
+    .filter((p) => !visible.includes(p));
   const canPrev = currentIndex > 0;
   const canNext = currentIndex + (spread ? 2 : 1) < lumoraPages.length;
 
@@ -193,10 +209,10 @@ export function LumoraReader({ onClose }: { onClose: () => void }) {
   const control =
     "inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-35";
 
-  const sheet = (page: number, side: "left" | "right") => (
+  const sheet = (p: number, side: "left" | "right") => (
     <AnimatePresence mode="wait" initial={false} custom={direction}>
       <motion.div
-        key={`${side}-${page}`}
+        key={`${side}-${p}`}
         custom={direction}
         variants={pageVariants}
         initial="enter"
@@ -206,7 +222,7 @@ export function LumoraReader({ onClose }: { onClose: () => void }) {
         style={{ transformOrigin: side === "left" ? "right center" : "left center", transformStyle: "preserve-3d" }}
         className={`lumora-sheet lumora-sheet--${side}`}
       >
-        <PageCanvas pdf={pdf as PDFDocumentProxy} page={page} zoom={zoom} />
+        <PageCanvas pdf={pdf as PDFDocumentProxy} page={p} zoom={zoom} />
       </motion.div>
     </AnimatePresence>
   );
@@ -229,7 +245,7 @@ export function LumoraReader({ onClose }: { onClose: () => void }) {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">Lumora Â· second edition</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">Lumora <span aria-hidden className="mx-1 inline-block h-1 w-1 rounded-full bg-current align-middle" /> second edition</p>
             <p className="mt-1 text-[12px] text-white/50">
               {spread ? "Arrow keys, swipe or the buttons to turn spreads." : "Arrow keys, swipe or the buttons to turn pages."}
             </p>
@@ -240,28 +256,31 @@ export function LumoraReader({ onClose }: { onClose: () => void }) {
             onClick={onClose}
             className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-white outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            Close <span aria-hidden className="text-lg leading-none">Ã—</span>
+            <span>Close</span>
+            <CloseIcon />
           </button>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-y border-white/10 py-2.5">
           <div className="flex items-center gap-2">
             <button type="button" className={control} onClick={() => turn(-1)} disabled={!canPrev} aria-label="Previous page">
-              â† Prev
+              <ArrowIcon dir="left" />
+              <span>Prev</span>
             </button>
             <button type="button" className={control} onClick={() => turn(1)} disabled={!canNext} aria-label="Next page">
-              Next â†’
+              <span>Next</span>
+              <ArrowIcon dir="right" />
             </button>
           </div>
           <div className="flex items-center gap-2">
             <button type="button" className={control} onClick={() => changeZoom(-0.1)} disabled={zoom === MIN_ZOOM} aria-label="Zoom out">
-              âˆ’
+              <span aria-hidden className="text-base leading-none">-</span>
             </button>
             <span className="font-code text-[11px] text-white/60" aria-live="polite">
               {Math.round(zoom * 100)}%
             </span>
             <button type="button" className={control} onClick={() => changeZoom(0.1)} disabled={zoom === MAX_ZOOM} aria-label="Zoom in">
-              +
+              <span aria-hidden className="text-base leading-none">+</span>
             </button>
             <label className="ml-1 flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-white/50">
               Page
@@ -276,9 +295,9 @@ export function LumoraReader({ onClose }: { onClose: () => void }) {
                 aria-label="Jump to a Lumora page"
                 className="rounded-lg border border-white/20 bg-[#1c1b19] px-2 py-1.5 font-code text-[11px] text-white outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
-                {lumoraPages.map((page) => (
-                  <option key={page} value={page}>
-                    {page}
+                {lumoraPages.map((p) => (
+                  <option key={p} value={p}>
+                    {p}
                   </option>
                 ))}
               </select>
@@ -296,7 +315,7 @@ export function LumoraReader({ onClose }: { onClose: () => void }) {
             <div className="grid min-h-[54vh] w-full place-items-center text-center text-[#141414]">
               <div>
                 <span aria-hidden className="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-[#141414]/20 border-t-[var(--accent)] motion-reduce:animate-none" />
-                <p className="mt-3 font-code text-[11px] uppercase tracking-[0.18em]">Opening Lumoraâ€¦</p>
+                <p className="mt-3 font-code text-[11px] uppercase tracking-[0.18em]">Opening Lumora...</p>
               </div>
             </div>
           )}
@@ -307,9 +326,9 @@ export function LumoraReader({ onClose }: { onClose: () => void }) {
           )}
           {status === "ready" && pdf && (
             <>
-              {nearby.map((page) => (
-                <div key={page} aria-hidden className="pointer-events-none absolute inset-2 overflow-hidden opacity-0 sm:inset-4">
-                  <PageCanvas pdf={pdf} page={page} zoom={zoom} />
+              {nearby.map((p) => (
+                <div key={p} aria-hidden className="pointer-events-none absolute inset-2 overflow-hidden opacity-0 sm:inset-4">
+                  <PageCanvas pdf={pdf} page={p} zoom={zoom} />
                 </div>
               ))}
               <div className={`lumora-spread ${spread ? "lumora-spread--wide" : ""}`}>

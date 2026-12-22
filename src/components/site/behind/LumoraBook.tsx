@@ -9,6 +9,14 @@ import { usePrefersReducedMotion } from "../fx/motionPrefs";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
+function ArrowIcon({ dir }: { dir: "left" | "right" }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      {dir === "left" ? <path d="M10 3 5 8l5 5M5 8h7" /> : <path d="M6 3l5 5-5 5M11 8H4" />}
+    </svg>
+  );
+}
+
 export function LumoraBook({ pages, label }: { pages: BehindPageImage[]; label: string }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -86,10 +94,12 @@ export function LumoraBook({ pages, label }: { pages: BehindPageImage[]; label: 
 
         <div className="mt-6 flex items-center justify-center gap-2">
           <button type="button" onClick={() => turn(-1)} className={control} aria-label="Previous selected page">
-            â† Prev
+            <ArrowIcon dir="left" />
+            <span>Prev</span>
           </button>
           <button type="button" onClick={() => turn(1)} className={control} aria-label="Next selected page">
-            Next â†’
+            <span>Next</span>
+            <ArrowIcon dir="right" />
           </button>
         </div>
         <p className="mt-4 text-[12px] text-ink/55" aria-live="polite">

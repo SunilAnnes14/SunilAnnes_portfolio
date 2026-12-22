@@ -113,12 +113,12 @@ function Hit({ project, paused }: { project: FeaturedProject; paused: boolean })
         <motion.div variants={rise} className="mt-6 flex flex-wrap gap-2">
           {live && (
             <a className={`${linkBtn} bg-[var(--accent)] text-white`} href={live} target="_blank" rel="noreferrer">
-              Visit live site <span aria-hidden>↗</span>
+              Visit live site <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg>
             </a>
           )}
           {project.repo && (
             <a className={`${linkBtn} border border-ink/15 text-ink hover:border-ink`} href={project.repo} target="_blank" rel="noreferrer">
-              Source code <span aria-hidden>↗</span>
+              Source code <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg>
             </a>
           )}
         </motion.div>
@@ -314,10 +314,12 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
               <div className="flex items-center justify-between gap-2">
                 <div className="flex gap-2">
                   <button type="button" className={control} onClick={() => step(-1)} aria-label="Load the previous project">
-                    ← Prev
+                    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3 5 8l5 5M5 8h7"/></svg>
+                    <span>Prev</span>
                   </button>
                   <button type="button" className={control} onClick={() => step(1)} aria-label="Load the next project">
-                    Next →
+                    <span>Next</span>
+                    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3l5 5-5 5M11 8H4"/></svg>
                   </button>
                 </div>
                 <button type="button" className={control} onClick={() => pick(null)} disabled={!loadedId && !targetId} aria-label="Unload the gun">
@@ -372,7 +374,7 @@ export function ProjectsSection({ projects, moreUrl }: { projects: FeaturedProje
           rel="noreferrer"
           className="mt-8 inline-flex items-center gap-1.5 rounded text-[13px] font-semibold uppercase tracking-[0.16em] text-ink underline-offset-4 outline-none transition-colors hover:text-[var(--accent)] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
-          More projects on GitHub <span aria-hidden>↗</span>
+          More projects on GitHub <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg>
         </a>
       </div>
     </MotionConfig>

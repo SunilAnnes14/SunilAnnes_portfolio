@@ -111,7 +111,7 @@ export default function Home() {
                 <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-ink">
                   {profile.links.map((l) => (
                     <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={linkClass}>
-                      {l.label} ↗
+                      {l.label} <svg aria-hidden="true" viewBox="0 0 16 16" className="ml-1 inline h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg>
                     </a>
                   ))}
                 </div>

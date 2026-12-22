@@ -39,7 +39,7 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${profile.name} · ${profile.role}`,
+  title: `${profile.name} | ${profile.role}`,
   description: `${profile.headline} Portfolio of ${profile.name}: projects, skills and how to get in touch.`,
   openGraph: { type: "website", siteName: profile.name },
   twitter: { card: "summary_large_image" },
@@ -60,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${mono.variable} ${display.variable} ${vt.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <meta charSet="utf-8" />
         {/* Applies a saved dark mode before the first paint, so the page never flashes light. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

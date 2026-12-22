@@ -32,7 +32,7 @@ interface Ripple {
 /**
  * Call-to-action link: tilts in 3D and leans toward the cursor (mouse only), sweeps a
  * highlight across it on hover, sends a ripple out from where it's clicked, and presses
- * down. With `arrow`, a → slides on hover. Reduced motion keeps only colour changes and fades.
+ * down. With `arrow`, an arrow icon slides on hover. Reduced motion keeps only colour changes and fades.
  */
 export function FxButton({
   href,

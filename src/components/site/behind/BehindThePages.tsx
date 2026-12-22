@@ -3,6 +3,7 @@
 import { behindThePages, selectedPages } from "@/content/behindThePages";
 import { Depth3D } from "../fx/Depth3D";
 import { Reveal } from "../fx/Reveal";
+import { LicetSlides } from "./LicetSlides";
 import { LumoraBook } from "./LumoraBook";
 
 export function BehindThePages() {
@@ -21,10 +22,13 @@ export function BehindThePages() {
             <LumoraBook pages={selectedPages} label={behindThePages.selectedTitle} />
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="paper-card rounded-2xl p-6 sm:p-8">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">{behindThePages.role}</p>
-              <p className="mt-2 text-[13px] text-ink/55">{behindThePages.department}</p>
-              <p className="mt-6 text-[17px] leading-relaxed text-ink/70">{behindThePages.description}</p>
+            <div>
+              <div className="paper-card rounded-2xl p-6 sm:p-8">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">{behindThePages.role}</p>
+                <p className="mt-2 text-[13px] text-ink/55">{behindThePages.department}</p>
+                <p className="mt-6 text-[17px] leading-relaxed text-ink/70">{behindThePages.description}</p>
+              </div>
+              <LicetSlides />
             </div>
           </Reveal>
         </div>

@@ -1,6 +1,5 @@
 ﻿"use client";
 
-import Image from "next/image";
 import { behindThePages, selectedPages } from "@/content/behindThePages";
 import { Depth3D } from "../fx/Depth3D";
 import { Reveal } from "../fx/Reveal";
@@ -27,27 +26,6 @@ export function BehindThePages() {
               <p className="mt-2 text-[13px] text-ink/55">{behindThePages.department}</p>
               <p className="mt-6 text-[17px] leading-relaxed text-ink/70">{behindThePages.description}</p>
             </div>
-          </Reveal>
-        </div>
-
-        <div className="mt-16">
-          <Reveal>
-            <h3 className="text-[12px] font-semibold uppercase tracking-[0.26em] text-[var(--accent)]">{behindThePages.scenesTitle}</h3>
-          </Reveal>
-          <Reveal delay={0.08} className="mt-6 max-w-sm">
-            <figure>
-              <div className="paper-card rounded-2xl p-2">
-                <Image
-                  src={behindThePages.team.src}
-                  alt={behindThePages.team.alt}
-                  sizes="(min-width: 768px) 38vw, 80vw"
-                  placeholder="blur"
-                  loading="lazy"
-                  className="h-auto w-full rounded-xl"
-                />
-              </div>
-              <figcaption className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/50">{behindThePages.team.caption}</figcaption>
-            </figure>
           </Reveal>
         </div>
       </Depth3D>
